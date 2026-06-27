@@ -27,7 +27,7 @@ function App(){
 <BrowserRouter>
 <Routes>
   <Route path="/" element={<Userlayout/>}>
-     <Route path="/Home" element={<Home/>}/>
+     <Route index element={<Home/>}/>
      <Route path="/About" element={<About/>}/>
      <Route path="/Jobsingle" element={<Jobsingle/>}/>
      <Route path="/Postjob" element={<Postjob/>}/>

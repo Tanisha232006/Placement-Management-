@@ -5,7 +5,7 @@ function Header(){
 <>
 
   
-  <>
+  
   <div className="site-mobile-menu site-navbar-target">
     <div className="site-mobile-menu-header">
       <div className="site-mobile-menu-close mt-3">
@@ -20,12 +20,12 @@ function Header(){
     <div className="container-fluid">
       <div className="row align-items-center">
         <div className="site-logo col-6">
-          <Link to="index.html">JobBoard</Link>
+          <Link to="/">JobBoard</Link>
         </div>
         <nav className="mx-auto site-navigation">
           <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <li>
-              <Link to="/Home" className="nav-link active">
+              <Link to="/" className="nav-link active">
                 Home
               </Link>
             </li>
@@ -116,14 +116,6 @@ function Header(){
     </div>
   </header>
 </>
-
-  
-</>
-
-
-
-
-
     );
 }
 export default Header
