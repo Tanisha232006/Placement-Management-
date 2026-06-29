@@ -19,6 +19,9 @@ import Contact from "./components/user/Contact";
 import Postajob from "./components/user/postajob";
 import Login from "./components/user/Login";
 import { ToastContainer } from "react-toastify";
+import Admin_Layout from "./layout/admin/Admin_Layout";
+import Admin_Home from "./components/admin/Admin_Home";
+import Addcategory from "./components/admin/Addcategory";
 
 
 function App(){
@@ -44,8 +47,15 @@ function App(){
      <Route path="/Contact" element={<Contact/>}/>
      <Route path="/Postajob" element={<Postajob/>}/>
      <Route path="/Login" element={<Login/>}/>
+</Route>
+
+<Route path="/admin"element={<Admin_Layout/>}>
+     <Route index element={<Admin_Home/>}/>
+     <Route path="components/admin/Addcategory" element={<Addcategory/>}/>
 
 
+
+</Route>
 
 
 
@@ -63,8 +73,7 @@ function App(){
   
   
   
-  
-  </Route>
+
 </Routes>
 </BrowserRouter>
 <ToastContainer/>

@@ -20,6 +20,7 @@ class UserServices {
 
             if (userData.userType == 1) {
                 return 1
+                
             }
             else {
                 return 2
