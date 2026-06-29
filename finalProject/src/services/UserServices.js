@@ -1,33 +1,41 @@
-import {signInWithEmailAndPassword} from "firebase/auth"
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth"
 import { toast } from "react-toastify";
 import { auth, db } from "../Firebase";
 import { getDoc, doc } from "firebase/firestore";
-class UserServices{
-
-     async login(email, password){
-        try{
-        let userCreed =  await signInWithEmailAndPassword(auth, email, password)
-        const uid = userCreed.user.uid
-        let userDoc = await getDoc(doc(db, "users", uid))
-        let userData = userDoc.data()
 
 
-        // To match the user is admin or normal user (Like Comapany or Student )
+const dbPath = "users"
+class UserServices {
 
-        if (userData.userType==1) {
-            return 1 
+    async login(email, password) 
+    {
+        try {
+            let userCreed = await signInWithEmailAndPassword(auth, email, password)
+            const uid = userCreed.user.uid
+            let userDoc = await getDoc(doc(db, dbPath, uid))
+            let userData = userDoc.data()
+
+
+            // To match the user is admin or normal user (Like Comapany or Student )
+
+            if (userData.userType == 1) {
+                return 1
+            }
+            else {
+                return 2
+            }
+
         }
-        else{
-            return 2
-        }
-    
-        }
-        catch(err){
+        catch (err) {
             console.log(err);
             toast.error(err)
-            
+
 
         }
+    }
+    async GoogleLogin(){
+        const GoogleProvider = new GoogleAuthProvider();
+        let userDoc = await signInWithPopup(auth, GoogleProvider)
     }
 
 }

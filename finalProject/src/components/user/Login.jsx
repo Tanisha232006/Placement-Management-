@@ -21,20 +21,22 @@ function Login() {
     let userType = await UserServices.login(email, password)
 
     console.log(userType);
-    
-    if(userType==1)
-    {
-      toast.success("Login succesfully")
+
+    if (userType == 1) {
+      toast.success("Admin Login succesfully")
       nav("/")
-     }
-     else{
+    } else if(userType==2){
+      toast.success("User Login Sucessfully")
+
+    }
+    else {
       toast.error("Failed to Login")
-     }
-     setLoad(false)
+    }
+    setLoad(false)
     console.log(email)
     console.log(password)
-  
-    // Without Firebase Login code 
+
+    // Without Firebase Login code (Additional)
 
     // setTimeout(() => {
     //   if (email == "admin@gmail.com" && password == "123456") {
@@ -57,13 +59,13 @@ function Login() {
         <>
           <div className="d-flex justify-content-center align-items-center vh-100">
             <PacmanLoader color="#8DB600" />
-            
+
             {/* <HashLoader /> */}
           </div>
 
         </>
         :
-        
+
         <>
           <section
             className="section-hero overlay inner-page bg-image"
@@ -186,8 +188,25 @@ function Login() {
                           defaultValue="Log In"
                           className="btn px-4 btn-primary text-white"
                         />
+
                       </div>
+
                     </div>
+                    <button className="btn btn-light btn-lg d-flex align-items-center shadow-sm border rounded-pill px-4 py-2"
+                    onClick={()=>{
+                      UserServices.GoogleLogin()
+                    }}
+                    >
+                      <img
+                        src="https://img.icons8.com/color/48/000000/google-logo.png"
+                        alt="Google Logo"
+                        className="me-2"
+                        width={24}
+                        height={24}
+                      />
+                      <span className="">Sign in with Google</span>
+                    </button>
+
                   </form>
                 </div>
               </div>
