@@ -204,7 +204,7 @@ function Login() {
                         width={24}
                         height={24}
                       />
-                      <span className="">Sign in with Google</span>
+                      <span className="submitting"> Continue with Google</span>
                     </button>
 
                   </form>
