@@ -12,12 +12,14 @@ function Services(){
     <div className="container">
       <div className="row">
         <div className="col-md-7">
-          <h1 className="text-white font-weight-bold">Services</h1>
+          <h1 className="text-white font-weight-bold">Our Services</h1>
+       
           <div className="custom-breadcrumbs">
             <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
             <span className="text-white">
-              <strong>Services</strong>
+              <strong> Services</strong>
             </span>
+            
           </div>
         </div>
       </div>
@@ -37,10 +39,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-magnet d-block" />
             </span>
-            <h3>Graphic Design</h3>
+            <h3>Student Portal </h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+             Manage Profiles,upload resumes,and apply for jobs with ease.
             </p>
           </Link>
         </div>
@@ -52,10 +53,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-trophy d-block" />
             </span>
-            <h3>Marketing Strategy</h3>
+            <h3>Job Oppurtunities</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+              Explore and apply for the latest placement drives and internships.
             </p>
           </Link>
         </div>
@@ -67,10 +67,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-laptop d-block" />
             </span>
-            <h3>Web Design</h3>
+            <h3>Recruiter Dashboard</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+              Post Jobs,review applications,and shortlist candidates efficiently.
             </p>
           </Link>
         </div>
@@ -82,10 +81,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-search d-block" />
             </span>
-            <h3>SEO</h3>
+            <h3>Interview Management</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+              Schedule Interviews and keep candidates updated throughout the hiring process.
             </p>
           </Link>
         </div>
@@ -97,10 +95,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-paper-plane d-block" />
             </span>
-            <h3>Market Leading </h3>
+            <h3>Placement Analytics</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+             Track Placement records and monitor recruitment performance.
             </p>
           </Link>
         </div>
@@ -112,10 +109,9 @@ function Services(){
             <span className="custom-icon mx-auto">
               <span className="icon-plug d-block" />
             </span>
-            <h3>Pixel Perfect Design</h3>
+            <h3>Secure Access</h3>
             <p className="d-sm-block">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit
-              facilis, pariatur harum labore aperiam assumenda.
+             Role-based authentication for students,recruiters,and administrators.
             </p>
           </Link>
         </div>

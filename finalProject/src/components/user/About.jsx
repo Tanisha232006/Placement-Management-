@@ -15,11 +15,10 @@ function About(){
       <div className="col-md-12">
         <div className="mb-5 text-center">
           <h1 className="text-white font-weight-bold">
-            The Easiest Way To Get Your Dream Job
+            About our Platform
           </h1>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            Cupiditate, quas fugit ex!
+            Connecting Students with career oppurtunities through a smart,secure,and efficient placement management system
           </p>
         </div>
         <form method="post" className="search-jobs-form">
@@ -107,7 +106,7 @@ function About(){
     <div className="container">
       <div className="row align-items-center">
         <div className="col-lg-6 mb-5 mb-lg-0">
-         <Link
+         {/* <Link
             data-fancybox=""
             data-ratio={2}
             to="https://vimeo.com/317571768"
@@ -115,29 +114,22 @@ function About(){
           >
             <span className="play-icon">
               <span className="icon-play" />
-            </span>
+            </span> */}
             <img
               src="images/sq_img_6.jpg"
               alt="Image"
               className="img-fluid img-shadow"
             />
-         </Link>
+         {/* </Link> */}
         </div>
         <div className="col-lg-5 ml-auto">
           <h2 className="section-title mb-3">
-            JobBoard For Freelancers, Web Developers
+          Why Choose Our Placement Management System?
           </h2>
           <p className="lead">
-            Eveniet voluptatibus voluptates suscipit minima, cum voluptatum ut
-            dolor, sed facere corporis qui, ea quisquam quis odit minus nulla
-            vitae. Sit, voluptatem.
+           Our Placement Management System is designed to simplify the campus recruitment process by connecting students,recruiters,and administrators on a single platform.Students can create profiles,upload resumes,and apply for jobs,while recruiters can post oppurtunities and manage applications efficiently.The Platform improves communication,reduces manual work,and ensure a smooth and transparent placement experience.
           </p>
-          <p>
-            Ipsum harum assumenda in eum vel eveniet numquam, cumque vero vitae
-            enim cupiditate deserunt eligendi officia modi consectetur. Expedita
-            tempora quos nobis earum hic ex asperiores quisquam optio nostrum
-            sit!
-          </p>
+          
         </div>
       </div>
     </div>
@@ -146,7 +138,7 @@ function About(){
     <div className="container">
       <div className="row align-items-center">
         <div className="col-lg-6 mb-5 mb-lg-0 order-md-2">
-         <Link
+         {/* <Link
             data-fancybox=""
             data-ratio={2}
             to="https://vimeo.com/317571768"
@@ -154,27 +146,20 @@ function About(){
           >
             <span className="play-icon">
               <span className="icon-play" />
-            </span>
+            </span> */}
             <img
               src="images/sq_img_8.jpg"
               alt="Image"
               className="img-fluid img-shadow"
             />
-         </Link>
+         {/* </Link> */}
         </div>
         <div className="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
-          <h2 className="section-title mb-3">JobBoard For Workers</h2>
+          <h2 className="section-title mb-3">Our Vision</h2>
           <p className="lead">
-            Eveniet voluptatibus voluptates suscipit minima, cum voluptatum ut
-            dolor, sed facere corporis qui, ea quisquam quis odit minus nulla
-            vitae. Sit, voluptatem.
+           We are committed to creating a smarter and more efficient placement ecosystem that helps students achieve their career goals and enables recruiters to discover talented candidates.By combining technology with an intuitive user experience,our platform makes recruitment faster,more organized,and accessible for everyone involved in the placement process.
           </p>
-          <p>
-            Ipsum harum assumenda in eum vel eveniet numquam, cumque vero vitae
-            enim cupiditate deserunt eligendi officia modi consectetur. Expedita
-            tempora quos nobis earum hic ex asperiores quisquam optio nostrum
-            sit!
-          </p>
+          
         </div>
       </div>
     </div>
@@ -189,20 +174,16 @@ function About(){
       <div className="row align-items-center block__69944">
         <div className="col-md-6">
           <img
-            src="images/person_6.jpg"
+            src="./public/images/team member.jpeg"
             alt="Image"
             className="img-fluid mb-4 rounded"
           />
         </div>
         <div className="col-md-6">
-          <h3>Elisabeth Smith</h3>
-          <p className="text-muted">Creative Director</p>
+          <h3>Tanisha</h3>
+          <p className="text-muted">Project Collaborator</p>
           <p>
-            Soluta quasi cum delectus eum facilis recusandae nesciunt molestias
-            accusantium libero dolores repellat id in dolorem laborum ad modi
-            qui at quas dolorum voluptatem voluptatum repudiandae voluptatibus
-            ut? Ex vel ad explicabo iure ipsa possimus consectetur neque rem
-            molestiae eligendi velit?.
+           Collaborated in designing,developing,testing,and improving the Placement Management System,contributed equally to creating a secure,efficient and user-friendly platform.
           </p>
           <div className="social mt-4">
            <Link to="#">
@@ -227,14 +208,10 @@ function About(){
           />
         </div>
         <div className="col-md-6">
-          <h3>Chintan Patel</h3>
-          <p className="text-muted">Creative Director</p>
+          <h3>Gagandeep Singh</h3>
+          <p className="text-muted">Project Collaborator</p>
           <p>
-            Soluta quasi cum delectus eum facilis recusandae nesciunt molestias
-            accusantium libero dolores repellat id in dolorem laborum ad modi
-            qui at quas dolorum voluptatem voluptatum repudiandae voluptatibus
-            ut? Ex vel ad explicabo iure ipsa possimus consectetur neque rem
-            molestiae eligendi velit?.
+           Collaborated in designing,developing,testing,and improving the Placement Management System,contributed equally to creating a secure,efficient and user-friendly platform.
           </p>
           <div className="social mt-4">
            <Link to="#">
