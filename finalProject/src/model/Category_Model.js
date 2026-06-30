@@ -1,4 +1,4 @@
-export class CategoryModel{
+export class Category_Model{
     CategoryName="";
     Description="";
     status=true;

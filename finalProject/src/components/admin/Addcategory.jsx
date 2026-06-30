@@ -1,6 +1,37 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
+import CategoryServices from "../../services/CategoryServices"
+import { toast } from "react-toastify"
 
 function Addcategory(){
+    const [load, setload] = useState(false)
+
+  const [name, setname]=useState("")
+  const [description, setDescription]=useState("")
+       const HandleForm= async (e)=>{
+       e.preventDefault()
+
+       let data={
+      name:name,
+        description:description
+
+       }
+       let Result= await CategoryServices.Add(data)
+        if(Result==1){
+            toast.success("Category Added Successfully")
+        }else{
+            toast.error("Failed to Add Category")
+
+        }
+
+
+
+
+
+     }
+   
+      
+
     return(
 
         <>
@@ -30,7 +61,9 @@ function Addcategory(){
           
       <div className="row justify-content-center">
         <div className="col-lg-6 mb-5 mb-lg-0">
-          <form action="#" className="">
+          <form action="#" 
+          onSubmit={HandleForm}
+          className="" >
             <div className="row form-group">
               {/* <div className="col-md-6 mb-3 mb-md-0">
                 <label className="text-black" htmlFor="fname">
@@ -50,7 +83,14 @@ function Addcategory(){
                 <label className="text-black" htmlFor="category">
                   Category 
                 </label>
-                <input type="text" id="category" className="form-control" />
+                <input 
+                type="text" id="category" className="form-control"
+                value= {name}
+                onChange={(e)=>{
+                 setname(e.target.value)
+                }}
+                
+                />
               </div>
             </div>
             {/* <div className="row form-group">
@@ -66,14 +106,19 @@ function Addcategory(){
                 <label className="text-black" htmlFor="description">
                   Description
                 </label>
-                <textarea
+                <input
+                type="text"
                   name="message"
                   id="message"
                   cols={30}
                   rows={7}
                   className="form-control"
                   placeholder="Write Description of added Category"
-                  defaultValue={""}
+                  
+                  
+                  value= {description}
+                onChange={(e)=>{
+                 setDescription(e.target.value)}}
                 />
               </div>
             </div>
@@ -81,8 +126,10 @@ function Addcategory(){
               <div className="col-md-12">
                 <input
                   type="submit"
-                  defaultValue="Create Category"
+                  value="Create Category"
                   className="btn btn-primary btn-md text-white"
+                    
+                
                 />
               </div>
             </div>
