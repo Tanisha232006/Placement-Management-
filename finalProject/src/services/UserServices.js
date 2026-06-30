@@ -2,6 +2,7 @@ import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from 
 import { toast } from "react-toastify";
 import { auth, db } from "../Firebase";
 import { getDoc, doc } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 
 
 const dbPath = "users"

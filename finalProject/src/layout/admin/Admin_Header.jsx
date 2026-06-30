@@ -25,7 +25,7 @@ function Admin_Header(){
         <nav className="mx-auto site-navigation">
           <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <li>
-              <Link to="Admin_Home" className="nav-link active">
+              <Link to="/Admin_Home" className="nav-link active">
                 Home
               </Link>
             </li>

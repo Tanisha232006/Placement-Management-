@@ -24,7 +24,7 @@ function Login() {
 
     if (userType == 1) {
       toast.success("Admin Login succesfully")
-      nav("/")
+      nav("/admin")
     } else if(userType==2){
       toast.success("User Login Sucessfully")
 

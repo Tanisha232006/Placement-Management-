@@ -18,11 +18,10 @@ function Home(){
           <div className="col-md-12">
             <div className="mb-5 text-center">
               <h1 className="text-white font-weight-bold">
-                The Easiest Way To Get Your Dream Job
+                Launch Your Career with Confidence
               </h1>
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                Cupiditate est, consequuntur perferendis.
+                A smart platform that connects students, recruiters, and administrators for a seamless placement experience
               </p>
             </div>
             <form method="post" className="search-jobs-form">
