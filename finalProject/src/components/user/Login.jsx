@@ -24,10 +24,13 @@ function Login() {
 
     if (userType == 1) {
       toast.success("Admin Login succesfully")
-      nav("/admin")
-    } else if(userType==2){
-      toast.success("User Login Sucessfully")
 
+      nav("/admin")
+  
+
+    } else if (userType == 2) {
+      toast.success("User Login Sucessfully")
+      nav("/")
     }
     else {
       toast.error("Failed to Login")
@@ -55,7 +58,7 @@ function Login() {
 
   return (
     <>
-      {load ?
+      { load ?
         <>
           <div className="d-flex justify-content-center align-items-center vh-100">
             <PacmanLoader color="#8DB600" />
@@ -193,9 +196,10 @@ function Login() {
 
                     </div>
                     <button className="btn btn-light btn-lg d-flex align-items-center shadow-sm border rounded-pill px-4 py-2"
-                    onClick={()=>{
-                      UserServices.GoogleLogin()
-                    }}
+                      onClick={() => {
+                        UserServices.GoogleLogin();
+                        // nav("/");
+                      }}
                     >
                       <img
                         src="https://img.icons8.com/color/48/000000/google-logo.png"

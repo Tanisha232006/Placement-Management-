@@ -51,7 +51,7 @@ function App(){
 
 <Route path="/admin"element={<Admin_Layout/>}>
      <Route index element={<Admin_Home/>}/>
-     <Route path="components/admin/Addcategory" element={<Addcategory/>}/>
+     <Route path="/admin/Addcategory" element={<Addcategory/>}/>
 
 
 

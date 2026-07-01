@@ -1,9 +1,9 @@
 import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth"
 import { toast } from "react-toastify";
 import { auth, db } from "../Firebase";
+
 import { getDoc, doc } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-
 
 const dbPath = "users"
 class UserServices {
@@ -37,7 +37,17 @@ class UserServices {
     }
     async GoogleLogin(){
         const GoogleProvider = new GoogleAuthProvider();
+       
         let userDoc = await signInWithPopup(auth, GoogleProvider)
+        const uid = userDoc.user.uid
+
+        let data ={
+            name : userDoc.user.displayName,
+            email: userDoc.user.email,
+            status: true,
+            userType: 2
+        }
+        await setDoc(doc(db, dbPath, uid), data)
     }
 
 }
