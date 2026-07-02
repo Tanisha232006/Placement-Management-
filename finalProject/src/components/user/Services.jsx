@@ -37,7 +37,10 @@ function Services(){
             className="block__16443 text-center d-block"
           >
             <span className="custom-icon mx-auto">
-              <span className="icon-magnet d-block" />
+              
+              <span className=" d-block pt-3" >
+                <i className="bi h2  text-light bi-lock-fill"></i>
+              </span>
             </span>
             <h3>Student Portal </h3>
             <p>
