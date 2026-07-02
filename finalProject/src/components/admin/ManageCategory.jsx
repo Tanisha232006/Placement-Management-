@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CategoryServices from '../../services/CategoryServices';
+import { toast } from 'react-toastify';
 
 function ManageCategory() {
 
@@ -18,8 +19,17 @@ function ManageCategory() {
         setData(data)
     }
 
+     const deleteCategory=async(id)=>{
+        let res=await CategoryServices.deleteCategory(id)
 
-
+        if(res){
+            toast.success("Category Deleted Successfully")
+        }
+        else{
+            toast.error("Failed to Delete Category")
+        }
+     }
+   FetchData()
     return (
         <>
             <section
@@ -41,19 +51,22 @@ function ManageCategory() {
                     </div>
                 </div>
             </section>
+
             <section className="site-section" id="next-section">
 
                 <div className="container">
 
                     <div className="row justify-content-center">
                         <div className="col-lg-6 mb-5 mb-lg-0">
-                            <table class="table table-striped">
+                            <table className="table table-striped">
                                 <thead>
                                     <tr>
                                         <th scope="col">S.No</th>
                                         <th scope="col">Category Name</th>
                                         <th scope="col">Description</th>
                                         <th scope="col">Status</th>
+                                        <th scope="col">Delete</th>
+
 
 
 
@@ -63,16 +76,20 @@ function ManageCategory() {
                                     {
 
                                         Data.map((el, i) => {
-                                            return <>
-
+                                            
+                                        return<>
                                                 <tr>
                                                     <th scope="row">{i + 1}</th>
                                                     <td>{el.CategoryName}</td>
                                                     <td>{el.Description}</td>
                                                     <td>{el.status? "Active":"Blocked"}</td>
-
+                                                    <td>
+                                                        <button className="btn btn-danger" onClick={() => deleteCategory(el.id)}>
+                                                            Delete
+                                                        </button>
+                                                    </td>
                                                 </tr>
-                                            </>
+                                        </>
                                         })
                                     }
                                 </tbody>

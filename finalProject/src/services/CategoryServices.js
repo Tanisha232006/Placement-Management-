@@ -1,4 +1,4 @@
-import { addDoc, collection, getDocs } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDocs } from "firebase/firestore";
 import { Category_Model } from "../model/Category_Model";
 import { db } from "../firebase"
 
@@ -47,6 +47,18 @@ class CategoryService {
 
 
       }
+   }
+
+   async deleteCategory(id) {
+      try{
+  let delDoc = await deleteDoc(doc(db, dbPath, id))
+      return 1
+      }
+    catch(err)
+    {
+      console.log(err)
+      return 0
+    }
    }
 
 }
