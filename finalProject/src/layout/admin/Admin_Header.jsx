@@ -33,15 +33,15 @@ function Admin_Header(){
               <Link to="/About">About</Link>
             </li>
             <li className="has-children">
-              <Link to="components/admin/Addcategory">Add Category</Link>
-              {/* <ul className="dropdown">
+              <Link to="/admin">Category</Link>
+              <ul className="dropdown">
                 <li>
-                  <Link to="/Jobsingle">Job Single</Link>
+                  <Link to="/admin/AddCategory">Add Category</Link>
                 </li>
                 <li>
-                  <Link to="/Postjob">Post a Job</Link>
+                  <Link to="/admin/ManageCategory">Manage Category</Link>
                 </li>
-              </ul> */}
+              </ul>
             </li>
             <li className="has-children">
               <Link to="/Pages">Pages</Link>

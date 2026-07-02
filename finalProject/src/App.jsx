@@ -22,6 +22,7 @@ import { ToastContainer } from "react-toastify";
 import Admin_Layout from "./layout/admin/Admin_Layout";
 import Admin_Home from "./components/admin/Admin_Home";
 import Addcategory from "./components/admin/Addcategory";
+import ManageCategory from "./components/admin/ManageCategory";
 
 
 function App(){
@@ -52,8 +53,7 @@ function App(){
 <Route path="/admin"element={<Admin_Layout/>}>
      <Route index element={<Admin_Home/>}/>
      <Route path="/admin/Addcategory" element={<Addcategory/>}/>
-
-
+     <Route path="/admin/ManageCategory" element={<ManageCategory/>}/>
 
 </Route>
 
