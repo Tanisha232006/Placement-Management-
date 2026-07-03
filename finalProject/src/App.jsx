@@ -44,6 +44,7 @@ function App(){
      <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
      <Route path="/testimonial" element={<Testimonial/>}/>
      <Route path="/FAQ" element={<FAQ/>}/>
+
      <Route path="/gallery" element={<Gallery/>}/>
      <Route path="/blog" element={<Blog/>}/>
      <Route path="/contact" element={<Contact/>}/>

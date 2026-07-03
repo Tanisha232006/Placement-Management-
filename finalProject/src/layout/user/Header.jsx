@@ -85,7 +85,7 @@ function Header(){
             </li>
             <li className="d-lg-none">
               <Link to="/Login">Log In</Link>
-            </li> */}
+            </li> 
 
           </ul>
         </nav>
