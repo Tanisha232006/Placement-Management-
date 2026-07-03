@@ -98,6 +98,11 @@ function Header(){
               <span className="mr-2" />
               Register
             </Link>
+            
+            
+            
+
+
             <Link
               to="/login"
               className="btn btn-primary mx-3 border-width-2 d-none d-lg-inline-block"
