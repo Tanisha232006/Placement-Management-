@@ -3,28 +3,28 @@ import { Link } from 'react-router-dom'
 
 function Register() {
 
-const [fullName, setFullname]=useState("")
-  const [Email, setEmail]=useState("")
-  const [password, setPassword]=useState("")
-  const [confirmPassword, setConfirmPassword]=useState("")
-  const [gender, setGender]=useState("")
+// const [fullName, setFullname]=useState("")
+//   const [Email, setEmail]=useState("")
+//   const [password, setPassword]=useState("")
+//   const [confirmPassword, setConfirmPassword]=useState("")
+//   const [gender, setGender]=useState("")
 
-const HandleForm = async (e) => {
-    e.preventDefault()
+// const HandleForm = async (e) => {
+//     e.preventDefault()
 
 
-       let data={
-       fullName:fullname,
-       email:email,
-       password:password,
-       password:password,
-       gender:gender
-       }
+//        let data={
+//        fullName:fullname,
+//        email:email,
+//        password:password,
+//        password:password,
+//        gender:gender
+//        }
 
 
 
        
-      }
+//       }
   return (
    <>
    <section
@@ -49,11 +49,12 @@ const HandleForm = async (e) => {
           <section className='site-section'>
           <div className="container">
             <div className="row d-flex justify-content-center">
+              
     <div className="col-lg-6 mb-5">
                      <h2 className="mb-4">Create Your Account</h2>
                      {/* <h5 className="mb-4">Peronal Information</h5> */}
 
-                     <form action="#" className="p-4 border rounded" onSubmit={HandleForm}>
+                     <form action="#" className="p-4 border rounded" >      
                        <div className="row form-group">
                          <div className="col-md-12 mb-3 mb-md-0">
                            <label className="text-black" htmlFor="fname">
@@ -65,10 +66,10 @@ const HandleForm = async (e) => {
                              className="form-control"
    
                              placeholder="Enter Your Full Name"
-                             value= {Fullname}
-                onChange={(e)=>{
-                 setFullname(e.target.value)
-                }}
+                //              value= {Fullname}
+                // onChange={(e)=>{
+                //  setFullname(e.target.value)
+                // }}
                            />
                          </div>
                        </div>
@@ -83,10 +84,10 @@ const HandleForm = async (e) => {
                              className="form-control"
    
                              placeholder="Email address"
-                              value= {email}
-                onChange={(e)=>{
-                 setEmail(e.target.value)
-                }}
+                //               value= {email}
+                // onChange={(e)=>{
+                //  setEmail(e.target.value)
+                // }}
                            />
                          </div>
                        </div>
@@ -100,10 +101,10 @@ const HandleForm = async (e) => {
                              id="fname"
                              className="form-control"
                              placeholder="Password"
-                             value= {password}
-                onChange={(e)=>{
-                 setPassword(e.target.value)
-                }}
+                //              value= {password}
+                // onChange={(e)=>{
+                //  setPassword(e.target.value)
+                // }}
                            />
                          </div>
                        </div>
@@ -118,14 +119,14 @@ const HandleForm = async (e) => {
                              id="fname"
                              className="form-control"
                              placeholder="Re-type Password"
-                              value= {confirmPassword}
-                onChange={(e)=>{
-                 setConfirmPassword(e.target.value)
-                }}
+                //               value= {confirmPassword}
+                // onChange={(e)=>{
+                //  setConfirmPassword(e.target.value)
+                // }}
                            />
                          </div>
                        </div>
-                         <div className="row form-group">
+                         {/* <div className="row form-group">
                          <div className="col-md-12 mb-3 mb-md-0">
                            <label className="text-black" htmlFor="fname">
                              Gender
@@ -139,9 +140,9 @@ const HandleForm = async (e) => {
                              className="ms-3"
                             value="Male"
                             checked={gender==="Male"}
-                            onChange={(e)=>{
-                 setGender(e.target.value)
-                }}
+                //             onChange={(e)=>{
+                //  setGender(e.target.value)
+                // }}
                             />{" "}Male
 </label>
                           <label style={{marginRight:"30px"}}>
@@ -160,7 +161,7 @@ const HandleForm = async (e) => {
                             </label>
                          </div>
                        </div>
-                       
+                        */}
                    
 
                        <div className="row form-group">

@@ -26,6 +26,7 @@ import ManageCategory from "./components/admin/ManageCategory";
 import Register from "./components/user/Register";
 import ManageJobs from "./components/admin/ManageJobs";
 import AddJobs from "./components/admin/AddJobs";
+import ViewJobs from "./components/user/ViewJobs";
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
 
@@ -48,12 +49,13 @@ function App(){
      <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
      <Route path="/testimonial" element={<Testimonial/>}/>
      <Route path="/FAQ" element={<FAQ/>}/>
-
      <Route path="/gallery" element={<Gallery/>}/>
      <Route path="/blog" element={<Blog/>}/>
      <Route path="/contact" element={<Contact/>}/>
      <Route path="/register" element={<Register/>}/>
      <Route path="/login" element={<Login/>}/>
+     <Route path="/view-jobs" element={<ViewJobs/>} />
+
     
 </Route>
 

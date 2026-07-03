@@ -39,7 +39,7 @@ function Header(){
                   <Link to="/jobsingle">Job Single</Link>
                 </li>
                 <li>
-                  <Link to="/postjob">Post a Job</Link>
+                  <Link to="/view-jobs">View Jobs</Link>
                 </li>
               </ul>
             </li>
