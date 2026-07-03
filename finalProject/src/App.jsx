@@ -16,13 +16,14 @@ import FAQ from "./components/user/FAQ";
 import Gallery from "./components/user/Gallery";
 import Blog from "./components/user/Blog";
 import Contact from "./components/user/Contact";
-import Postajob from "./components/user/postajob";
+// import Postajob from "./components/user/postajob";
 import Login from "./components/user/Login";
 import { ToastContainer } from "react-toastify";
 import Admin_Layout from "./layout/admin/Admin_Layout";
 import Admin_Home from "./components/admin/Admin_Home";
 import Addcategory from "./components/admin/Addcategory";
 import ManageCategory from "./components/admin/ManageCategory";
+import Register from "./components/user/Register";
 
 
 function App(){
@@ -46,8 +47,11 @@ function App(){
      <Route path="/Gallery" element={<Gallery/>}/>
      <Route path="/Blog" element={<Blog/>}/>
      <Route path="/Contact" element={<Contact/>}/>
-     <Route path="/Postajob" element={<Postajob/>}/>
-     <Route path="/Login" element={<Login/>}/>
+     {/* Extra */}
+     {/* <Route path="/Postajob" element={<Postajob/>}/> */}
+     <Route path="/login" element={<Login/>}/>
+     <Route path="/register" element={<Register/>}/>
+
 </Route>
 
 <Route path="/admin"element={<Admin_Layout/>}>

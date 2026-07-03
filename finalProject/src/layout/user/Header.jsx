@@ -78,27 +78,29 @@ function Header(){
             <li>
               <Link to="/Contact">Contact</Link>
             </li>
-            <li className="d-lg-none">
+
+            {/* <li className="d-lg-none">
               <Link to="/Postajob">
-                <span className="mr-2">+</span> Post a Job
+                <span className="mr-2"></span> Register
               </Link>
             </li>
             <li className="d-lg-none">
               <Link to="/Login">Log In</Link>
-            </li>
+            </li> */}
+
           </ul>
         </nav>
         <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
           <div className="ml-auto">
             <Link
-              to="/Postajob"
-              className="btn btn-outline-white border-width-2 d-none d-lg-inline-block"
+              to="/register"
+              className="btn btn-primary border-width -2 d-none d-lg-inline-block "
             >
-              <span className="mr-2 icon-add" />
-              Post a Job
+              <span className="mr-2" />
+              Register
             </Link>
             <Link
-              to="/Login"
+              to="/login"
               className="btn btn-primary border-width-2 d-none d-lg-inline-block"
             >
               <span className="mr-2 icon-lock_outline" />
