@@ -24,6 +24,8 @@ import Admin_Home from "./components/admin/Admin_Home";
 import Addcategory from "./components/admin/Addcategory";
 import ManageCategory from "./components/admin/ManageCategory";
 import Register from "./components/user/Register";
+import ManageJobs from "./components/admin/ManageJobs";
+import AddJobs from "./components/admin/AddJobs";
 
 
 function App(){
@@ -57,6 +59,9 @@ function App(){
      <Route index element={<Admin_Home/>}/>
      <Route path="/admin/addcategory" element={<Addcategory/>}/>
      <Route path="/admin/managecategory" element={<ManageCategory/>}/>
+     <Route path="/admin/managejobs" element={<ManageJobs/>}/>
+     <Route path="/admin/addjobs" element={<AddJobs/>}/>
+
 
 </Route>
 

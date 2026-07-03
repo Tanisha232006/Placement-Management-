@@ -44,32 +44,15 @@ function Admin_Header(){
               </ul>
             </li>
             <li className="has-children">
-              <Link to="/pages">Pages</Link>
+              <Link to="/pages">Jobs</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/services">Services</Link>
+                  <Link to="/admin/addjobs">Add Jobs</Link>
                 </li>
                 <li>
-                  <Link to="/servicesingle">Service Single</Link>
+                  <Link to="/admin/managejobs">Manage Jobs</Link>
                 </li>
-                <li>
-                  <Link to="/blogsingle">Blog Single</Link>
-                </li>
-                <li>
-                  <Link to="/portfolio">Portfolio</Link>
-                </li>
-                <li>
-                  <Link to="/portfoliosingle">Portfolio Single</Link>
-                </li>
-                <li>
-                  <Link to="/testimonial">Testimonials</Link>
-                </li>
-                <li>
-                  <Link to="/faq">Frequently Ask Questions</Link>
-                </li>
-                <li>
-                  <Link to="/gallery">Gallery</Link>
-                </li>
+                
               </ul>
             </li>
             <li>
