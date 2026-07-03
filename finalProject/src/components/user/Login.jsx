@@ -29,8 +29,13 @@ function Login() {
   
 
     } else if (userType == 2) {
-      toast.success("User Login Sucessfully")
+      toast.success("Company Login Sucessfully")
       nav("/")
+    }
+    else if(userType == 3){
+      toast.success("User Login Sucessfully")
+      nav("/company")
+
     }
     else {
       toast.error("Failed to Login")

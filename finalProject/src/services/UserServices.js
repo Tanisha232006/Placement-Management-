@@ -23,8 +23,11 @@ class UserServices {
                 return 1
                 
             }
-            else {
+            else if(userData.userType == 2) {
                 return 2
+            }
+            else{
+                return 3
             }
 
         }
