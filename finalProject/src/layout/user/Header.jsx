@@ -78,14 +78,14 @@ function Header(){
             <li>
               <Link to="/contact">Contact</Link>
             </li>
-            <li className="d-lg-none">
+            {/* <li className="d-lg-none">
               <Link to="/Postajob">
                 <span className="mr-2">+</span> Post a Job
               </Link>
             </li>
             <li className="d-lg-none">
               <Link to="/Login">Log In</Link>
-            </li> 
+            </li>  */}
 
           </ul>
         </nav>
@@ -100,7 +100,7 @@ function Header(){
             </Link>
             <Link
               to="/login"
-              className="btn btn-primary border-width-2 d-none d-lg-inline-block"
+              className="btn btn-primary mx-3 border-width-2 d-none d-lg-inline-block"
             >
               <span className="mr-2 icon-lock_outline" />
               Log In
