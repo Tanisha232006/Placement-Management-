@@ -26,6 +26,8 @@ import ManageCategory from "./components/admin/ManageCategory";
 import Register from "./components/user/Register";
 import ManageJobs from "./components/admin/ManageJobs";
 import AddJobs from "./components/admin/AddJobs";
+import CompLayout from "./layout/company/CompLayout";
+import CompHome from "./components/company/CompHome";
 
 
 function App(){
@@ -65,6 +67,10 @@ function App(){
 
 </Route>
 
+<Route path="/company" element={<CompLayout/>}>
+<Route index element={<CompHome/>}/>
+
+
 
 
 
@@ -76,7 +82,7 @@ function App(){
 
   
     
-
+</Route>
 
   
   

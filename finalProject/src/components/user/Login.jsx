@@ -30,11 +30,11 @@ function Login() {
 
     } else if (userType == 2) {
       toast.success("Company Login Sucessfully")
-      nav("/")
+      nav("/company")
     }
     else if(userType == 3){
       toast.success("User Login Sucessfully")
-      nav("/company")
+      nav("/")
 
     }
     else {
