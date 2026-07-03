@@ -50,6 +50,7 @@ function App(){
      <Route path="/contact" element={<Contact/>}/>
      <Route path="/postajob" element={<Postajob/>}/>
      <Route path="/login" element={<Login/>}/>
+    
 </Route>
 
 <Route path="/admin"element={<Admin_Layout/>}>
