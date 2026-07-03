@@ -30,58 +30,57 @@ function Header(){
               </Link>
             </li>
             <li>
-              <Link to="/About">About</Link>
+              <Link to="/about">About</Link>
             </li>
             <li className="has-children">
-              <Link to="/Joblisting">Job Listings</Link>
+              <Link to="/joblisting">Job Listings</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/Jobsingle">Job Single</Link>
+                  <Link to="/jobsingle">Job Single</Link>
                 </li>
                 <li>
-                  <Link to="/Postjob">Post a Job</Link>
+                  <Link to="/postjob">Post a Job</Link>
                 </li>
               </ul>
             </li>
             <li className="has-children">
-              <Link to="/Pages">Pages</Link>
+              <Link to="/pages">Pages</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/Services">Services</Link>
+                  <Link to="/services">Services</Link>
                 </li>
                 <li>
-                  <Link to="/Servicesingle">Service Single</Link>
+                  <Link to="/servicesingle">Service Single</Link>
                 </li>
                 <li>
-                  <Link to="/Blogsingle">Blog Single</Link>
+                  <Link to="/blogsingle">Blog Single</Link>
                 </li>
                 <li>
-                  <Link to="/Portfolio">Portfolio</Link>
+                  <Link to="/portfolio">Portfolio</Link>
                 </li>
                 <li>
-                  <Link to="/Portfoliosingle">Portfolio Single</Link>
+                  <Link to="/portfoliosingle">Portfolio Single</Link>
                 </li>
                 <li>
-                  <Link to="/Testimonial">Testimonials</Link>
+                  <Link to="/testimonial">Testimonials</Link>
                 </li>
                 <li>
-                  <Link to="/FAQ">Frequently Ask Questions</Link>
+                  <Link to="/faq">Frequently Ask Questions</Link>
                 </li>
                 <li>
-                  <Link to="/Gallery">Gallery</Link>
+                  <Link to="/gallery">Gallery</Link>
                 </li>
               </ul>
             </li>
             <li>
-              <Link to="/Blog">Blog</Link>
+              <Link to="/blog">Blog</Link>
             </li>
             <li>
-              <Link to="/Contact">Contact</Link>
+              <Link to="/contact">Contact</Link>
             </li>
-
-            {/* <li className="d-lg-none">
+            <li className="d-lg-none">
               <Link to="/Postajob">
-                <span className="mr-2"></span> Register
+                <span className="mr-2">+</span> Post a Job
               </Link>
             </li>
             <li className="d-lg-none">

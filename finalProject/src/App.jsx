@@ -47,17 +47,14 @@ function App(){
      <Route path="/Gallery" element={<Gallery/>}/>
      <Route path="/Blog" element={<Blog/>}/>
      <Route path="/Contact" element={<Contact/>}/>
-     {/* Extra */}
-     {/* <Route path="/Postajob" element={<Postajob/>}/> */}
-     <Route path="/login" element={<Login/>}/>
-     <Route path="/register" element={<Register/>}/>
-
+     <Route path="/Postajob" element={<Postajob/>}/>
+     <Route path="/Login" element={<Login/>}/>
 </Route>
 
 <Route path="/admin"element={<Admin_Layout/>}>
      <Route index element={<Admin_Home/>}/>
-     <Route path="/admin/Addcategory" element={<Addcategory/>}/>
-     <Route path="/admin/ManageCategory" element={<ManageCategory/>}/>
+     <Route path="/admin/addcategory" element={<Addcategory/>}/>
+     <Route path="/admin/managecategory" element={<ManageCategory/>}/>
 
 </Route>
 

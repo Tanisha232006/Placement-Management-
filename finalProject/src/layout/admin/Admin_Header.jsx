@@ -25,58 +25,58 @@ function Admin_Header(){
         <nav className="mx-auto site-navigation">
           <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
             <li>
-              <Link to="/" className="nav-link active">
+              <Link to="/Admin_Home" className="nav-link active">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/About">About</Link>
+              <Link to="/about">About</Link>
             </li>
             <li className="has-children">
               <Link to="/admin">Category</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/admin/AddCategory">Add Category</Link>
+                  <Link to="/admin/addcategory">Add Category</Link>
                 </li>
                 <li>
-                  <Link to="/admin/ManageCategory">Manage Category</Link>
+                  <Link to="/admin/managecategory">Manage Category</Link>
                 </li>
               </ul>
             </li>
             <li className="has-children">
-              <Link to="/Pages">Pages</Link>
+              <Link to="/pages">Pages</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/Services">Services</Link>
+                  <Link to="/services">Services</Link>
                 </li>
                 <li>
-                  <Link to="/Servicesingle">Service Single</Link>
+                  <Link to="/servicesingle">Service Single</Link>
                 </li>
                 <li>
-                  <Link to="/Blogsingle">Blog Single</Link>
+                  <Link to="/blogsingle">Blog Single</Link>
                 </li>
                 <li>
-                  <Link to="/Portfolio">Portfolio</Link>
+                  <Link to="/portfolio">Portfolio</Link>
                 </li>
                 <li>
-                  <Link to="/Portfoliosingle">Portfolio Single</Link>
+                  <Link to="/portfoliosingle">Portfolio Single</Link>
                 </li>
                 <li>
-                  <Link to="/Testimonial">Testimonials</Link>
+                  <Link to="/testimonial">Testimonials</Link>
                 </li>
                 <li>
-                  <Link to="/FAQ">Frequently Ask Questions</Link>
+                  <Link to="/faq">Frequently Ask Questions</Link>
                 </li>
                 <li>
-                  <Link to="/Gallery">Gallery</Link>
+                  <Link to="/gallery">Gallery</Link>
                 </li>
               </ul>
             </li>
             <li>
-              <Link to="/Blog">Blog</Link>
+              <Link to="/blog">Blog</Link>
             </li>
             <li>
-              <Link to="/Contact">Contact</Link>
+              <Link to="/contact">Contact</Link>
             </li>
             <li className="d-lg-none">
               <Link to="/Postajob">
