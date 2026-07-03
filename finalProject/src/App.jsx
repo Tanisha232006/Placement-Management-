@@ -32,28 +32,28 @@ function App(){
 <Routes>
   <Route path="/" element={<Userlayout/>}>
      <Route index element={<Home/>}/>
-     <Route path="/About" element={<About/>}/>
-     <Route path="/Jobsingle" element={<Jobsingle/>}/>
-     <Route path="/Postjob" element={<Postjob/>}/>
-     <Route path="/Joblisting" element={<Joblisting/>}/>
-     <Route path="/Services" element={<Services/>}/>
-     <Route path="/Servicesingle" element={<Servicesingle/>}/>
-     <Route path="/Blogsingle" element={<Blogsingle/>}/>
-     <Route path="/Portfolio" element={<Portfolio/>}/>
-     <Route path="/Portfoliosingle" element={<Portfoliosingle/>}/>
-     <Route path="/Testimonial" element={<Testimonial/>}/>
-     <Route path="/FAQ" element={<FAQ/>}/>
-     <Route path="/Gallery" element={<Gallery/>}/>
-     <Route path="/Blog" element={<Blog/>}/>
-     <Route path="/Contact" element={<Contact/>}/>
-     <Route path="/Postajob" element={<Postajob/>}/>
+     <Route path="/about" element={<About/>}/>
+     <Route path="/jobsingle" element={<Jobsingle/>}/>
+     <Route path="/postjob" element={<Postjob/>}/>
+     <Route path="/joblisting" element={<Joblisting/>}/>
+     <Route path="/services" element={<Services/>}/>
+     <Route path="/servicesingle" element={<Servicesingle/>}/>
+     <Route path="/blogsingle" element={<Blogsingle/>}/>
+     <Route path="/portfolio" element={<Portfolio/>}/>
+     <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
+     <Route path="/testimonial" element={<Testimonial/>}/>
+     <Route path="/faq" element={<FAQ/>}/>
+     <Route path="/gallery" element={<Gallery/>}/>
+     <Route path="/blog" element={<Blog/>}/>
+     <Route path="/contact" element={<Contact/>}/>
+     <Route path="/postajob" element={<Postajob/>}/>
      <Route path="/Login" element={<Login/>}/>
 </Route>
 
 <Route path="/admin"element={<Admin_Layout/>}>
      <Route index element={<Admin_Home/>}/>
-     <Route path="/admin/Addcategory" element={<Addcategory/>}/>
-     <Route path="/admin/ManageCategory" element={<ManageCategory/>}/>
+     <Route path="/admin/addcategory" element={<Addcategory/>}/>
+     <Route path="/admin/managecategory" element={<ManageCategory/>}/>
 
 </Route>
 
