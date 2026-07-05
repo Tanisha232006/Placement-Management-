@@ -5,8 +5,8 @@ import { toast } from "react-toastify"
 import UserServices from "../../services/UserServices"
 
 function Login() {
-  const [email, setEmail] = useState()
-  const [password, setPassword] = useState()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [load, setLoad] = useState(false)
 
   const nav = useNavigate()
@@ -20,7 +20,7 @@ function Login() {
 
     let userType = await UserServices.login(email, password)
 
-    console.log(userType);
+   
 
     if (userType == 1) {
       toast.success("Admin Login succesfully")
@@ -41,8 +41,8 @@ function Login() {
       toast.error("Failed to Login")
     }
     setLoad(false)
-    console.log(email)
-    console.log(password)
+    
+   
 
     // Without Firebase Login code (Additional)
 
@@ -111,7 +111,7 @@ function Login() {
                           onChange={(e) => {
                             setEmail(e.target.value)
                           }}
-                          type="text"
+                          type="email"
                           id="fname"
                           className="form-control"
                           placeholder="Email address"

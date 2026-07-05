@@ -1,9 +1,66 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import StudentRegisterServices from "../../services/StudentRegisterServices";
+import { toast } from "react-toastify";
+import CompanyRegisterServices from "../../services/CompanyRegisterServices";
 
 function Register() {
   const [student, setStudent] = useState(true);
+const[fullName,setfullName]=useState("");
+const[studentEmail,setstudentEmail]=useState("");
+const[password,setpassword]=useState("");
+const[confirmPassword,setconfirmPassword]=useState("");
+
+const[companyName,setcompanyName]=useState("")
+  const[ownerName,setownerName]=useState("" )
+    const[companyEmail,setcompanyEmail]=useState("")
+    const[address,setaddress]=useState("")
+    const[companyPassword,setcompanyPassword]=useState("")
+    const[confirmPass,setconfirmPass]=useState("")
+
+
+
+const HandleForm=async(e)=>{
+  e.preventDefault()
+  console.log(student);
+  
+if(student){
+  let data={
+    fullName:fullName,
+    email:studentEmail,
+    password:password,
+    confirmPassword:confirmPassword
+  }
+   let Result= await StudentRegisterServices.Add(data)
+          if(Result==1){
+              toast.success("You has been Registered")
+          }else{
+              toast.error("Failed to Register")
+  
+          }
+        }
+else{
+  let data={
+    companyName:companyName,
+    ownerName:ownerName,
+    email:companyEmail,
+    address:address,
+    companyPassword:companyPassword,
+    confirmPass:confirmPass
+    
+  }
+  let Result=await CompanyRegisterServices.Add(data)
+  if(Result==1){
+    toast.success("Your Company has been Registered")
+  }
+  else{
+    toast.error("Failed to Register")
+  }
+}
+  
+}
+
 
   return (
     <>
@@ -89,15 +146,32 @@ opacity:1;
 
             {/* Student Form */}
             <div className="register-form student-form">
-              <form className="p-4 border rounded bg-white">
+              <form className="p-4 border rounded bg-white" onSubmit={HandleForm}>
                 <h2 className="mb-4">Register as Student</h2>
 
-                <input className="form-control mb-3" placeholder="Full Name" />
-                <input className="form-control mb-3" placeholder="Email" />
-                <input className="form-control mb-3" type="password" placeholder="Password" />
-                <input className="form-control mb-3" type="password" placeholder="Confirm Password" />
+                <input className="form-control mb-3" placeholder="Full Name" 
+                  value={fullName}
+                  onChange={(e)=>{
+                  setfullName(e.target.value)
+                  }}
+                  />
+                <input className="form-control mb-3" placeholder="Email" 
+                 value={studentEmail}
+                  onChange={(e)=>{
+                  setstudentEmail(e.target.value)
+                  }}/>
+                <input className="form-control mb-3" type="password" placeholder="Password"
+                 value={password}
+                  onChange={(e)=>{
+                  setpassword(e.target.value)
+                  }} />
+                <input className="form-control mb-3" type="password" placeholder="Confirm Password"
+                 value={confirmPassword}
+                  onChange={(e)=>{
+                  setconfirmPassword(e.target.value)
+                  }} />
 
-                <button className="btn btn-primary w-100">
+                <button className="btn btn-primary w-100" type="submit">
                   Register
                 </button>
               </form>
@@ -105,18 +179,44 @@ opacity:1;
 
             {/* Company Form */}
             <div className="register-form company-form">
-              <form className="p-4 border rounded bg-white">
+              <form className="p-4 border rounded bg-white"  onSubmit={HandleForm}>
                 <h2 className="mb-4">Register as Company</h2>
+                <input className="form-control mb-3" id="cn" placeholder="Company Name" 
+                value={companyName}
+                onChange={(e)=>{
+                  setcompanyName(e.target.value)
+                }}
+                />
+                <input className="form-control mb-3" placeholder="Owner Name" 
+                value={ownerName}
+                onChange={(e)=>{
+                  setownerName(e.target.value)
+                }}
+                />
+                <input className="form-control mb-3" placeholder="Company Email"
+                value={companyEmail}
+                onChange={(e)=>{
+                  setcompanyEmail(e.target.value)
+                }} />
+                <input type="text"className="form-control mb-3" placeholder="Address"
+                value={address}
+                onChange={(e)=>{
+                  setaddress(e.target.value)
+                }} />
 
-                <input className="form-control mb-3" placeholder="Company Name" />
-                <input className="form-control mb-3" placeholder="Owner Name" />
-                <input className="form-control mb-3" placeholder="Company Email" />
-                <input type=""className="form-control mb-3" placeholder="Address" />
+                <input className="form-control mb-3" type="password" placeholder="Password"
+                value={companyPassword}
+                onChange={(e)=>{
+                  setcompanyPassword(e.target.value)
+                }} />
+                <input className="form-control mb-3"value={confirmPass}
+                onChange={(e)=>{
+                  setconfirmPass(e.target.value)
+                }} type="password" placeholder="Confirm Password" 
+                
+                />
 
-                <input className="form-control mb-3" type="password" placeholder="Password" />
-                <input className="form-control mb-3" type="password" placeholder="Confirm Password" />
-
-                <button className="btn btn-primary w-100">
+                <button className="btn btn-primary w-100" type="submit">
                   Register
                 </button>
               </form>
