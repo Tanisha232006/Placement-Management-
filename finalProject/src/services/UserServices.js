@@ -48,7 +48,7 @@ const q=query(collection(db,"users"),where("uid","==",uid));
 const snapshot=await getDocs(q);    
 if(!snapshot.empty){
     const userData=snapshot.docs[0].data();
-    return userData.userType;
+    return userData.UserType;
 }
             // const uid = userCreed.user.uid
             // let userDoc = await getDoc(doc(db, dbPath, uid))

@@ -31,7 +31,7 @@ function ComHeader() {
               <Link to="/about">About</Link>
             </li> */}
             <li className="view">
-              <Link to="/company"> View Category</Link>
+              <Link to="/admin/managecategory"> View Category</Link>
               {/* <ul className="dropdown">
                 <li>
                   <Link to="/admin/addcategory">Add Category</Link>
@@ -45,7 +45,7 @@ function ComHeader() {
               <Link to="/pages">Jobs</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/admin/addjobs">Add Jobs</Link>
+                  <Link to="/company/jobadd">Add Jobs</Link>
                 </li>
                 <li>
                   <Link to="/admin/managejobs">Manage Jobs</Link>

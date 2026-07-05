@@ -29,6 +29,7 @@ import AddJobs from "./components/admin/AddJobs";
 import ViewJobs from "./components/user/ViewJobs";
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
+import JobAdd from "./components/company/jobadd";
 
 
 function App(){
@@ -71,6 +72,8 @@ function App(){
 
 <Route path="/company" element={<CompLayout/>}>
 <Route index element={<CompHome/>}/>
+<Route path="/company/jobadd" element={<JobAdd/>}/>
+
 
 
 
