@@ -71,7 +71,7 @@ else{
 .register-wrapper{
 position:relative;
 width:600px;
-height:420px;
+height:500px;
 margin:auto;
 overflow:hidden;
 }
