@@ -16,9 +16,7 @@ try{
          obj.OwnerName = data.ownerName;
          obj.email=data.email;
          obj.Address=data.address;
-         obj.Password=data.companyPassword;
-         obj.ConfirmPassword=data.confirmPass;
-              
+        
          let newData = { ...obj }
          await addDoc(collection(db, dbPath), newData)
          return 1

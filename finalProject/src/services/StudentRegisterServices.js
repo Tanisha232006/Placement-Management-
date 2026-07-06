@@ -13,8 +13,7 @@ try{
         obj.uid=uid;
          obj.FullName = data.fullName;
          obj.email = data.email;
-         obj.Password=data.password;
-         obj.ConfirmPassword=data.confirmPassword;
+        
          let newData = { ...obj }
          await addDoc(collection(db, dbPath), newData)
          return 1

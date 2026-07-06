@@ -4,8 +4,7 @@ export class CompanyRegister_Model{
     OwnerName="";
    email="";
     Address="";
-    Password="";
-    ConfirmPassword="";
+
     UserType=2;
     Status=true;
     CreatedAt=new Date()
