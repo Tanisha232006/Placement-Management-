@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, getDocs } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from "firebase/firestore";
 import { Category_Model } from "../model/Category_Model";
 import { db } from "../firebase"
 
@@ -12,6 +12,7 @@ class CategoryService {
          let obj = new Category_Model()
          obj.CategoryName = data.name;
          obj.Description = data.description
+         obj.image=data.image
          let newData = { ...obj }
          await addDoc(collection(db, dbPath), newData)
          return 1
@@ -60,6 +61,36 @@ class CategoryService {
       return 0
     }
    }
+
+
+   async single(id){
+       try{
+         let cateDocs=await getDoc(doc(db,dbPath,id))
+         return cateDocs.data()
+
+
+       }
+       catch(err){
+         console.log(err)
+       }
+   }
+    async Update(data,id) {
+
+        try {
+            let obj = new Category_Model()
+            obj.CategoryName = data.name
+            obj.Description = data.description
+            obj.image=data.image
+           
+            let newData = { ...obj }
+            await updateDoc(doc(db, dbPath,id), newData)
+            return 1
+
+        } catch (err) {
+            console.log(err);
+            return 0
+
+        }}
 
 }
 export default new CategoryService

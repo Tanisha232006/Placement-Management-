@@ -64,8 +64,12 @@ function ManageCategory() {
                                         <th scope="col">S.No</th>
                                         <th scope="col">Category Name</th>
                                         <th scope="col">Description</th>
+                                        <th scope="col">Image</th>
+                                        
                                         <th scope="col">Status</th>
                                         <th scope="col">Delete</th>
+                                        <th scope="col">Update</th>
+
 
 
 
@@ -82,12 +86,16 @@ function ManageCategory() {
                                                     <th scope="row">{i + 1}</th>
                                                     <td>{el.CategoryName}</td>
                                                     <td>{el.Description}</td>
+                                                                                <td><img width={100} src={el.image} alt="" /></td>
+
                                                     <td>{el.status? "Active":"Blocked"}</td>
                                                     <td>
                                                         <button className="btn btn-danger" onClick={() => deleteCategory(el.id)}>
                                                             Delete
                                                         </button>
                                                     </td>
+                                                <td><Link to={"/admin/updatecategory/"+el.id}className="btn btn-success" >Update</Link></td>
+                        
                                                 </tr>
                                         </>
                                         })

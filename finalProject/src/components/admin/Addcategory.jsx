@@ -2,18 +2,24 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import CategoryServices from "../../services/CategoryServices"
 import { toast } from "react-toastify"
+import CloudinaryServices from "../../services/CloudinaryServices"
 
 function Addcategory(){
     const [load, setload] = useState(false)
 
   const [name, setname]=useState("")
   const [description, setDescription]=useState("")
+  const[image, setimage]=useState(null)
+
        const HandleForm= async (e)=>{
        e.preventDefault()
+     
+let url=await CloudinaryServices.ImgUpload(image)
 
        let data={
       name:name,
-        description:description
+        description:description,
+        image:url
 
        }
        let Result= await CategoryServices.Add(data)
@@ -122,6 +128,30 @@ function Addcategory(){
                 />
               </div>
             </div>
+              <div className="row form-group">
+              <div className="col-md-12">
+                <label className="text-black" htmlFor="description">
+                  image
+                </label>
+                <input
+                type="file"
+                  name="message"
+                  id="message"
+                  cols={30}
+                  rows={7}
+                  className="form-control"
+                  placeholder="Write Description of added Category"
+                  
+                  
+                  
+                onChange={(e)=>{
+                 setimage(e.target.files[0])}}
+                />
+              </div>
+            </div>
+
+
+            
             <div className="row form-group">
               <div className="col-md-12">
                 <input

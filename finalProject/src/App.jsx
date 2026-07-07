@@ -30,6 +30,7 @@ import ViewJobs from "./components/user/ViewJobs";
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
 import JobAdd from "./components/company/jobadd";
+import UpdateCategory from "./components/admin/UpdateCategory";
 
 
 function App(){
@@ -66,6 +67,8 @@ function App(){
      <Route path="/admin/managecategory" element={<ManageCategory/>}/>
      <Route path="/admin/managejobs" element={<ManageJobs/>}/>
      <Route path="/admin/addjobs" element={<AddJobs/>}/>
+     <Route path="/admin/updatecategory/:id" element={<UpdateCategory/>}/>
+
 
 
 </Route>
@@ -73,6 +76,7 @@ function App(){
 <Route path="/company" element={<CompLayout/>}>
 <Route index element={<CompHome/>}/>
 <Route path="/company/jobadd" element={<JobAdd/>}/>
+
 
 
 
