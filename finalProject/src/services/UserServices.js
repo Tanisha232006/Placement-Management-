@@ -17,9 +17,11 @@ const uid= userCreed.user.uid;
 
 
 const q=query(collection(db,"users"),where("uid","==",uid));
-const snapshot=await getDocs(q);    
+const snapshot=await getDocs(q);
+console.log(snapshot)    
 if(!snapshot.empty){
     const userData=snapshot.docs[0].data();
+
     return userData.UserType;
 }
             
