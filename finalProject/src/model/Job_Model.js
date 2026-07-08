@@ -5,10 +5,11 @@ export class Job_Model {
     type = "";
     category = "";
     location = "";
-    require = "";
+    requirement= "";
     experience ="";
     description = "";
-    deadline ;
+    deadline="";
+    file="";
     // compName ="";
     // compDes ="";
     // Web ="";

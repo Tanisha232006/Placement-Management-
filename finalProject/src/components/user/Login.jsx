@@ -18,21 +18,21 @@ function Login() {
 
     // With firebase login system
 
-    let userType = await UserServices.login(email, password)
+    let UserType = await UserServices.login(email, password)
 
    
 
-    if (userType == 1) {
+    if (UserType == 1) {
       toast.success("Admin Login succesfully")
 
       nav("/admin")
   
 
-    } else if (userType == 2) {
+    } else if (UserType == 2) {
       toast.success("Company Login Sucessfully")
       nav("/company")
     }
-    else if(userType == 3){
+    else if(UserType == 3){
       toast.success("User Login Sucessfully")
       nav("/")
 

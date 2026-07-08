@@ -4,6 +4,7 @@ import { auth, db } from "../Firebase";
 import { getDoc, doc, query, collection, getDocs,where } from "firebase/firestore";
 
 import { useNavigate } from "react-router-dom";
+import AuthServices from "./AuthServices";
 
 
 class UserServices {
@@ -15,7 +16,10 @@ class UserServices {
 
 const uid= userCreed.user.uid;
 
-
+ let userDoc = await getDoc(doc(db, "users", uid))
+            let userData = userDoc.data()
+ AuthServices.setData(userData, uid)
+           
 const q=query(collection(db,"users"),where("uid","==",uid));
 const snapshot=await getDocs(q);
 console.log(snapshot)    

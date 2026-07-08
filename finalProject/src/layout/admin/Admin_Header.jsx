@@ -1,9 +1,38 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthServices from "../../services/AuthServices";
+import Swal from "sweetalert2";
+
 
 function Admin_Header(){
   let isLogin = AuthServices.getIsLogin()
+  const nav = useNavigate()
 
+ const logout = () => {
+
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, Logout!"
+    }).then((result) => {
+      if (result.isConfirmed) {
+
+        AuthServices.clear()
+    nav("/login")
+
+        Swal.fire({
+          title: "Logout!",
+          // text: "Your file has been Lo.",
+          icon: "success"
+        });
+      }
+    });
+
+    
+  }
     return(
 <>
 
@@ -64,30 +93,32 @@ function Admin_Header(){
             <li>
               <Link to="/contact">Contact</Link>
             </li>
-            <li className="d-lg-none">
+            {/* <li className="d-lg-none">
               <Link to="/Postajob">
                 <span className="mr-2">+</span> Post a Job
               </Link>
             </li>
             <li className="d-lg-none">
               <Link to="/Login">Log In</Link>
-            </li>
+            </li> */}
           </ul>
         </nav>
         <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
-          <div className="ml-auto">
+          <div className="ml-auto d-flex">
+            
             <Link
               to="/Postajob"
-              className="btn btn-outline-white border-width-2 d-none d-lg-inline-block"
+              className="btn btn-outline-white border-width-2 d-none d-lg-inline-block mx-2"
             >
               <span className="mr-2 icon-add" />
               Post a Job
             </Link>
+            
              {
                   isLogin ?
                     <button onClick={() => {
                       logout()
-                    }} className="nav-link btn">
+                    }} className="nav-link btn btn-success">
                       Logout
                     </button>
                     :
@@ -95,13 +126,14 @@ function Admin_Header(){
                       Login
                     </Link>
                 }
+                
           </div>
-          <Link
+          {/* <Link
             to="#"
             className="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"
           >
             <span className="icon-menu h3 m-0 p-0 mt-2" />
-          </Link>
+          </Link> */}
         </div>
       </div>
     </div>

@@ -3,47 +3,49 @@ import CategoryServices from "../../services/CategoryServices"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import AddJobService from "../../services/AddJobService"
+import CloudinaryServices from "../../services/CloudinaryServices"
 
 function AddJob() {
-  const [load, setload] = useState(false)
-
-  const [title, setTitle] = useState("")
+  // const [load, setload] = useState(false)
+const[file,setfile]=useState(null)
+  const [title, settitle] = useState("")
   
-  const [Type, setType] = useState("")
+  const [type, settype] = useState("")
   const [location, setlocation] = useState("")
-  const [Requiurement, setRequirement] = useState("")
-  const [Experience, setExperience] = useState("")
-  const [Deadline, setDeadline] = useState("")
-  const [description, setDescription] = useState("")
+  const [requirement, setrequirement] = useState("")
+  const [experience, setexperience] = useState("")
+  const [deadline, setdeadline] = useState("")
+  const [description, setdescription] = useState("")
 
-  const [Category, setCategory] = useState("");
+  const [category, setcategory] = useState("");
 
 
-  const [Data, setData] = useState([])
+  const [data, setdata] = useState([])
 
 
 
   const HandleForm = async (e) => {
     e.preventDefault();
+    let url =await CloudinaryServices.ImgUpload(file)
 
     let data = {
       title: title,
-      category: Category,
-      mail: Email,
-      type: Type,
+      category: category,
+      // mail: Email,
+      type: type,
       location: location,
-      require: Requiurement,
-      experience: Experience,
+      requirement: requirement,
+      experience: experience,
       description: description,
-      deadline: Deadline,
-      compName: CompName,
-      compDes: CompDescription,
-      Web: Website,
-      tagline: Tagline,
-      Facebook: Facebook,
-      Twitter: Twitter,
-      Linkdin: Linkdin
-
+      deadline: deadline,
+      // compName: CompName,
+      // compDes: CompDescription,
+      // Web: Website,
+      // tagline: Tagline,
+      // Facebook: Facebook,
+      // Twitter: Twitter,
+      // Linkdin: Linkdin,
+      file:url
     }
 
     let Result = await AddJobService.AddJob(data)
@@ -55,24 +57,24 @@ function AddJob() {
     }
   };
 
-  const FetchData = async () => {
-    try {
-      const result = await CategoryServices.All();
+  // const FetchData = async () => {
+  //   try {
+  //     const result = await CategoryServices.All();
 
-      console.log(result);
-
-
-      setData(result);
-
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     console.log(result);
 
 
-  useEffect(() => {
-    FetchData();
-  }, []);
+  //     setData(result);
+
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
+
+  // useEffect(() => {
+  //   FetchData();
+  // }, []);
 
 
 
@@ -137,7 +139,12 @@ function AddJob() {
                   <br />
                   <label className="btn btn-primary btn-md btn-file">
                     Browse File
-                    <input type="file" hidden="" />
+                    <input type="file" hidden=""
+                    onChange={(e)=>{
+                  setfile(e.target.files[0])
+
+                    }}
+                    />
                   </label>
                 </div>
                 <div className="form-group">
@@ -149,7 +156,7 @@ function AddJob() {
                     placeholder="Product Designer"
                     value={title}
                     onChange={(e) => {
-                      setTitle(e.target.value)
+                      settitle(e.target.value)
                     }}
                     required
                   />
@@ -163,12 +170,12 @@ function AddJob() {
                     data-width="100%"
                     data-live-search="true"
                     title="Select Job Category"
-                    value={Category}
-                    onChange={(e) => setCategory(e.target.value)}
+                    value={category}
+                    onChange={(e) => setcategory(e.target.value)}
                   >
                     <option value="">---select----</option>
 
-                    {Data.map((item) => {
+                    {data.map((item) => {
                      return <option key={item._id} value={item._id}>
                         {item.CategoryName}
                       </option>
@@ -202,9 +209,9 @@ function AddJob() {
                     data-width="100%"
                     data-live-search="true"
                     title="Select Job Type"
-                    value={Type}
+                    value={type}
                     onChange={(e) => {
-                      setType(e.target.value)
+                      settype(e.target.value)
                     }}
                     required
                   >
@@ -219,9 +226,9 @@ function AddJob() {
                     className="form-control"
                     id="job-requiremnt"
                     placeholder=""
-                    value={Requiurement}
+                    value={requirement}
                     onChange={(e) => {
-                      setRequirement(e.target.value)
+                      setrequirement(e.target.value)
                     }}
                     required
                   />
@@ -235,9 +242,9 @@ function AddJob() {
                     data-width="100%"
                     data-live-search="true"
                     title="Experience Required"
-                    value={Experience}
+                    value={experience}
                     onChange={(e) => {
-                      setExperience(e.target.value)
+                      setexperience(e.target.value)
                     }}
                     required
                   >
@@ -254,9 +261,9 @@ function AddJob() {
                     className="form-control"
                     id="last-dateToApply"
                     placeholder=""
-                    value={Deadline}
+                    value={deadline}
                     onChange={(e) => {
-                      setDeadline(e.target.value)
+                      setdeadline(e.target.value)
                     }}
                     required
                   />
@@ -266,7 +273,7 @@ function AddJob() {
                   <div className="editor" id="editor-1">
                     <textarea className=" form-control" rows={12} cols={110} id="" placeholder="Write a Job Description" value={description}
                       onChange={(e) => {
-                        setDescription(e.target.value)
+                        setdescription(e.target.value)
                       }}></textarea>
                   </div>
                 </div>
@@ -277,12 +284,12 @@ function AddJob() {
             <div className="row align-items-center mb-5">
               <div className="col-lg-4 ml-auto">
                 <div className="row">
-                  <div className="col-6">
+                  {/* <div className="col-6">
                     <Link to="#" className="btn btn-block btn-light btn-md">
                       <span className="icon-open_in_new mr-2" />
                       Preview
                     </Link>
-                  </div>
+                  </div> */}
                   <div className="col-6">
                     <button type="submit" className="btn btn-block btn-primary btn-md">
                       Save Job
