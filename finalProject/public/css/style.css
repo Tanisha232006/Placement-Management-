@@ -834,8 +834,8 @@ h1, h2, h3, h4 {
   color: #ced4da; }
 
 .section-hero, .section-hero > .container > .row {
-  height: 100vh;
-  min-height: 900px; }
+  height: 80vh;
+  min-height: 170px; }
 
 .section-hero.inner-page, .section-hero.inner-page > .container > .row {
   height: auto;

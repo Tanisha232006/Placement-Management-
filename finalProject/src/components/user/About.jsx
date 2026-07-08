@@ -21,7 +21,7 @@ function About(){
             Connecting Students with career oppurtunities through a smart,secure,and efficient placement management system
           </p>
         </div>
-        <form method="post" className="search-jobs-form">
+        {/* <form method="post" className="search-jobs-form">
           <div className="row mb-5">
             <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
               <input
@@ -93,7 +93,7 @@ function About(){
               </ul>
             </div>
           </div>
-        </form>
+        </form> */}
       </div>
     </div>
   </div>

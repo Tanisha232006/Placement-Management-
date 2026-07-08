@@ -86,10 +86,10 @@ function Footer(){
             <p className="copyright">
               <small>
                 {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
-                Copyright © All rights reserved | This template is made with{" "}
-                <i className="icon-heart text-danger" aria-hidden="true" /> by{" "}
+                Copyright © All rights reserved | This website is made by{" "}
+                {/* <i className="icon-heart text-danger" aria-hidden="true" /> by{" "} */}
                 <Link to="https://colorlib.com" target="_blank">
-                  Colorlib
+                  GT
                 </Link>
                 {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
               </small>

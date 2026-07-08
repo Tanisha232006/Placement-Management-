@@ -21,10 +21,4 @@ Certifications="";
 Achievements="";
 Languages="";
 Hobbies="";
-
-
-
-
-
-
 }

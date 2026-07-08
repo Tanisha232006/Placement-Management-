@@ -24,7 +24,7 @@ function Home(){
                 A smart platform that connects students, recruiters, and administrators for a seamless placement experience
               </p>
             </div>
-            <form method="post" className="search-jobs-form">
+            {/* <form method="post" className="search-jobs-form">
               <div className="row mb-5">
                 <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input
@@ -96,7 +96,7 @@ function Home(){
                   </ul>
                 </div>
               </div>
-            </form>
+            </form> */}
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ function Home(){
         <span className=" icon-keyboard_arrow_down" />
       </Link>
     </section>
-    <section
+    {/* <section
       className="py-5 bg-image overlay-primary fixed overlay"
       id="next"
       style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
@@ -156,7 +156,7 @@ function Home(){
           </div>
         </div>
       </div>
-    </section>
+    </section> */}
     <section className="site-section">
       <div className="container">
         <div className="row mb-5 justify-content-center">
@@ -359,8 +359,8 @@ function Home(){
             </p>
           </div>
           <div className="col-md-3 ml-auto">
-            <Link to="#" className="btn btn-warning btn-block btn-lg">
-              Sign Up
+            <Link to="register" className="btn btn-warning btn-block btn-lg">
+              Register
             </Link>
           </div>
         </div>
@@ -492,7 +492,7 @@ function Home(){
         </div>
       </div>
     </section>
-    <section
+    {/* <section
       className="pt-5 bg-image overlay-primary fixed overlay"
       style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
     >
@@ -524,7 +524,7 @@ function Home(){
           </div>
         </div>
       </div>
-    </section>
+    </section> */}
     
   
 </>

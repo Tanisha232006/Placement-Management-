@@ -379,14 +379,14 @@ else{
           <button className="btn btn-success  mt-4" >+ Add Certificate</button>
 <h3 className="text-black my-4  pb-2">
          
-           <strong>7. Achievements</strong>  </h3>
+           <strong>8. Achievements</strong>  </h3>
            <textarea  className=" form-control mb-3 " rows={8} cols={110} placeholder="write about your achievements  " 
             value={achievements}
               onChange={(e)=>{
                setachievements(e.target.value)
               }}></textarea>
     <div className="form-group">
-      <h3> <strong>8. Additional Information</strong>  </h3>
+      <h3> <strong>9. Additional Information</strong>  </h3>
        <label htmlFor="company-website-tw">
              Languages Known
             </label>
@@ -418,7 +418,7 @@ else{
       <div className="col-lg-4 ml-auto">
         <div className="row">
           <div className="col-6">
-            <Link to={"PreviewResume/"+id} className="btn btn-block btn-light btn-md">
+            <Link to="PreviewResume" className="btn btn-block btn-light btn-md">
               <span className="icon-open_in_new mr-2" />
               Preview
            </Link>
