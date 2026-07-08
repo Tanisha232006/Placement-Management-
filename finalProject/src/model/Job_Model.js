@@ -1,20 +1,21 @@
 export class Job_Model {
 
     title = "";
-    mail = "";
+    // mail = "";
     type = "";
+    category = "";
     location = "";
     require = "";
-    experience ;
+    experience ="";
     description = "";
     deadline ;
-    compName ="";
-    compDes ="";
-    Web ="";
-    tagline ="";
-    Facebook ="";
-    Twitter ="";
-    Linkdin ="";
+    // compName ="";
+    // compDes ="";
+    // Web ="";
+    // tagline ="";
+    // Facebook ="";
+    // Twitter ="";
+    // Linkdin ="";
     status = true;
     createAt = new Date;
 
