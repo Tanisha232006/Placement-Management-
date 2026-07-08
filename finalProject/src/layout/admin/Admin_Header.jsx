@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import AuthServices from "../../services/AuthServices";
 
 function Admin_Header(){
+  let isLogin = AuthServices.getIsLogin()
+
     return(
 <>
 
@@ -80,13 +83,18 @@ function Admin_Header(){
               <span className="mr-2 icon-add" />
               Post a Job
             </Link>
-            <Link
-              to="/Login"
-              className="btn btn-primary border-width-2 d-none d-lg-inline-block"
-            >
-              <span className="mr-2 icon-lock_outline" />
-              Log In
-            </Link>
+             {
+                  isLogin ?
+                    <button onClick={() => {
+                      logout()
+                    }} className="nav-link btn">
+                      Logout
+                    </button>
+                    :
+                    <Link to="/login" className="nav-link">
+                      Login
+                    </Link>
+                }
           </div>
           <Link
             to="#"

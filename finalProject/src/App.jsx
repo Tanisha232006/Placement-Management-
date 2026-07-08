@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes ,Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./components/user/Home";
 import Userlayout from "./layout/user/Userlayout";
 import Header from "./layout/user/Header";
@@ -25,82 +25,69 @@ import Addcategory from "./components/admin/Addcategory";
 import ManageCategory from "./components/admin/ManageCategory";
 import Register from "./components/user/Register";
 import ManageJobs from "./components/admin/ManageJobs";
-import AddJobs from "./components/admin/AddJobs";
+import AddJobs from "./components/company/AddJob";
 import ViewJobs from "./components/user/ViewJobs";
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
-import JobAdd from "./components/company/jobadd";
+// import JobAdd from "./components/company/jobadd";
 import UpdateCategory from "./components/admin/UpdateCategory";
 
 
-function App(){
-  return(
-<>
-<BrowserRouter>
-<Routes>
-  <Route path="/" element={<Userlayout/>}>
-     <Route index element={<Home/>}/>
-     <Route path="/about" element={<About/>}/>
-     <Route path="/jobsingle" element={<Jobsingle/>}/>
-     <Route path="/postjob" element={<Postjob/>}/>
-     <Route path="/joblisting" element={<Joblisting/>}/>
-     <Route path="/services" element={<Services/>}/>
-     <Route path="/servicesingle" element={<Servicesingle/>}/>
-     <Route path="/blogsingle" element={<Blogsingle/>}/>
-     <Route path="/portfolio" element={<Portfolio/>}/>
-     <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
-     <Route path="/testimonial" element={<Testimonial/>}/>
-     <Route path="/FAQ" element={<FAQ/>}/>
-     <Route path="/gallery" element={<Gallery/>}/>
-     <Route path="/blog" element={<Blog/>}/>
-     <Route path="/contact" element={<Contact/>}/>
-     <Route path="/register" element={<Register/>}/>
-     <Route path="/login" element={<Login/>}/>
-     <Route path="/view-jobs" element={<ViewJobs/>} />
-
-    
-</Route>
-
-<Route path="/admin"element={<Admin_Layout/>}>
-     <Route index element={<Admin_Home/>}/>
-     <Route path="/admin/addcategory" element={<Addcategory/>}/>
-     <Route path="/admin/managecategory" element={<ManageCategory/>}/>
-     <Route path="/admin/managejobs" element={<ManageJobs/>}/>
-     <Route path="/admin/addjobs" element={<AddJobs/>}/>
-     <Route path="/admin/updatecategory/:id" element={<UpdateCategory/>}/>
+function App() {
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Userlayout />}>
+            <Route index element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/jobsingle" element={<Jobsingle />} />
+            <Route path="/postjob" element={<Postjob />} />
+            <Route path="/joblisting" element={<Joblisting />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/servicesingle" element={<Servicesingle />} />
+            <Route path="/blogsingle" element={<Blogsingle />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfoliosingle" element={<Portfoliosingle />} />
+            <Route path="/testimonial" element={<Testimonial />} />
+            <Route path="/FAQ" element={<FAQ />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/view-jobs" element={<ViewJobs />} />
 
 
+          </Route>
 
-</Route>
-
-<Route path="/company" element={<CompLayout/>}>
-<Route index element={<CompHome/>}/>
-<Route path="/company/jobadd" element={<JobAdd/>}/>
+          <Route path="/admin" element={<Admin_Layout />}>
+            <Route index element={<Admin_Home />} />
+            <Route path="/admin/addcategory" element={<Addcategory />} />
+            <Route path="/admin/managecategory" element={<ManageCategory />} />
+            <Route path="/admin/managejobs" element={<ManageJobs />} />
+            <Route path="/admin/addjobs" element={<AddJobs />} />
+            <Route path="/admin/updatecategory/:id" element={<UpdateCategory />} />
 
 
 
+          </Route>
+
+          <Route path="/company" element={<CompLayout />}>
+            <Route index element={<CompHome />} />
+            <Route path="/company/addjobs" element={<AddJobs />} />
 
 
+          </Route>
 
 
 
 
 
-
-
-
-  
-    
-</Route>
-
-  
-  
-  
-
-</Routes>
-</BrowserRouter>
-<ToastContainer/>
-</>
+        </Routes>
+      </BrowserRouter>
+      <ToastContainer />
+    </>
 
   );
 }
