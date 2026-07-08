@@ -31,32 +31,36 @@ import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
 // import JobAdd from "./components/company/jobadd";
 import UpdateCategory from "./components/admin/UpdateCategory";
+import CreateResume from "./components/user/CreateResume";
 
 
-function App() {
-  return (
-    <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Userlayout />}>
-            <Route index element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/jobsingle" element={<Jobsingle />} />
-            <Route path="/postjob" element={<Postjob />} />
-            <Route path="/joblisting" element={<Joblisting />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/servicesingle" element={<Servicesingle />} />
-            <Route path="/blogsingle" element={<Blogsingle />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/portfoliosingle" element={<Portfoliosingle />} />
-            <Route path="/testimonial" element={<Testimonial />} />
-            <Route path="/FAQ" element={<FAQ />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/view-jobs" element={<ViewJobs />} />
+function App(){
+  return(
+<>
+<BrowserRouter>
+<Routes>
+  <Route path="/" element={<Userlayout/>}>
+     <Route index element={<Home/>}/>
+     <Route path="/about" element={<About/>}/>
+     <Route path="/jobsingle" element={<Jobsingle/>}/>
+     <Route path="/postjob" element={<Postjob/>}/>
+     <Route path="/joblisting" element={<Joblisting/>}/>
+     <Route path="/services" element={<Services/>}/>
+     <Route path="/servicesingle" element={<Servicesingle/>}/>
+     <Route path="/blogsingle" element={<Blogsingle/>}/>
+     <Route path="/portfolio" element={<Portfolio/>}/>
+     <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
+     <Route path="/testimonial" element={<Testimonial/>}/>
+     <Route path="/FAQ" element={<FAQ/>}/>
+     <Route path="/gallery" element={<Gallery/>}/>
+     <Route path="/blog" element={<Blog/>}/>
+     <Route path="/contact" element={<Contact/>}/>
+     <Route path="/register" element={<Register/>}/>
+     <Route path="/login" element={<Login/>}/>
+     <Route path="/view-jobs" element={<ViewJobs/>} />
+     <Route path="/createresume" element={<CreateResume/>} />
+
+
 
 
           </Route>

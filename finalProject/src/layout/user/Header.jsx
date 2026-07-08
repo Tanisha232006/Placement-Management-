@@ -72,6 +72,18 @@ function Header(){
                 </li>
               </ul>
             </li>
+<li className="has-children">
+              <Link to="/pages">Resume</Link>
+              <ul className="dropdown">
+                <li>
+                  <Link to="/createresume">Create Resume</Link>
+                </li>
+                <li>
+                  <Link to="/servicesingle">Upload Resume</Link>
+                </li>
+                </ul>
+                </li>
+
             <li>
               <Link to="/blog">Blog</Link>
             </li>
