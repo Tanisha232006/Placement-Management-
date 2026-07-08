@@ -1,31 +1,33 @@
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, doc, setDoc } from "firebase/firestore";
 import { StudentRegister_Model } from "../model/StudentRegister_Model";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../Firebase";
- const dbPath="users"
+import AuthServices from "./AuthServices";
 
-class StudentRegisterServices{
-  async Add(data){
-try{
-   const userCredential=await createUserWithEmailAndPassword(auth,data.email,data.password);
-   const uid=userCredential.user.uid
- let obj = new StudentRegister_Model()
-        obj.uid=uid;
-         obj.FullName = data.fullName;
-         obj.email = data.email;
-        
-         let newData = { ...obj }
-         await addDoc(collection(db, dbPath), newData)
-         return 1
+const dbPath = "users"
 
+class StudentRegisterServices {
+  async Add(data) {
+    try {
+      let userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+      let uid = userCredential.user.uid
+      let obj = new StudentRegister_Model()
+      // obj.uid=uid;
+      obj.FullName = data.fullName;
+      obj.email = data.email;
 
-}
-catch(err)
-{
-    console.log(err);
-    
-}
+      let newData = { ...obj }
+      await setDoc(doc(db, dbPath, uid), newData)
+      AuthServices.setData(newData, uid)
+      return 1
+
 
     }
+    catch (err) {
+      console.log(err);
+
+    }
+
+  }
 }
 export default new StudentRegisterServices

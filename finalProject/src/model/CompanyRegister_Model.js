@@ -1,5 +1,5 @@
 export class CompanyRegister_Model{
-    uid="";
+    // uid="";
     CompanyName="";
     OwnerName="";
    email="";

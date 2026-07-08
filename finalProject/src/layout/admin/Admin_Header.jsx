@@ -9,7 +9,7 @@ function Admin_Header(){
 
  const logout = () => {
 
-    Swal.fire({
+    swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
       icon: "warning",

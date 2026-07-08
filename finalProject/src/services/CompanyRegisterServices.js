@@ -1,35 +1,36 @@
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, doc, setDoc } from "firebase/firestore";
 import { CompanyRegister_Model } from "../model/CompanyRegister_Model";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../Firebase";
-const dbPath="users"
-class CompanyRegisterServices{
-  async Add(data){
-try{
+import AuthServices from "./AuthServices";
+const dbPath = "users"
+class CompanyRegisterServices {
+    async Add(data) {
+        try {
 
- const userCredential = await createUserWithEmailAndPassword( auth, data.email,  data.companyPassword );
-     
-    const uid = userCredential.user.uid;
- let obj = new CompanyRegister_Model()
- obj.uid=uid;
-         obj.CompanyName = data.companyName;
-         obj.OwnerName = data.ownerName;
-         obj.email=data.email;
-         obj.Address=data.address;
-        
-         let newData = { ...obj }
-         await addDoc(collection(db, dbPath), newData)
-         return 1
-         
-        
+        let userCredential = await createUserWithEmailAndPassword(auth, data.email, data.companyPassword);
+
+        let uid = userCredential.user.uid;
+            let obj = new CompanyRegister_Model()
+            //  obj.uid=uid;
+            obj.CompanyName = data.companyName;
+            obj.OwnerName = data.ownerName;
+            obj.email = data.email;
+            obj.Address = data.address;
+
+            let newData = { ...obj }
+            await setDoc(doc(db, dbPath, uid), newData)
+            AuthServices.setData(newData, uid)
+            return 1
 
 
-}
-catch(err)
-{
-    console.log(err);
-    
-}
+
+
+        }
+        catch (err) {
+            console.log(err);
+
+        }
 
     }
 }

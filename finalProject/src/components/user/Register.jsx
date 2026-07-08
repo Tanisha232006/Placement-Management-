@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import StudentRegisterServices from "../../services/StudentRegisterServices";
 import { toast } from "react-toastify";
 import CompanyRegisterServices from "../../services/CompanyRegisterServices";
@@ -18,12 +18,16 @@ const[companyName,setcompanyName]=useState("")
     const[address,setaddress]=useState("")
     const[companyPassword,setcompanyPassword]=useState("")
     const[confirmPass,setconfirmPass]=useState("")
+    const [load, setLoad]= useState(false)
+    
+    const nav = useNavigate();
 
 
 
 const HandleForm=async(e)=>{
   e.preventDefault()
-  console.log(student);
+  // console.log(student);
+  setLoad(true)
   
 if(student){
   let data={
@@ -35,6 +39,7 @@ if(student){
    let Result= await StudentRegisterServices.Add(data)
           if(Result==1){
               toast.success("You has been Registered")
+              nav("/")
           }else{
               toast.error("Failed to Register")
   
@@ -53,13 +58,14 @@ else{
   let Result=await CompanyRegisterServices.Add(data)
   if(Result==1){
     toast.success("Your Company has been Registered")
+    nav("/company")
   }
   else{
     toast.error("Failed to Register")
   }
 }
-  
-}
+  setLoad(false)
+};
 
 
   return (
