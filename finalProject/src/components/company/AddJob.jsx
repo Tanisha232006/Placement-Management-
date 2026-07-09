@@ -7,9 +7,9 @@ import CloudinaryServices from "../../services/CloudinaryServices"
 
 function AddJob() {
   // const [load, setload] = useState(false)
-const[file,setfile]=useState(null)
+  const [file, setfile] = useState(null)
   const [title, settitle] = useState("")
-  
+
   const [type, settype] = useState("")
   const [location, setlocation] = useState("")
   const [requirement, setrequirement] = useState("")
@@ -26,7 +26,7 @@ const[file,setfile]=useState(null)
 
   const HandleForm = async (e) => {
     e.preventDefault();
-    let url =await CloudinaryServices.ImgUpload(file)
+    let url = await CloudinaryServices.ImgUpload(file)
 
     let data = {
       title: title,
@@ -45,7 +45,7 @@ const[file,setfile]=useState(null)
       // Facebook: Facebook,
       // Twitter: Twitter,
       // Linkdin: Linkdin,
-      file:url
+      file: url
     }
 
     let Result = await AddJobService.AddJob(data)
@@ -140,10 +140,10 @@ const[file,setfile]=useState(null)
                   <label className="btn btn-primary btn-md btn-file">
                     Browse File
                     <input type="file" hidden=""
-                    onChange={(e)=>{
-                  setfile(e.target.files[0])
+                      onChange={(e) => {
+                        setfile(e.target.files[0])
 
-                    }}
+                      }}
                     />
                   </label>
                 </div>
@@ -176,15 +176,15 @@ const[file,setfile]=useState(null)
                     <option value="">---select----</option>
 
                     {data.map((item) => {
-                     return <option key={item.id} value={item.id}>
+                      return <option key={item.id} value={item.id}>
                         {item.CategoryName}
                       </option>
-})}
+                    })}
                   </select>
 
 
                 </div>
-               
+
                 <div className="form-group">
                   <label htmlFor="job-location">Location <span className=" text-danger"> *</span></label>
                   <input
@@ -277,7 +277,7 @@ const[file,setfile]=useState(null)
                       }}></textarea>
                   </div>
                 </div>
-              
+
 
               </div>
             </div>
