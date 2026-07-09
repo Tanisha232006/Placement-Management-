@@ -19,15 +19,30 @@ const uid= userCreed.user.uid;
  let userDoc = await getDoc(doc(db, "users", uid))
             let userData = userDoc.data()
  AuthServices.setData(userData, uid)
-           
-const q=query(collection(db,"users"),where("uid","==",uid));
-const snapshot=await getDocs(q);
-console.log(snapshot)    
-if(!snapshot.empty){
-    const userData=snapshot.docs[0].data();
+ 
+ if(userData.UserType==1){
+    
+    return 1
+ }
+ else if(userData.UserType==2){
+    return 2
+ }
+ else if(userData.UserType==3){
+    return 3
 
-    return userData.UserType;
-}
+ }
+ else{
+    return 0
+ }
+           
+// const q=query(collection(db,"users"),where("uid","==",uid));
+// const snapshot=await getDocs(q);
+// console.log(snapshot)    
+// if(!snapshot.empty){
+//     const userData=snapshot.docs[0].data();
+
+//     return userData.UserType;
+// }
             
 } 
         catch (err) {

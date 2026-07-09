@@ -176,7 +176,7 @@ const[file,setfile]=useState(null)
                     <option value="">---select----</option>
 
                     {data.map((item) => {
-                     return <option key={item._id} value={item._id}>
+                     return <option key={item.id} value={item.id}>
                         {item.CategoryName}
                       </option>
 })}
