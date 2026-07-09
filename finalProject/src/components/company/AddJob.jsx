@@ -57,24 +57,24 @@ function AddJob() {
     }
   };
 
-  // const FetchData = async () => {
-  //   try {
-  //     const result = await CategoryServices.All();
+  const FetchData = async () => {
+    try {
+      const result = await CategoryServices.All();
 
-  //     console.log(result);
-
-
-  //     setData(result);
-
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
+      console.log(result);
 
 
-  // useEffect(() => {
-  //   FetchData();
-  // }, []);
+      setdata(result);
+
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+
+  useEffect(() => {
+    FetchData();
+  }, []);
 
 
 
@@ -173,11 +173,14 @@ function AddJob() {
                     value={category}
                     onChange={(e) => setcategory(e.target.value)}
                   >
-                    <option value="">---select----</option>
 
-                    {data.map((item) => {
-                      return <option key={item.id} value={item.id}>
-                        {item.CategoryName}
+
+                    <option value="" selected disabled>---select----</option>
+                    
+                    {data.map((e) => {
+                     return <option key={e.id} value={e.id}>
+                        {e.CategoryName}
+
                       </option>
                     })}
                   </select>
