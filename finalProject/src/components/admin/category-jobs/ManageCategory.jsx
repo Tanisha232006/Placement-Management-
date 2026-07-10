@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import CategoryServices from '../../services/CategoryServices';
+import CategoryServices from '../../../services/CategoryServices';
 import { toast } from 'react-toastify';
 
-function ManageJobs() {
+function ManageCategory() {
 
     const [load, setLoad] = useState(false);
     const [Data, setData] = useState([])
@@ -23,10 +23,10 @@ function ManageJobs() {
         let res=await CategoryServices.deleteCategory(id)
 
         if(res){
-            toast.success("Job Deleted Successfully")
+            toast.success("Category Deleted Successfully")
         }
         else{
-            toast.error("Failed to Delete Job")
+            toast.error("Failed to Delete Category")
         }
      }
    FetchData()
@@ -40,11 +40,11 @@ function ManageJobs() {
                 <div className="container">
                     <div className="row">
                         <div className="col-md-7">
-                            <h1 className="text-white font-weight-bold">Manage Jobs</h1>
+                            <h1 className="text-white font-weight-bold">Manage Category</h1>
                             <div className="custom-breadcrumbs">
                                 <Link to="/Admin_Home">Home</Link> <span className="mx-2 slash">/</span>
                                 <span className="text-white">
-                                    <strong>Manage Jobs</strong>
+                                    <strong>Manage Category</strong>
                                 </span>
                             </div>
                         </div>
@@ -62,10 +62,14 @@ function ManageJobs() {
                                 <thead>
                                     <tr>
                                         <th scope="col">S.No</th>
-                                        <th scope="col">Job Type</th>
-                                        <th scope="col"> Description</th>
+                                        <th scope="col">Category Name</th>
+                                        <th scope="col">Description</th>
+                                        <th scope="col">Image</th>
+                                        
                                         <th scope="col">Status</th>
                                         <th scope="col">Delete</th>
+                                        <th scope="col">Update</th>
+
 
 
 
@@ -82,12 +86,16 @@ function ManageJobs() {
                                                     <th scope="row">{i + 1}</th>
                                                     <td>{el.CategoryName}</td>
                                                     <td>{el.Description}</td>
+                                                                                <td><img width={100} src={el.image} alt="" /></td>
+
                                                     <td>{el.status? "Active":"Blocked"}</td>
                                                     <td>
                                                         <button className="btn btn-danger" onClick={() => deleteCategory(el.id)}>
                                                             Delete
                                                         </button>
                                                     </td>
+                                                <td><Link to={"/admin/updatecategory/"+el.id}className="btn btn-success" >Update</Link></td>
+                        
                                                 </tr>
                                         </>
                                         })
@@ -159,4 +167,4 @@ function ManageJobs() {
     )
 }
 
-export default ManageJobs
+export default ManageCategory

@@ -1,0 +1,57 @@
+.Cate-section {
+  background: #f8f9fa;
+  padding: 60px 0;
+}
+
+.Cate-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.Cate-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+}
+
+.Cate-img {
+  height: 190px;
+  width: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.Cate-card:hover .Cate-img {
+  transform: scale(1.1);
+}
+
+.Cate-card h5 {
+  transition: 0.3s;
+  font-weight: 700;
+}
+
+.Cate-card:hover h5 {
+  color: #0d6efd;
+}
+
+.Cate-card p {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.Cate-btn {
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.Cate-card:hover .Cate-btn {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.page-link {
+  border-radius: 50%;
+  margin: 0 5px;
+}

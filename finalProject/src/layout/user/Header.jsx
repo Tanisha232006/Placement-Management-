@@ -36,7 +36,7 @@ function Header(){
               <Link to="/joblisting">Job Listings</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/jobsingle">Job Single</Link>
+                  <Link to="/view-category ">View Category</Link>
                 </li>
                 <li>
                   <Link to="/view-jobs">View Jobs</Link>

@@ -21,18 +21,19 @@ import Login from "./components/user/Login";
 import { ToastContainer } from "react-toastify";
 import Admin_Layout from "./layout/admin/Admin_Layout";
 import Admin_Home from "./components/admin/Admin_Home";
-import Addcategory from "./components/admin/Addcategory";
-import ManageCategory from "./components/admin/ManageCategory";
+import Addcategory from "./components/admin/category-jobs/Addcategory";
+import ManageCategory from "./components/admin/category-jobs/ManageCategory";
 import Register from "./components/user/Register";
-import ManageJobs from "./components/admin/ManageJobs";
+import ManageJobs from "./components/admin/category-jobs/ManageJobs";
 import AddJobs from "./components/company/AddJob";
-import ViewJobs from "./components/user/ViewJobs";
+import ViewJobs from "./components/user/apply-job/ViewJobs";
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
 // import JobAdd from "./components/company/jobadd";
-import UpdateCategory from "./components/admin/UpdateCategory";
+import UpdateCategory from "./components/admin/category-jobs/UpdateCategory";
 import CreateResume from "./components/user/CreateResume";
 import PreviewResume from "./components/user/PreviewResume"
+import ViewCategory from "./components/user/apply-job/ViewCategory";
 
 function App(){
   return(
@@ -59,6 +60,7 @@ function App(){
      <Route path="/login" element={<Login/>}/>
      <Route path="/view-jobs" element={<ViewJobs/>} />
      <Route path="/createresume" element={<CreateResume/>} />
+     <Route path="/view-category" element={<ViewCategory/>} />
      
 
 

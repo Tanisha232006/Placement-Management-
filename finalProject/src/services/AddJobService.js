@@ -1,6 +1,6 @@
 // import { data } from "react-router-dom";
 import { Job_Model } from "../model/Job_Model";
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase";
 
 const  dbPath = "jobs"
@@ -20,7 +20,7 @@ const  dbPath = "jobs"
            obj.file=data.file
             
         let newData = {...obj}
-        console.log(newData);
+        // console.log(newData);
         
         await addDoc(collection(db, dbPath), newData)
         return 1
@@ -33,6 +33,27 @@ const  dbPath = "jobs"
         }
 
     }
+     async Show() {
+          try {
+    
+             let JobDocs = await getDocs(collection(db, dbPath))
+             let JobData = JobDocs.docs.map((el) => {
+                return { id: el.id, ...el.data() }
+    
+             })
+    
+             
+             
+             return JobData
+    
+    
+          }
+          catch (err) {
+             console.log(err);
+    
+    
+          }
+       }
     
 }
 

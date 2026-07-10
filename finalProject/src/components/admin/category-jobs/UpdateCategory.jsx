@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
-import CategoryServices from "../../services/CategoryServices"
+import CategoryServices from "../../../services/CategoryServices"
 import { toast } from "react-toastify"
-import CloudinaryServices from "../../services/CloudinaryServices"
+import CloudinaryServices from "../../../services/CloudinaryServices"
 
 
 function UpdateCategory() {

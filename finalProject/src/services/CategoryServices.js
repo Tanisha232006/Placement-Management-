@@ -13,6 +13,7 @@ class CategoryService {
          obj.CategoryName = data.name;
          obj.Description = data.description
          obj.image=data.image
+      
          let newData = { ...obj }
          await addDoc(collection(db, dbPath), newData)
          return 1
