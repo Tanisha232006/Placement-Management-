@@ -1,0 +1,183 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* body{
+    background:#edf2f7;
+    padding:30px;
+} */
+
+.resume{
+    width:210mm;
+    margin:auto;
+    display:flex;
+    background:#fff;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    border-radius:10px;
+    overflow:hidden;
+    min-height:290mm;
+    
+}
+
+/* LEFT SIDE */
+
+.left{
+    width:32%;
+    background:#0f4c81;
+    color:white;
+    padding:35px 25px;
+}
+
+.profile{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.profile h1{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.profile h3{
+    font-size:18px;
+    color:#d9e8ff;
+    font-weight:400;
+}
+
+.box{
+    margin-bottom:30px;
+}
+
+.box h2{
+    font-size:20px;
+    margin-bottom:15px;
+    border-bottom:2px solid rgba(224, 222, 222, 0.4);
+    padding-bottom:8px;
+}
+
+.box p{
+    margin-bottom:10px;
+    line-height:24px;
+    word-break:break-word;
+}
+
+.box b{
+    display:block;
+    margin-bottom:4px;
+    color:#ffffff;
+}
+
+.box ul{
+    padding-left:20px;
+}
+
+.box li{
+    margin-bottom:8px;
+}
+
+/* RIGHT SIDE */
+
+.right{
+    width:68%;
+    padding:40px;
+}
+
+.section{
+    margin-bottom:30px;
+}
+
+.section h2{
+    color:#0f4c81;
+    font-size:22px;
+    margin-bottom:15px;
+    border-left:6px solid #0f4c81;
+    padding-left:12px;
+}
+
+.section p{
+    line-height:28px;
+    color:#444;
+    text-align:justify;
+}
+
+.item{
+    margin-bottom:20px;
+}
+
+.item h3{
+    color:#222;
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.item h4{
+    color:#0f4c81;
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.item p{
+    margin-bottom:6px;
+}
+
+.signature{
+    margin-top:60px;
+    text-align:right;
+}
+
+.signature h3{
+    color:#0f4c81;
+    font-size:22px;
+}
+
+/* TABLE STYLE (if you add education in table later) */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th{
+    background:#0f4c81;
+    color:white;
+    padding:10px;
+}
+
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+/* PRINT */
+
+@media print{
+
+body{
+    background:white;
+    padding:0;
+}
+
+.resume{
+    width:100%;
+    margin:0;
+    box-shadow:none;
+    border-radius:0;
+}
+
+.left{
+    background:#0f4c81 !important;
+    color:white !important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+}
+
+.section h2{
+    color:#0f4c81 !important;
+}
+
+}

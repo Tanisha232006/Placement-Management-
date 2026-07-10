@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
 import ResumeServices from "../../services/ResumeServices"
 
@@ -28,7 +28,7 @@ const[achievements,setachievements]=useState("")
 const[languages,setlanguages]=useState("")
 // const[languages,setlanguages]=useState("")
 const[hobbies,sethobbies]=useState("")
-
+const nav=useNavigate()
 const HandleForm=async (e)=>{
 e.preventDefault()
 console.log("form submit")
@@ -56,9 +56,10 @@ achievements:achievements,
 languages:languages,
 hobbies:hobbies
 }
-let result=await ResumeServices.Add(data)
-if(result==1){
+let id=await ResumeServices.Add(data)
+if(id){
     toast.success("Resume is Created Successfully")
+    nav(`/previewresume/${id}`)
 }
 else{
     toast.error("Failed to Create Resume")
@@ -365,18 +366,18 @@ else{
          
            <strong>7. Certifications</strong>  </h3>
            <label htmlFor="company-website-tw">
-              Upload Your Certificates here!
+             
             </label>
-            <input
-              type="file"
-              className="form-control"
-              id="company-website-tw"
-               value={certifications}
+ <textarea  className=" form-control " rows={8} cols={110} placeholder="Write about your certifications " 
+           value={certifications}
               onChange={(e)=>{
                setcertifications(e.target.value)
-              }}
-            />
-          <button className="btn btn-success  mt-4" >+ Add Certificate</button>
+              }}></textarea>
+              
+             
+             
+            
+       
 <h3 className="text-black my-4  pb-2">
          
            <strong>8. Achievements</strong>  </h3>
@@ -417,12 +418,12 @@ else{
              <div className="row align-items-center mb-5">
       <div className="col-lg-4 ml-auto">
         <div className="row">
-          <div className="col-6">
-            <Link to="PreviewResume" className="btn btn-block btn-light btn-md">
+          {/* <div className="col-6">
+            <Link to="previewresume" className="btn btn-block btn-light btn-md">
               <span className="icon-open_in_new mr-2" />
               Preview
            </Link>
-          </div>
+          </div> */}
           <div className="col-6">
             <button className="btn btn-success">
               Create resume

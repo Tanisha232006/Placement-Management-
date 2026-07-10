@@ -32,7 +32,7 @@ import CompHome from "./components/company/CompHome";
 // import JobAdd from "./components/company/jobadd";
 import UpdateCategory from "./components/admin/UpdateCategory";
 import CreateResume from "./components/user/CreateResume";
-
+import PreviewResume from "./components/user/PreviewResume"
 
 function App(){
   return(
@@ -59,11 +59,13 @@ function App(){
      <Route path="/login" element={<Login/>}/>
      <Route path="/view-jobs" element={<ViewJobs/>} />
      <Route path="/createresume" element={<CreateResume/>} />
+     
 
 
 
 
           </Route>
+<Route path="/previewresume/:id" element={<PreviewResume/>} />
 
           <Route path="/admin" element={<Admin_Layout />}>
             <Route index element={<Admin_Home />} />

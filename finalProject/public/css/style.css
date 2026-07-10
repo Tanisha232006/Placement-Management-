@@ -1135,7 +1135,7 @@ h1, h2, h3, h4 {
     flex: 0 0 180px;
     margin-bottom: 0;
     background-size: cover;
-    background-position: center center; }
+    background-position: center; }
     @media (max-width: 1199.98px) {
       .block__86547 figure {
         height: 200px; } }

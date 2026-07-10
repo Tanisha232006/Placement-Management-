@@ -1,4 +1,4 @@
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc } from "firebase/firestore";
 import { ResumeModel } from "../model/ResumeModel"
 import { db } from "../Firebase";
 
@@ -31,9 +31,9 @@ obj.Hobbies=data.hobbies;
 
 
 let newData={...obj}
-await addDoc(collection(db,"Resumes"),newData)
+const docRef=await addDoc(collection(db,"Resumes"),newData)
+return docRef.id;
 
-return 1;
 
 
 }
@@ -43,5 +43,24 @@ console.log(err)
 
 
 }
-}
+async getById(id){
+   try{
+         let resDocs=await getDoc(doc(db,"Resumes",id))
+         return resDocs.data()
+
+
+       }
+       catch(err){
+         console.log(err)
+       }
+   }
+   }
+  
+
+
+
+
+
+
+
 export default new ResumeServices
