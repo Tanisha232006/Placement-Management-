@@ -41,7 +41,7 @@ function ViewCategory() {
                 </div>
             </section>
 
-            {/* Blog Cards */}
+            
             <section className="Cate-section">
                 <div className="container">
                     <div className="row">
@@ -75,7 +75,7 @@ function ViewCategory() {
                                             to="/blog-single"
                                             className="btn btn-outline-primary blog-btn px-4"
                                         >
-                                           Related Jobs &rarr;
+                                           Related Jobs &rarr; 
                                         </Link>
                                     </div>
 

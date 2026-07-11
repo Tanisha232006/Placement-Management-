@@ -31,53 +31,53 @@ import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
 // import JobAdd from "./components/company/jobadd";
 import UpdateCategory from "./components/admin/category-jobs/UpdateCategory";
-import CreateResume from "./components/user/CreateResume";
-import PreviewResume from "./components/user/PreviewResume"
+import CreateResume from "./components/user/resume-template/CreateResume";
+import PreviewResume from "./components/user/resume-template/PreviewResume";
 
 import ViewCategory from "./components/user/apply-job/ViewCategory";
-
-import ChooseTemplate from "./components/user/ChooseTemplate";
-
-
-function App(){
-  return(
-<>
-<BrowserRouter>
-<Routes>
-  <Route path="/" element={<Userlayout/>}>
-     <Route index element={<Home/>}/>
-     <Route path="/about" element={<About/>}/>
-     <Route path="/jobsingle" element={<Jobsingle/>}/>
-     <Route path="/postjob" element={<Postjob/>}/>
-     <Route path="/joblisting" element={<Joblisting/>}/>
-     <Route path="/services" element={<Services/>}/>
-     <Route path="/servicesingle" element={<Servicesingle/>}/>
-     <Route path="/blogsingle" element={<Blogsingle/>}/>
-     <Route path="/portfolio" element={<Portfolio/>}/>
-     <Route path="/portfoliosingle" element={<Portfoliosingle/>}/>
-     <Route path="/testimonial" element={<Testimonial/>}/>
-     <Route path="/FAQ" element={<FAQ/>}/>
-     <Route path="/gallery" element={<Gallery/>}/>
-     <Route path="/blog" element={<Blog/>}/>
-     <Route path="/contact" element={<Contact/>}/>
-     <Route path="/register" element={<Register/>}/>
-     <Route path="/login" element={<Login/>}/>
-     <Route path="/view-jobs" element={<ViewJobs/>} />
-
-     
-     <Route path="/view-category" element={<ViewCategory/>} />
+import ChooseTemplate from "./components/user/resume-template/ChooseTemplate";
 
 
-     
+
+function App() {
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Userlayout />}>
+            <Route index element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/jobsingle" element={<Jobsingle />} />
+            <Route path="/postjob" element={<Postjob />} />
+            <Route path="/joblisting" element={<Joblisting />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/servicesingle" element={<Servicesingle />} />
+            <Route path="/blogsingle" element={<Blogsingle />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfoliosingle" element={<Portfoliosingle />} />
+            <Route path="/testimonial" element={<Testimonial />} />
+            <Route path="/FAQ" element={<FAQ />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/view-jobs" element={<ViewJobs />} />
+
+            <Route path="/createresume" element={<CreateResume />} />
+
+            <Route path="/view-category" element={<ViewCategory />} />
+
+
+
 
 
 
 
           </Route>
-     <Route path="/createresume" element={<CreateResume/>} />
 
-<Route path="/previewresume/:id" element={<PreviewResume/>} />
-<Route path="/choosetemplate/:id" element={<ChooseTemplate/>}/>
+          <Route path="/previewresume/:id" element={<PreviewResume />} />
+          <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
           <Route path="/admin" element={<Admin_Layout />}>
             <Route index element={<Admin_Home />} />
             <Route path="/admin/addcategory" element={<Addcategory />} />

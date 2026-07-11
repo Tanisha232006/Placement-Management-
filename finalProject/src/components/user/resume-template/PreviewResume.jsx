@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import ResumeServices from '../../services/ResumeServices'
+import ResumeServices from '../../../services/ResumeServices'
 import html2pdf from "html2pdf.js";
 import Template1 from './Template1';
 import Template2 from './Template2';
