@@ -59,7 +59,7 @@ hobbies:hobbies
 let id=await ResumeServices.Add(data)
 if(id){
     toast.success("Resume is Created Successfully")
-    nav(`/previewresume/${id}`)
+    nav(`/choosetemplate/${id}`)
 }
 else{
     toast.error("Failed to Create Resume")

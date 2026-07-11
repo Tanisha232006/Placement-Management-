@@ -33,7 +33,11 @@ import CompHome from "./components/company/CompHome";
 import UpdateCategory from "./components/admin/category-jobs/UpdateCategory";
 import CreateResume from "./components/user/CreateResume";
 import PreviewResume from "./components/user/PreviewResume"
+
 import ViewCategory from "./components/user/apply-job/ViewCategory";
+
+import ChooseTemplate from "./components/user/ChooseTemplate";
+
 
 function App(){
   return(
@@ -59,16 +63,21 @@ function App(){
      <Route path="/register" element={<Register/>}/>
      <Route path="/login" element={<Login/>}/>
      <Route path="/view-jobs" element={<ViewJobs/>} />
-     <Route path="/createresume" element={<CreateResume/>} />
+
+     
      <Route path="/view-category" element={<ViewCategory/>} />
+
+
      
 
 
 
 
           </Route>
-<Route path="/previewresume/:id" element={<PreviewResume/>} />
+     <Route path="/createresume" element={<CreateResume/>} />
 
+<Route path="/previewresume/:id" element={<PreviewResume/>} />
+<Route path="/choosetemplate/:id" element={<ChooseTemplate/>}/>
           <Route path="/admin" element={<Admin_Layout />}>
             <Route index element={<Admin_Home />} />
             <Route path="/admin/addcategory" element={<Addcategory />} />

@@ -1,0 +1,233 @@
+/* ===========================
+        Template 3 CSS
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.template3{
+    width:210mm;
+    min-height:297mm;
+    margin:20px auto;
+    background:#ffffff;
+    display:flex;
+    font-family:'Segoe UI',sans-serif;
+    box-shadow:0 0 25px rgba(0,0,0,.15);
+}
+
+/* ===========================
+        LEFT PANEL
+=========================== */
+
+.left-panel{
+    width:32%;
+    background:linear-gradient(180deg,#4F46E5,#6D5BFF);
+    color:#fff;
+    padding:30px 20px;
+}
+
+/* .profile-img{
+    display:flex;
+    justify-content:center;
+    margin-bottom:30px;
+} */
+
+/* .circle{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:#fff;
+    color:#4F46E5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    border:5px solid rgba(255,255,255,.4);
+} */
+
+.sidebar-section{
+    margin-bottom:30px;
+}
+
+.sidebar-section h3{
+    font-size:20px;
+    margin-bottom:15px;
+    border-bottom:2px solid rgba(255,255,255,.5);
+    padding-bottom:8px;
+}
+
+.sidebar-section p{
+    margin-bottom:8px;
+    font-size:14px;
+    word-break:break-word;
+}
+
+.sidebar-section strong{
+    color:black;
+}
+
+/* ===========================
+        SKILLS
+=========================== */
+
+.skill{
+    background:rgba(255,255,255,.15);
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+.skill:hover{
+    background:rgba(255,255,255,.25);
+}
+
+/* ===========================
+        RIGHT PANEL
+=========================== */
+
+.right-panel{
+    width:68%;
+    padding:35px;
+    background:#F8FAFC;
+}
+
+/* ===========================
+        HEADER
+=========================== */
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#4F46E5;
+    font-size:42px;
+    margin-bottom:5px;
+}
+
+.header h4{
+    color:#666;
+    font-weight:500;
+}
+
+/* ===========================
+        SECTION
+=========================== */
+
+.section{
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#4F46E5;
+    margin-bottom:12px;
+    border-left:6px solid #4F46E5;
+    padding-left:10px;
+    font-size:22px;
+}
+
+/* ===========================
+        CARDS
+=========================== */
+
+.education-card,
+.project-card,
+.experience-card,
+.info-card,
+.declaration{
+
+    background:#fff;
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.education-card h3,
+.project-card h3{
+    color:#333;
+    margin-bottom:10px;
+}
+
+.education-card p,
+.project-card p,
+.experience-card p,
+.info-card p,
+.declaration p{
+
+    color:#555;
+    line-height:1.8;
+}
+
+/* ===========================
+        TWO COLUMN
+=========================== */
+
+.two-column{
+    display:flex;
+    gap:20px;
+}
+
+.two-column .section{
+    flex:1;
+}
+
+/* ===========================
+        SIGNATURE
+=========================== */
+
+.signature{
+    margin-top:40px;
+    text-align:right;
+}
+
+.signature h4{
+    display:inline-block;
+    border-top:2px solid #333;
+    padding-top:6px;
+}
+
+/* ===========================
+        HOVER EFFECTS
+=========================== */
+
+.education-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.info-card:hover{
+
+    transform:translateY(-5px);
+    transition:.3s;
+}
+
+/* ===========================
+        RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.template3{
+    width:100%;
+    flex-direction:column;
+}
+
+.left-panel{
+    width:100%;
+}
+
+.right-panel{
+    width:100%;
+}
+
+.two-column{
+    flex-direction:column;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+}
