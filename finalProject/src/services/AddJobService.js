@@ -17,7 +17,9 @@ const  dbPath = "jobs"
             obj.experience = data.experience;
             obj.description = data.description
             obj.deadline = data.deadline;
-           obj.file=data.file
+           obj.Image=data.image;
+           obj.category=data.category;
+           obj.companyId=data.companyId;
             
         let newData = {...obj}
         // console.log(newData);

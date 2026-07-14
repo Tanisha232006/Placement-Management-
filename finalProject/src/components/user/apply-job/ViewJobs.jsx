@@ -3,27 +3,69 @@ import { Link } from 'react-router-dom'
 import  "./CateJob.css"
 import AddJobService from '../../../services/AddJobService';
 import CategoryServices from '../../../services/CategoryServices';
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import ApplicationService from "../../../services/ApplicationService";
+import Swal from 'sweetalert2';
 
 function ViewJobs() {
   
       const [load, setLoad] = useState(false);
       const [Data, setData] = useState([])
-  
-      useEffect(() => {
-          FetchData()
+  const nav=useNavigate()
+
+   useEffect(() => {
+    FetchData()
       }, [])
   
       const FetchData = async () => {
         //   let data = await CategoryServices.All()
         let data = await AddJobService.Show()    
   
-          
+          console.log(data)
+          console.log(data[0])
+
           setData(data)
           setLoad(true)
       }
+          const applyJob = async (job) => {
+         const result=await Swal.fire({
+  title: "Apply For Job",
+  text: "Are You Sure You Want to Apply?",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonColor: "#3085d6",
+  cancelButtonColor: "#d33",
+  confirmButtonText: "Yes, Apply for job!"
+});
+  if (!result.isConfirmed){
+    return;
+  }
+
+    let response = await ApplicationService.ApplyJob(job);
+
+    if(response == 1){
+        toast.success("Application Submitted Successfully");
+    }
+    else if(response == 2){
+        toast.warning("Please upload your resume first");
+        nav("/uploadresume");
+    }
+    else if(response == 3){
+        toast.error("You have already applied for this job");
+    }
+
+    else{
+
+        toast.error("Something went wrong");
+
+    }
+
+}
+      
   
       
-     FetchData()
+     
       return (
           <>
               <section
@@ -59,7 +101,7 @@ function ViewJobs() {
               
                                                   <div className="overflow-hidden">
                                                       <img
-                                                          src={el.image}
+                                                          src={el.Image}
                                                           alt={el.title}
                                                           className="Cate-img"
                                                       />
@@ -76,12 +118,13 @@ function ViewJobs() {
               
                                                       <p>{el.description}</p>
               
-                                                      <Link
-                                                          to="/blog-single"
-                                                          className="btn btn-outline-primary blog-btn px-4"
-                                                      >
-                                                         Related Jobs &rarr;
-                                                      </Link>
+                                                     <button 
+                                                    onClick={()=>
+                                                        applyJob(el)
+                                                    }
+                                                     className="btn btn-outline-primary blog-btn px-4">
+                                                        Apply Now
+                                                      </button>
                                                   </div>
               
                                               </div>

@@ -4,10 +4,11 @@ import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import AddJobService from "../../services/AddJobService"
 import CloudinaryServices from "../../services/CloudinaryServices"
+import { auth } from "../../Firebase"
 
 function AddJob() {
   // const [load, setload] = useState(false)
-  const [file, setfile] = useState(null)
+  const [image, setimage] = useState(null)
   const [title, settitle] = useState("")
 
   const [type, settype] = useState("")
@@ -26,8 +27,8 @@ function AddJob() {
 
   const HandleForm = async (e) => {
     e.preventDefault();
-    let url = await CloudinaryServices.ImgUpload(file)
-
+    let url = await CloudinaryServices.ImgUpload(image)
+const company=auth.currentUser
     let data = {
       title: title,
       category: category,
@@ -38,15 +39,8 @@ function AddJob() {
       experience: experience,
       description: description,
       deadline: deadline,
-      // compName: CompName,
-      // compDes: CompDescription,
-      // Web: Website,
-      // tagline: Tagline,
-      // Facebook: Facebook,
-      // Twitter: Twitter,
-      // Linkdin: Linkdin,
-      file: url
-    }
+      image: url,
+      companyId:company.uid,}
 
     let Result = await AddJobService.AddJob(data)
     if (Result == 1) {
@@ -138,10 +132,10 @@ function AddJob() {
                   </label>{" "}
                   <br />
                   <label className="btn btn-primary btn-md btn-file">
-                    Browse File
-                    <input type="file" hidden=""
+                    Browse Image
+                    <input type="file" accept="image/*"
                       onChange={(e) => {
-                        setfile(e.target.files[0])
+                        setimage(e.target.files[0])
 
                       }}
                     />

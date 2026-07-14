@@ -9,14 +9,9 @@ export class Job_Model {
     experience ="";
     description = "";
     deadline="";
-    file="";
-    // compName ="";
-    // compDes ="";
-    // Web ="";
-    // tagline ="";
-    // Facebook ="";
-    // Twitter ="";
-    // Linkdin ="";
+    Image="";
+   companyId="";
+   
     status = true;
     createAt = new Date;
 

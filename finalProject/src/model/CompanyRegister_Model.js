@@ -4,7 +4,7 @@ export class CompanyRegister_Model{
     OwnerName="";
    email="";
     Address="";
-
+  image="";
     UserType=2;
     Status=true;
     CreatedAt=new Date()

@@ -94,7 +94,7 @@ else{
       <div className="col-md-7">
         <h1 className="text-white font-weight-bold"><strong>Create Resume</strong></h1>
         <div className="custom-breadcrumbs">
-          <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
+          <Link to="/">Home</Link> <span className="mx-2 slash">/</span>
           {/* <Link to="#">Job</Link> <span className="mx-2 slash">/</span> */}
           <span className="text-white">
             <strong>Create Resume</strong>

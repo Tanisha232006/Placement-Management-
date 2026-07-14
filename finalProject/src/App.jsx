@@ -36,6 +36,8 @@ import PreviewResume from "./components/user/resume-template/PreviewResume";
 
 import ViewCategory from "./components/user/apply-job/ViewCategory";
 import ChooseTemplate from "./components/user/resume-template/ChooseTemplate";
+import UploadResume from "./components/user/resume-template/UploadResume";
+import ViewApplication from "./components/company/ViewApplication";
 
 
 
@@ -67,6 +69,7 @@ function App() {
             <Route path="/createresume" element={<CreateResume />} />
 
             <Route path="/view-category" element={<ViewCategory />} />
+          <Route path="/uploadresume" element={<UploadResume />} />
 
 
 
@@ -78,6 +81,7 @@ function App() {
 
           <Route path="/previewresume/:id" element={<PreviewResume />} />
           <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
+
           <Route path="/admin" element={<Admin_Layout />}>
             <Route index element={<Admin_Home />} />
             <Route path="/admin/addcategory" element={<Addcategory />} />
@@ -93,6 +97,8 @@ function App() {
           <Route path="/company" element={<CompLayout />}>
             <Route index element={<CompHome />} />
             <Route path="/company/addjobs" element={<AddJobs />} />
+            <Route path="/company/viewapplication" element={<ViewApplication />} />
+
 
 
           </Route>

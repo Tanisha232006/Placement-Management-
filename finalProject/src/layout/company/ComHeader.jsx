@@ -32,15 +32,9 @@ function ComHeader() {
             </li> */}
             <li className="view">
               <Link to="/admin/managecategory"> View Category</Link>
-              {/* <ul className="dropdown">
-                <li>
-                  <Link to="/admin/addcategory">Add Category</Link>
-                </li>
-                <li>
-                  <Link to="/admin/managecategory">Manage Category</Link>
-                </li>
-              </ul> */}
+            
             </li>
+            
             <li className="has-children">
               <Link to="/pages">Jobs</Link>
               <ul className="dropdown">
@@ -54,7 +48,7 @@ function ComHeader() {
               </ul>
             </li>
             <li>
-              <Link to="/blog">View Applications</Link>
+              <Link to="/company/viewapplication">View Applications</Link>
             </li>
             <li>
               <Link to="/contact">Schedule Interview</Link>
@@ -70,6 +64,7 @@ function ComHeader() {
                 </li>
                 
               </ul>
+              
             </li>
             
             {/* <li className="d-lg-none">
@@ -82,22 +77,34 @@ function ComHeader() {
             </li> */}
           </ul>
         </nav>
-        <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
-          <div className="ml-auto">
+        <div className="right-cta-menu  text-right d-flex aligin-items-center col-6">
+          <div className="ml-auto text-white">
             <Link
               to="/Postajob"
               className="btn btn-primary border-width-2 d-none d-lg-inline-block " 
             >
               <span className="mr-2 " />
               Contact Admin
-            </Link>
-            <Link
+            </Link> 
+             <Link
               to="/Login"
               className="btn btn-primary border-width-2 d-none d-lg-inline-block mx-1"
             >
               <span className="mr-2 icon-lock_outline" />
               Log Out
             </Link>
+
+
+           {/* <div className="dropdown">
+             <button  className="btn border-0 p-0"
+        data-bs-toggle="dropdown">
+             <img src="./public/images/logo2.png" alt=" profile" width="40"
+            height="40" className="rounded-circle"  ></img>
+
+             </button>
+
+
+           </div> */}
           </div>
           {/* <Link
             to="#"

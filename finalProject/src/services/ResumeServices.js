@@ -1,7 +1,6 @@
 import { addDoc, collection, doc, getDoc } from "firebase/firestore";
 import { ResumeModel } from "../model/ResumeModel"
-import { db } from "../Firebase";
-
+import { db} from "../Firebase";
 class ResumeServices{
    async Add(data){
 try{
@@ -54,7 +53,30 @@ async getById(id){
          console.log(err)
        }
    }
+
+   async SaveResume(user,resumeUrl,fileName){
+             try {
+       await addDoc(collection(db,"ResumeUpload"),{
+          uid: user.uid,
+                email: user.email,
+                fileName: fileName,
+                resumeUrl: resumeUrl,
+                uploadedAt: new Date()
+
+       })
+           
+return 1;
+        }
+catch(err){
+   console.log(err)
+}
+
    }
+      
+
+   
+    }
+   
   
 
 
