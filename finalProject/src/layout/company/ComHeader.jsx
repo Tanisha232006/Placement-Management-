@@ -50,9 +50,9 @@ function ComHeader() {
             <li>
               <Link to="/company/viewapplication">View Applications</Link>
             </li>
-            <li>
+            {/* <li>
               <Link to="/contact">Schedule Interview</Link>
-            </li>
+            </li> */}
             <li className="has-children">
               <Link to="/pages">Results</Link>
               <ul className="dropdown">

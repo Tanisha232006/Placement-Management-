@@ -1,15 +1,14 @@
 import {
   addDoc,
   collection,
+  doc,
   getDocs,
   query,
+  updateDoc,
   where
 } from "firebase/firestore";
-
 import { auth, db } from "../Firebase";
-
 const dbPath = "applications";
-
 class ApplicationService {
 
   async ApplyJob(job) {
@@ -116,6 +115,29 @@ class ApplicationService {
     }
 
 }
+
+async changeStatus(id,status,interviewDate,interviewTime,interviewMode,interviewLocation){
+try {
+
+            let obj = {
+                status: status,
+                interviewDate:interviewDate,
+                interviewTime:interviewTime,
+                interviewMode:interviewMode,
+                interviewLocation:interviewLocation,
+
+            }
+
+            await updateDoc(doc(db, dbPath,id), obj)
+            return 1
+        } catch (error) {
+            console.log(error);
+
+        }
+    }
+   
+
 }
+
 
 export default new ApplicationService();

@@ -2,7 +2,7 @@ class AuthServices{
 
 
     setData(data, uid){
-
+         localStorage.setItem("FullName",data.FullName)
         localStorage.setItem("uid",uid)
         localStorage.setItem("email",data.email)
         // localStorage.setItem("name",data.name)
@@ -10,10 +10,7 @@ class AuthServices{
        
         localStorage.setItem("isLogin",true)   
         // console.log(localStorage.setItem("isLogin",true) )
-         console.log("UID:", localStorage.getItem("uid"));
-    console.log("Email:", localStorage.getItem("email"));
-    console.log("UserType:", localStorage.getItem("UserType"));
-    console.log("isLogin:", localStorage.getItem("isLogin"));
+        
     }
 
     getEmail(){
@@ -26,6 +23,9 @@ class AuthServices{
 
     getIsLogin(){
         return localStorage.getItem("isLogin")
+    }
+    getName(){
+         return localStorage.getItem("FullName")
     }
 
 

@@ -120,6 +120,10 @@ function Header() {
             <li>
               <Link to="/contact">Contact</Link>
             </li>
+            {isLogin&&(
+              <li>
+              <Link to="/myapplications">My Applications</Link>
+            </li>)}
             {/* <li className="d-lg-none">
               <Link to="/Postajob">
                 <span className="mr-2">+</span> Post a Job

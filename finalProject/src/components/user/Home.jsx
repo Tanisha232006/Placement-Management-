@@ -1,7 +1,17 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import AuthServices from "../../services/AuthServices";
 
 
 function Home(){
+const [name, setName] = useState("");
+  let isLogin = AuthServices.getIsLogin()
+
+ useEffect(() => {
+    const studentName = localStorage.getItem("FullName");
+    setName(studentName);
+  }, []);
+  
     return(
 
 <>
@@ -17,7 +27,15 @@ function Home(){
         <div className="row align-items-center justify-content-center">
           <div className="col-md-12">
             <div className="mb-5 text-center">
-              <h1 className="text-white font-weight-bold">
+              
+              { isLogin&&(<h2 className="text-white">Welcome,<span style={{
+      background: "linear-gradient(to right, #11998e, #38ef7d)",
+      WebkitBackgroundClip: "text",
+      WebkitTextFillColor: "transparent",
+      fontWeight: "bold",
+      fontSize: "34px"
+    }}>{name}</span>  </h2>)}
+             <h1 className="text-white font-weight-bold">
                 Launch Your Career with Confidence
               </h1>
               <p>
