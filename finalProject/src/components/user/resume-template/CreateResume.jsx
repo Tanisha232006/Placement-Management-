@@ -69,19 +69,6 @@ else{
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     return(
 <>
 <section
@@ -153,7 +140,7 @@ else{
           <div className="form-group">
             <label htmlFor="job-title">Phone Number</label>
             <input
-              type="text"
+              type="number"
               required
               className="form-control"
               id="job-title"

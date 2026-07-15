@@ -1,45 +1,50 @@
 import { useNavigate, useParams } from "react-router-dom"
+import { Payment } from "../Pay"
 
-function ChooseTemplate(){
+function ChooseTemplate() {
 
-const nav=useNavigate()
-const {id}=useParams()
-const Templates=[
-{
-    id:1,
-    name:"Modern Resume",
-    image:"/public/images/resume img1.webp"
+  const nav = useNavigate()
+  const { id } = useParams()
+  const Templates = [
+    {
+      id: 1,
+      name: "Modern Resume",
+      image: "/public/images/resume img1.webp",
+      price: 100
 
-},
-{
-    id:2,
-    name:"Professional Resume",
-    image:"/public/images/resume img1.webp"
-
-},
-
-{
-id:3,
-name:"Simple Resume",
-image:"/public/images/resume img1.webp"
-
-}
-
-]
-const previewTemplate=(templateId)=>{
-nav(`/previewresume/${id}?template=${templateId}&preview=true`);
-0
-}
-const useTemplate=(templateId)=>{
-
-localStorage.setItem("selected template",templateId)
-nav(`/previewresume/${id}?template=${templateId}&preview=false`);
-
-}
+    },
+    {
+      id: 2,
+      name: "Professional Resume",
+      image: "/public/images/resume img1.webp",
+      price: 500
 
 
+    },
 
-    return (
+    {
+      id: 3,
+      name: "Simple Resume",
+      image: "/public/images/resume img1.webp",
+      price: 0
+
+    }
+
+  ]
+  const previewTemplate = (templateId) => {
+    nav(`/previewresume/${id}?template=${templateId}&preview=true`);
+
+  }
+  const useTemplate = (templateId) => {
+
+    localStorage.setItem("selected template", templateId)
+    nav(`/previewresume/${id}?template=${templateId}&preview=false`);
+
+  }
+
+
+
+  return (
     <div className="container py-5">
 
       <h2 className="text-center mb-5">
@@ -64,17 +69,32 @@ nav(`/previewresume/${id}?template=${templateId}&preview=false`);
               <div className="card-body text-center ">
 
                 <h5>{e.name}</h5>
+                <h5 className="text-success">
+                  ₹ {e.price}
+                </h5>
 
                 <button
                   className="btn btn-outline-primary me-2"
-                  onClick={() => previewTemplate(e.id)}
+                  onClick={() => {
+                    previewTemplate(e.id);
+
+                  }}
                 >
                   Preview
                 </button>
 
                 <button
                   className="btn btn-success mx-3"
-                  onClick={() => useTemplate(e.id)}
+                  onClick={() => {
+                    Payment(e.price, () => {
+
+
+                      useTemplate(e.id);
+                    });
+
+
+
+                  }}
                 >
                   Use Template
                 </button>

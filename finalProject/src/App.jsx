@@ -39,6 +39,9 @@ import ChooseTemplate from "./components/user/resume-template/ChooseTemplate";
 import UploadResume from "./components/user/resume-template/UploadResume";
 import ViewApplication from "./components/company/ViewApplication";
 import MyApplications from "./components/user/MyApplications";
+import  {Payment}  from "./components/user/Pay";
+import ContactAdmin from "./components/company/ContactAdmin";
+
 
 
 
@@ -68,12 +71,12 @@ function App() {
             <Route path="/view-jobs" element={<ViewJobs />} />
 
             <Route path="/createresume" element={<CreateResume />} />
-
+            <Route path="/Payment" element={<Payment />} />
             <Route path="/view-category" element={<ViewCategory />} />
           <Route path="/uploadresume" element={<UploadResume />} />
           <Route path="/myapplications" element={<MyApplications/>} />
 
-
+          
 
 
 
@@ -81,9 +84,9 @@ function App() {
 
 
           </Route>
-
-          <Route path="/previewresume/:id" element={<PreviewResume />} />
+<Route path="/previewresume/:id" element={<PreviewResume />} />
           <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
+
 
           <Route path="/admin" element={<Admin_Layout />}>
             <Route index element={<Admin_Home />} />
@@ -101,6 +104,8 @@ function App() {
             <Route index element={<CompHome />} />
             <Route path="/company/addjobs" element={<AddJobs />} />
             <Route path="/company/viewapplication" element={<ViewApplication />} />
+            <Route path="/company/contactadmin" element={<ContactAdmin/>}/>
+
 
 
 
