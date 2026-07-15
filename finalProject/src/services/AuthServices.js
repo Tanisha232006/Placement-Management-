@@ -2,7 +2,10 @@ class AuthServices{
 
 
     setData(data, uid){
+
          localStorage.setItem("FullName",data.FullName)
+         localStorage.setItem("CompanyName",data.CompanyName)
+
         localStorage.setItem("uid",uid)
         localStorage.setItem("email",data.email)
         // localStorage.setItem("name",data.name)

@@ -202,9 +202,10 @@ function About(){
         </div>
         <div className="col-md-6 order-md-2 ml-md-auto">
           <img
-            src="images/person_5.jpg"
+            src="./public/images/team member2.jpeg"
+            
             alt="Image"
-            className="img-fluid mb-4 rounded"
+            className="img-fluid mb-4 rounded"style={{ width: "450px", height: "450px", objectFit: "cover" }}
           />
         </div>
         <div className="col-md-6">

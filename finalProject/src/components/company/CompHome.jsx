@@ -1,7 +1,15 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import AuthServices from '../../services/AuthServices';
 
 function CompHome() {
+  const [companyName, setcompanyName] = useState("");
+    let isLogin = AuthServices.getIsLogin()
+  
+   useEffect(() => {
+      const companyName = localStorage.getItem("CompanyName");
+      setcompanyName(companyName);
+    }, []);
   return (
    <>
     <section
@@ -13,6 +21,16 @@ function CompHome() {
         <div className="row align-items-center justify-content-center">
           <div className="col-md-12">
             <div className="mb-5 text-center">
+
+
+   { isLogin&&(<h2 className="text-white">Welcome,<span style={{
+      background: "linear-gradient(to right, #11998e, #38ef7d)",
+      WebkitBackgroundClip: "text",
+      WebkitTextFillColor: "transparent",
+      fontWeight: "bold",
+      fontSize: "34px"
+    }}>{companyName}</span>  </h2>)}
+
               <h1 className="text-white font-weight-bold">
                 The Easiest Way To Get Your Dream Job
               </h1>
@@ -21,7 +39,7 @@ function CompHome() {
                 Cupiditate est, consequuntur perferendis.
               </p>
             </div>
-            <form method="post" className="search-jobs-form">
+            {/* <form method="post" className="search-jobs-form">
               <div className="row mb-5">
                 <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <input
@@ -93,7 +111,7 @@ function CompHome() {
                   </ul>
                 </div>
               </div>
-            </form>
+            </form> */}
           </div>
         </div>
       </div>
@@ -342,7 +360,7 @@ function CompHome() {
         </div>
       </div>
     </section>
-    <section
+    {/* <section
       className="py-5 bg-image overlay-primary fixed overlay"
       style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
     >
@@ -362,7 +380,7 @@ function CompHome() {
           </div>
         </div>
       </div>
-    </section>
+    </section> */}
     <section className="site-section py-4">
       <div className="container">
         <div className="row align-items-center">
