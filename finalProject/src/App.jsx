@@ -127,6 +127,8 @@ function App() {
           <Route path="/company/viewapplication" element={<ViewApplication />} />
           <Route path="/company/addresult" element={<AddResult />} />
           <Route path="/company/manageresults" element={<ManageResults />} />
+          <Route path="/company/contactadmin" element={<ContactAdmin/>} />
+
 
 
 
