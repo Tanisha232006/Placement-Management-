@@ -1,4 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+
+
+// User Components
 import Home from "./components/user/Home";
 import Userlayout from "./layout/user/Userlayout";
 import Header from "./layout/user/Header";
@@ -16,33 +20,41 @@ import FAQ from "./components/user/FAQ";
 import Gallery from "./components/user/Gallery";
 import Blog from "./components/user/Blog";
 import Contact from "./components/user/Contact";
-// import Postajob from "./components/user/postajob";
 import Login from "./components/user/Login";
-import { ToastContainer } from "react-toastify";
+import Register from "./components/user/Register";
+import CreateResume from "./components/user/resume-template/CreateResume";
+import PreviewResume from "./components/user/resume-template/PreviewResume";
+import ViewCategory from "./components/user/apply-job/ViewCategory";
+import ChooseTemplate from "./components/user/resume-template/ChooseTemplate";
+import UploadResume from "./components/user/resume-template/UploadResume";
+import { Payment } from "./components/user/Pay";
+import ViewJobs from "./components/user/apply-job/ViewJobs";
+
+// Admin Components
 import Admin_Layout from "./layout/admin/Admin_Layout";
 import Admin_Home from "./components/admin/Admin_Home";
 import Addcategory from "./components/admin/category-jobs/Addcategory";
 import ManageCategory from "./components/admin/category-jobs/ManageCategory";
-import Register from "./components/user/Register";
 import ManageJobs from "./components/admin/category-jobs/ManageJobs";
-import AddJobs from "./components/company/AddJob";
-import ViewJobs from "./components/user/apply-job/ViewJobs";
+import UpdateCategory from "./components/admin/category-jobs/UpdateCategory";
+
+// Company Components
 import CompLayout from "./layout/company/CompLayout";
 import CompHome from "./components/company/CompHome";
-// import JobAdd from "./components/company/jobadd";
-import UpdateCategory from "./components/admin/category-jobs/UpdateCategory";
-import CreateResume from "./components/user/resume-template/CreateResume";
-import PreviewResume from "./components/user/resume-template/PreviewResume";
 
-import ViewCategory from "./components/user/apply-job/ViewCategory";
-import ChooseTemplate from "./components/user/resume-template/ChooseTemplate";
-import UploadResume from "./components/user/resume-template/UploadResume";
+// import JobAdd from "./components/company/jobadd";
+
 import ViewApplication from "./components/company/ViewApplication";
 import MyApplications from "./components/user/MyApplications";
-import  {Payment}  from "./components/user/Pay";
 import AddResult from "./components/company/AddResult";
 import ManageResults from "./components/company/ManageResults";
 import Results from "./components/user/Results";
+
+import ContactAdmin from "./components/company/ContactAdmin";
+import AddJobs from "./components/company/AddJob";
+import StatCount from "./components/admin/complaint-box/StatCount";
+import Complaints from "./components/admin/complaint-box/Complaints";
+
 
 
 
@@ -52,6 +64,8 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
+
+          {/* USer Side Layout */}
           <Route path="/" element={<Userlayout />}>
             <Route index element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -71,59 +85,62 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
             <Route path="/view-jobs" element={<ViewJobs />} />
-
             <Route path="/createresume" element={<CreateResume />} />
             <Route path="/Payment" element={<Payment />} />
             <Route path="/view-category" element={<ViewCategory />} />
-          <Route path="/uploadresume" element={<UploadResume />} />
-          <Route path="/myapplications" element={<MyApplications/>} />
-          <Route path="/results" element={<Results/>} />
 
-
-          
-
-
-
-
-
+            <Route path="/uploadresume" element={<UploadResume />} />
+            <Route path="/myapplications" element={<MyApplications />} />
+            <Route path="/results" element={<Results />} />
 
           </Route>
-<Route path="/previewresume/:id" element={<PreviewResume />} />
+          <Route path="/previewresume/:id" element={<PreviewResume />} />
           <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
 
+          <Route path="/uploadresume" element={<UploadResume />} />
+          <Route path="/myapplications" element={<MyApplications />} />
 
-          <Route path="/admin" element={<Admin_Layout />}>
-            <Route index element={<Admin_Home />} />
-            <Route path="/admin/addcategory" element={<Addcategory />} />
-            <Route path="/admin/managecategory" element={<ManageCategory />} />
-            <Route path="/admin/managejobs" element={<ManageJobs />} />
-            <Route path="/admin/addjobs" element={<AddJobs />} />
-            <Route path="/admin/updatecategory/:id" element={<UpdateCategory />} />
+        
 
 
+        <Route path="/previewresume/:id" element={<PreviewResume />} />
+        <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
 
-          </Route>
-
-          <Route path="/company" element={<CompLayout />}>
-            <Route index element={<CompHome />} />
-            <Route path="/company/addjobs" element={<AddJobs />} />
-            <Route path="/company/viewapplication" element={<ViewApplication />} />
-            <Route path="/company/addresult" element={<AddResult />} />
-            <Route path="/company/manageresults" element={<ManageResults/>} />
-
+        {/* Admin Side Layout */}
+        <Route path="/admin" element={<Admin_Layout />}>
+          <Route index element={<Admin_Home />} />
+          <Route path="/admin/addcategory" element={<Addcategory />} />
+          <Route path="/admin/managecategory" element={<ManageCategory />} />
+          <Route path="/admin/managejobs" element={<ManageJobs />} />
+          <Route path="/admin/addjobs" element={<AddJobs />} />
+          <Route path="/admin/updatecategory/:id" element={<UpdateCategory />} />
+          <Route path="/admin/complaints" element={<Complaints />} />
 
 
 
+        </Route>
+
+        {/* Company Side Layout */}
+        <Route path="/company" element={<CompLayout />}>
+          <Route index element={<CompHome />} />
+          <Route path="/company/addjobs" element={<AddJobs />} />
+          <Route path="/company/viewapplication" element={<ViewApplication />} />
+          <Route path="/company/addresult" element={<AddResult />} />
+          <Route path="/company/manageresults" element={<ManageResults />} />
 
 
-          </Route>
+
+
+
+
+        </Route>
 
 
 
 
 
-        </Routes>
-      </BrowserRouter>
+      </Routes>
+    </BrowserRouter >
       <ToastContainer />
     </>
 

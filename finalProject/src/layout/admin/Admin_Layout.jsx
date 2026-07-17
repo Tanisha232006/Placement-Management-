@@ -20,7 +20,8 @@ function Admin_Layout() {
 
     return (
         <>
-            <Admin_Header />
+            <Admin_Header/>
+
             <Outlet />
             <Admin_Footer />
 

@@ -48,7 +48,7 @@ function Admin_Header(){
   </div>{" "}
   {/* .site-mobile-menu */}
   {/* NAVBAR */}
-  <header className="site-navbar mt-3">
+  <header className="site-navbar mt-3 ">
     <div className="container-fluid">
       <div className="row align-items-center">
         <div className="site-logo col-6">
@@ -88,7 +88,7 @@ function Admin_Header(){
               </ul>
             </li>
             <li>
-              <Link to="/blog">Blog</Link>
+              <Link to="/admin/complaints">Manage Complaints</Link>
             </li>
             <li>
               <Link to="/contact">Contact</Link>

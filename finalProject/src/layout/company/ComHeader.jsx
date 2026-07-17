@@ -42,7 +42,7 @@ function ComHeader() {
                   <Link to="/company/addjobs">Add Jobs</Link>
                 </li>
                 <li>
-                  <Link to="/admin/managejobs">Manage Jobs</Link>
+                  <Link to="">Manage Jobs</Link>
                 </li>
                 
               </ul>
@@ -57,11 +57,13 @@ function ComHeader() {
               <Link to="/pages">Results</Link>
               <ul className="dropdown">
                 <li>
+
                   <Link to="/company/addresult">Add Result</Link>
                 </li>
                 <li>
                   <Link to="/company/manageresults">Manage Result</Link>
-                </li>
+                  </li>
+              
                 
               </ul>
               
@@ -80,7 +82,7 @@ function ComHeader() {
         <div className="right-cta-menu  text-right d-flex aligin-items-center col-6">
           <div className="ml-auto text-white">
             <Link
-              to="/Postajob"
+              to="/company/contactadmin"
               className="btn btn-primary border-width-2 d-none d-lg-inline-block " 
             >
               <span className="mr-2 " />
