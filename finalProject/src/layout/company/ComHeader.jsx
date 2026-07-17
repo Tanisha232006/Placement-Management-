@@ -57,10 +57,10 @@ function ComHeader() {
               <Link to="/pages">Results</Link>
               <ul className="dropdown">
                 <li>
-                  <Link to="/admin/addjobs">Add Result</Link>
+                  <Link to="/company/addresult">Add Result</Link>
                 </li>
                 <li>
-                  <Link to="/admin/managejobs">Manage Result</Link>
+                  <Link to="/company/manageresults">Manage Result</Link>
                 </li>
                 
               </ul>

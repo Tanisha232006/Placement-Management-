@@ -72,7 +72,7 @@ function Header() {
                     </li>
                   </ul>
                 </li>)}
-                <li className="has-children">
+               {!isLogin&& ( <li className="has-children">
                   <Link to="/pages">Pages</Link>
                   <ul className="dropdown">
                     <li>
@@ -101,6 +101,7 @@ function Header() {
                     </li>
                   </ul>
                 </li>
+)}
                 {isLogin && (
                   <li className="has-children">
               <Link to="/pages">Resume</Link>
@@ -114,9 +115,9 @@ function Header() {
                 </ul>
                 </li>
                 )}
-            <li>
+         {!isLogin&&  (  <li>
               <Link to="/blog">Blog</Link>
-            </li>
+            </li>)}
             <li>
               <Link to="/contact">Contact</Link>
             </li>
@@ -124,6 +125,13 @@ function Header() {
               <li>
               <Link to="/myapplications">My Applications</Link>
             </li>)}
+
+              {isLogin&&(
+              <li>
+              <Link to="/results">Results</Link>
+            </li>)}
+
+            
             {/* <li className="d-lg-none">
               <Link to="/Postajob">
                 <span className="mr-2">+</span> Post a Job

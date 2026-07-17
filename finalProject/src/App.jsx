@@ -40,7 +40,9 @@ import UploadResume from "./components/user/resume-template/UploadResume";
 import ViewApplication from "./components/company/ViewApplication";
 import MyApplications from "./components/user/MyApplications";
 import  {Payment}  from "./components/user/Pay";
-import ContactAdmin from "./components/company/ContactAdmin";
+import AddResult from "./components/company/AddResult";
+import ManageResults from "./components/company/ManageResults";
+import Results from "./components/user/Results";
 
 
 
@@ -75,6 +77,8 @@ function App() {
             <Route path="/view-category" element={<ViewCategory />} />
           <Route path="/uploadresume" element={<UploadResume />} />
           <Route path="/myapplications" element={<MyApplications/>} />
+          <Route path="/results" element={<Results/>} />
+
 
           
 
@@ -104,7 +108,10 @@ function App() {
             <Route index element={<CompHome />} />
             <Route path="/company/addjobs" element={<AddJobs />} />
             <Route path="/company/viewapplication" element={<ViewApplication />} />
-            <Route path="/company/contactadmin" element={<ContactAdmin/>}/>
+            <Route path="/company/addresult" element={<AddResult />} />
+            <Route path="/company/manageresults" element={<ManageResults/>} />
+
+
 
 
 

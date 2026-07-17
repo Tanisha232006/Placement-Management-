@@ -23,7 +23,7 @@ class CloudinaryServices {
 
 async ResumeUpload(file){
 
- let formData= new FormData()
+ let formData=new FormData()
 
         formData.append("file",file)
         formData.append("upload_preset",preset)

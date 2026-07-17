@@ -63,8 +63,9 @@ class ApplicationService {
         jobTitle: job.title,
         resumeUrl: resume.resumeUrl,
         status: "Pending",
-        appliedDate: new Date()
+        appliedDate: new Date(),
 
+         resultPublished:false
       };
 
       await addDoc(collection(db, dbPath), data);
@@ -136,7 +137,24 @@ try {
         }
     }
    
+async updateResultStatus(id) {
 
+    try {
+
+        await updateDoc(doc(db, "applications", id), {
+            resultPublished: true
+        });
+
+        return 1;
+
+    } catch (err) {
+
+        console.log(err);
+        return 0;
+
+    }
+
+}
 }
 
 

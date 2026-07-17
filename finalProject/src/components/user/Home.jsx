@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthServices from "../../services/AuthServices";
 
+import { gsap } from "gsap";
+import { TextPlugin } from "gsap/TextPlugin";
 
+gsap.registerPlugin(TextPlugin);
 function Home(){
 const [name, setName] = useState("");
   let isLogin = AuthServices.getIsLogin()
@@ -11,7 +14,16 @@ const [name, setName] = useState("");
     const studentName = localStorage.getItem("FullName");
     setName(studentName);
   }, []);
-  
+    useEffect(() => {
+    gsap.to(".target", {
+      duration: 2,
+      text: {
+        value: "Welcome to Placement Management System"
+      },
+      ease: "none"
+    });
+  }, []);
+
     return(
 
 <>
