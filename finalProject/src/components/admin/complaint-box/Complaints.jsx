@@ -1,115 +1,128 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+
 import StatCount from "./StatCount";
 import ComplaintTable from "./ComplaintTable";
 import ComplaintDetails from "./ComplaintDetails";
-import "./complaints.css";
+import ContactServices from "../../../services/ContactServices";
 import { Link } from "react-router-dom";
+import "./complaints.css"
 
-const complaints = [
-  {
-    id: "CMP-2024-0132",
-    user: "John Doe",
-    email: "john@gmail.com",
-    phone: "+91 9876543210",
-    category: "Service",
-    subject: "Water supply not available",
-    status: "Pending",
-    date: "15 May 2024",
-    time: "10:30 AM",
-    description:
-      "There is no water supply in our area since last 2 days. Please resolve this issue.",
-  },
-  {
-    id: "CMP-2024-0131",
-    user: "Jane Smith",
-    email: "jane@gmail.com",
-    phone: "+91 9876543200",
-    category: "Maintenance",
-    subject: "Street light not working",
-    status: "In Progress",
-    date: "14 May 2024",
-    time: "09:15 AM",
-    description:
-      "Street light has not been working for the past week.",
-  },
-  {
-    id: "CMP-2024-0130",
-    user: "Robert Brown",
-    email: "robert@gmail.com",
-    phone: "+91 9876543220",
-    category: "Cleanliness",
-    subject: "Garbage not collected",
-    status: "Resolved",
-    date: "13 May 2024",
-    time: "04:45 PM",
-    description:
-      "Garbage has not been collected from our street.",
-  },
-];
 
-export default function Complaints() {
-  const [selectedComplaint, setSelectedComplaint] = useState(complaints[0]);
+
+function Complaints() {
+  const service = new ContactServices();
+
+  const [complaints, setComplaints] = useState([]);
+  const [selectedComplaint, setSelectedComplaint] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const loadComplaints = async () => {
+    setLoading(true);
+
+    const result = await service.GetAllComplaints();
+
+    if (result.success) {
+      setComplaints(result.data);
+
+      if (result.data.length > 0) {
+        setSelectedComplaint(result.data[0]);
+      } else {
+        setSelectedComplaint(null);
+      }
+    } else {
+      toast.error("Unable to load complaints.");
+    }
+
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadComplaints();
+  }, []);
+
+  const handleView = (complaint) => {
+    setSelectedComplaint(complaint);
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this complaint?")) return;
+
+    const result = await service.DeleteComplaint(id);
+
+    if (result) {
+      toast.success("Complaint Deleted");
+      loadComplaints();
+    } else {
+      toast.error("Delete Failed");
+    }
+  };
+
+  const handleStatusChange = async (id, status) => {
+    const result = await service.UpdateStatus(id, status);
+
+    if (result) {
+      toast.success("Status Updated");
+      loadComplaints();
+    } else {
+      toast.error("Unable to Update");
+    }
+  };
 
   return (
     <>
-    <section
-    className="section-hero overlay inner-page bg-image"
-    style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-    id="home-section"
-  >
-    <div className="container">
-      <div className="row">
-        <div className="col-md-7">
-          <h1 className="text-white font-weight-bold">Add Category</h1>
-          <div className="custom-breadcrumbs">
-            <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
-            <span className="text-white">
-              <strong>Add Category</strong>
-            </span>
+     <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-7">
+              <h1 className="text-white font-weight-bold">Manage Complaint</h1>
+              <div className="custom-breadcrumbs">
+                <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
+                <span className="text-white">
+                  <strong>Manage Complaint</strong>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-    <div className="container-flow">
+      </section>
+    <div className="container-fluid py-4">
 
-      {/* Heading */}
-
-      {/* <div className="mb-4">
-        <h2 className="fw-bold mb-1">Complaints</h2>
-
-        <nav aria-label="breadcrumb">
-          <ol className="breadcrumb mb-0">
-            <li className="breadcrumb-item">Dashboard</li>
-            <li className="breadcrumb-item active">
-              Complaints
-            </li>
-          </ol>
-        </nav>
-      </div> */}
-
-      {/* Cards */}
-
-      <StatCount />
-
-      {/* Content */}
+      <StatCount complaints={complaints} />
 
       <div className="row mt-4">
 
-        {/* Complaint Table */}
+        <div className="col-lg-8">
 
-        <div className="col-xl-9 col-lg-8 mb-4">
+          {loading ? (
+            <div className="card shadow-sm border-0">
+              <div className="card-body text-center py-5">
+                <div
+                  className="spinner-border text-success"
+                  role="status"
+                ></div>
 
-          <ComplaintTable
-            complaints={complaints}
-            onSelect={setSelectedComplaint}
-          />
+                <h5 className="mt-3">
+                  Loading Complaints...
+                </h5>
+              </div>
+            </div>
+          ) : (
+            <ComplaintTable
+              complaints={complaints}
+              onView={handleView}
+              onDelete={handleDelete}
+              onStatusChange={handleStatusChange}
+            />
+          )}
 
         </div>
 
-        {/* Right Side */}
-
-        <div className="col-xl-3 col-lg-4">
+        <div className="col-lg-4">
 
           <ComplaintDetails
             complaint={selectedComplaint}
@@ -120,6 +133,10 @@ export default function Complaints() {
       </div>
 
     </div>
-</>
+    </>
   );
+  
 }
+
+
+export default Complaints;

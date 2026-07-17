@@ -61,9 +61,9 @@ function Admin_Header(){
                 Home
               </Link>
             </li>
-            <li>
+            {/* <li>
               <Link to="/about">About</Link>
-            </li>
+            </li> */}
             <li className="has-children">
               <Link to="/admin">Category</Link>
               <ul className="dropdown">

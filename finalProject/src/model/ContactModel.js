@@ -1,9 +1,11 @@
 export class ContactModel{
+    // ComplaintId ="";
     OrganizationName="";
     Domain="";
     Subject="";
     Message="";
-    status=true;
-    createAt=new Date;
-    
+    Status="Pending";
+    CreateAt= new Date();
+   
 }
+    

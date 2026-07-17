@@ -23,14 +23,18 @@ function ContactAdmin() {
       Message: Message
     }
     let Result= await contactServices.Send(data)
-            if(Result==1){
-                toast.success("Message send Successfully")
+           if (Result.success) {
 
-                setName('')
-                setDomain('')
-                setSubject('')
-                SetMessage('')
-            }else{
+    toast.success(
+        `Complaint Submitted Successfully.\nComplaint ID: ${Result.complaintId}`
+    );
+
+    setName("");
+    setDomain("");
+    setSubject("");
+    SetMessage("");
+
+}else{
                 toast.error("Failed to Send Message ")
     
             }
@@ -119,7 +123,7 @@ function ContactAdmin() {
                   rows={7}
                   className="form-control"
                   placeholder="Write your notes or questions here..."
-                  defaultValue={""}
+                  
                   value={Message}
                   onChange={(el)=>{
                   SetMessage(el.target.value)

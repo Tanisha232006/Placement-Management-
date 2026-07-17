@@ -1,117 +1,76 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
+  FaEye,
+  FaTrash,
   FaSearch,
-  FaDownload,
-  FaEllipsisV,
 } from "react-icons/fa";
 
-export default function ComplaintTable({
+function ComplaintTable({
   complaints,
-  onSelect,
+  onView,
+  onDelete,
+  onStatusChange,
 }) {
+
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
-  const [category, setCategory] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
 
-  const filteredComplaints = complaints.filter((item) => {
-    const matchesSearch =
-      item.id.toLowerCase().includes(search.toLowerCase()) ||
-      item.user.toLowerCase().includes(search.toLowerCase()) ||
-      item.subject.toLowerCase().includes(search.toLowerCase());
+  const formatDate = (date) => {
 
-    const matchesStatus =
-      status === "" || item.status === status;
+    if (!date) return "-";
 
-    const matchesCategory =
-      category === "" || item.category === category;
-
-    return (
-      matchesSearch &&
-      matchesStatus &&
-      matchesCategory
-    );
-  });
-
-  const badgeColor = (status) => {
-    switch (status) {
-      case "Pending":
-        return "warning";
-
-      case "Resolved":
-        return "success";
-
-      case "Closed":
-        return "secondary";
-
-      case "In Progress":
-        return "primary";
-
-      default:
-        return "dark";
+    if (date.toDate) {
+      return date.toDate().toLocaleDateString();
     }
+
+    return new Date(date).toLocaleDateString();
+
   };
 
+  const filteredComplaints = useMemo(() => {
+
+    return complaints.filter((item) => {
+
+      const matchesSearch =
+        item.ComplaintId
+          ?.toLowerCase()
+          .includes(search.toLowerCase()) ||
+
+        item.OrganizationName
+          ?.toLowerCase()
+          .includes(search.toLowerCase()) ||
+
+        item.Subject
+          ?.toLowerCase()
+          .includes(search.toLowerCase());
+
+      const matchesStatus =
+        statusFilter === "All"
+          ? true
+          : item.Status === statusFilter;
+
+      return matchesSearch && matchesStatus;
+
+    });
+
+  }, [complaints, search, statusFilter]);
+
   return (
-    <div className="card shadow-sm border-0 rounded-4">
 
-      <div className="card-body">
+    <div className="card border-0 shadow-sm rounded-4">
 
-        {/* Header */}
+      <div className="card-header bg-white border-0 py-3">
 
-        <div className="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div className="d-flex justify-content-between align-items-center flex-wrap">
 
-          <h4 className="fw-bold">
-            All Complaints
+          <h4 className="fw-bold mb-3 mb-md-0">
+            Complaints
           </h4>
 
-          <div className="d-flex gap-2 flex-wrap">
+          <div className="d-flex gap-2">
 
-            <select
-              className="form-select"
-              style={{ width: 170 }}
-              value={status}
-              onChange={(e) =>
-                setStatus(e.target.value)
-              }
-            >
-              <option value="">
-                All Status
-              </option>
+            <div className="input-group">
 
-              <option>Pending</option>
-
-              <option>Resolved</option>
-
-              <option>Closed</option>
-
-              <option>In Progress</option>
-            </select>
-
-            <select
-              className="form-select"
-              style={{ width: 170 }}
-              value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
-            >
-              <option value="">
-                All Categories
-              </option>
-
-              <option>Service</option>
-
-              <option>Maintenance</option>
-
-              <option>Road</option>
-
-              <option>Cleanliness</option>
-            </select>
-
-            <div
-              className="input-group"
-              style={{ width: 260 }}
-            >
               <span className="input-group-text bg-white">
                 <FaSearch />
               </span>
@@ -119,195 +78,204 @@ export default function ComplaintTable({
               <input
                 type="text"
                 className="form-control"
-                placeholder="Search complaint..."
+                placeholder="Search Complaint..."
                 value={search}
                 onChange={(e) =>
                   setSearch(e.target.value)
                 }
               />
+
             </div>
 
-            <button className="btn btn-success">
-              <FaDownload className="me-2" />
-              Export
-            </button>
+            <select
+              className="form-select"
+              value={statusFilter}
+              onChange={(e) =>
+                setStatusFilter(e.target.value)
+              }
+            >
+
+              <option>All</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Resolved</option>
+              <option>Closed</option>
+
+            </select>
 
           </div>
 
         </div>
 
-        {/* Table */}
+      </div>
 
-        <div className="table-responsive">
+      <div className="table-responsive">
 
-          <table className="table align-middle">
+        <table className="table align-middle table-hover mb-0">
 
-            <thead className="table-danger">
+          <thead className="table-light">
+
+            <tr>
+
+              <th>Complaint ID</th>
+
+              <th>Organization</th>
+
+              <th>Domain</th>
+
+              <th>Subject</th>
+
+              <th>Status</th>
+
+              <th>Date</th>
+
+              <th width="220">
+                Actions
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            {filteredComplaints.length === 0 && (
 
               <tr>
-                <th>#</th>
-                <th>Complaint ID</th>
-                <th>User</th>
-                <th>Category</th>
-                <th>Subject</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th width="120">
-                  Action
-                </th>
+
+                <td
+                  colSpan="7"
+                  className="text-center py-5"
+                >
+
+                  No complaints found.
+
+                </td>
+
               </tr>
 
-            </thead>
+            )}
 
-            <tbody>
+            {filteredComplaints.map((item) => (
 
-              {filteredComplaints.map(
-                (item, index) => (
-                  <tr key={item.id}>
+              <tr key={item.id}>
 
-                    <td>{index + 1}</td>
+                <td>
 
-                    <td>{item.id}</td>
+                  <strong>
+                    {item.ComplaintId}
+                  </strong>
 
-                    <td>
+                </td>
 
-                      <div className="d-flex align-items-center">
+                <td>
 
-                        <img
-                          src={`https://ui-avatars.com/api/?name=${item.user}`}
-                          alt=""
-                          width="42"
-                          className="rounded-circle me-3"
-                        />
+                  <div className="d-flex align-items-center">
 
-                        <div>
+                    <img
+                      src={`https://ui-avatars.com/api/?name=${item.OrganizationName}`}
+                      alt=""
+                      width="40"
+                      className="rounded-circle me-2"
+                    />
 
-                          <h6 className="mb-0">
-                            {item.user}
-                          </h6>
+                    <div>
 
-                          <small className="text-muted">
-                            {item.email}
-                          </small>
-
-                        </div>
-
+                      <div className="fw-semibold">
+                        {item.OrganizationName}
                       </div>
 
-                    </td>
+                    </div>
 
-                    <td>
+                  </div>
 
-                      <span className="badge bg-info-subtle text-primary">
-                        {item.category}
-                      </span>
+                </td>
 
-                    </td>
+                <td>
+                  {item.Domain}
+                </td>
 
-                    <td>{item.subject}</td>
+                <td>
+                  {item.Subject}
+                </td>
 
-                    <td>
+                <td>
 
-                      <span
-                        className={`badge bg-${badgeColor(
-                          item.status
-                        )}`}
-                      >
-                        {item.status}
-                      </span>
+                  <select
+                    className="form-select form-select-sm"
+                    value={item.Status}
+                    onChange={(e) =>
+                      onStatusChange(
+                        item.id,
+                        e.target.value
+                      )
+                    }
+                  >
 
-                    </td>
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
 
-                    <td>
+                  </select>
 
-                      {item.date}
+                </td>
 
-                      <br />
+                <td>
 
-                      <small className="text-muted">
-                        {item.time}
-                      </small>
+                  {formatDate(item.CreatedAt)}
 
-                    </td>
+                </td>
 
-                    <td>
+                <td>
+                                    <button
+                    className="btn btn-sm btn-primary me-2"
+                    onClick={() => onView(item)}
+                  >
+                    <FaEye className="me-1" />
+                    View
+                  </button>
 
-                      <button
-                        className="btn btn-success btn-sm me-2"
-                        onClick={() =>
-                          onSelect(item)
-                        }
-                      >
-                        View
-                      </button>
+                  <button
+                    className="btn btn-sm btn-danger"
+                    onClick={() => onDelete(item.id)}
+                  >
+                    <FaTrash className="me-1" />
+                    Delete
+                  </button>
 
-                      <button className="btn btn-light btn-sm">
-                        <FaEllipsisV />
-                      </button>
+                </td>
 
-                    </td>
+              </tr>
 
-                  </tr>
-                )
-              )}
+            ))}
 
-            </tbody>
+          </tbody>
 
-          </table>
+        </table>
 
-        </div>
+      </div>
 
-        {/* Footer */}
+      <div className="card-footer bg-white">
 
-        <div className="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+        <div className="d-flex justify-content-between align-items-center">
 
-          <p className="text-muted mb-0">
-            Showing 1 to {filteredComplaints.length} of{" "}
-            {complaints.length} entries
-          </p>
+          <small className="text-muted">
+            Total Complaints : {filteredComplaints.length}
+          </small>
 
-          <nav>
-
-            <ul className="pagination mb-0">
-
-              <li className="page-item disabled">
-                <button className="page-link">
-                  &laquo;
-                </button>
-              </li>
-
-              <li className="page-item active">
-                <button className="page-link">
-                  1
-                </button>
-              </li>
-
-              <li className="page-item">
-                <button className="page-link">
-                  2
-                </button>
-              </li>
-
-              <li className="page-item">
-                <button className="page-link">
-                  3
-                </button>
-              </li>
-
-              <li className="page-item">
-                <button className="page-link">
-                  &raquo;
-                </button>
-              </li>
-
-            </ul>
-
-          </nav>
+          <small className="text-muted">
+            Showing {filteredComplaints.length} of {complaints.length}
+          </small>
 
         </div>
 
       </div>
 
     </div>
+
   );
+
 }
+
+export default ComplaintTable;
