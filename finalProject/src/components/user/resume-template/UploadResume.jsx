@@ -1,87 +1,201 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { auth } from '../../../Firebase'
-import ResumeServices from '../../../services/ResumeServices'
-import { toast } from 'react-toastify'
-import CloudinaryServices from '../../../services/CloudinaryServices'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { auth } from "../../../Firebase";
+import ResumeServices from "../../../services/ResumeServices";
+import CloudinaryServices from "../../../services/CloudinaryServices";
+import { toast } from "react-toastify";
 
 function UploadResume() {
+  const [resume, setResume] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-const[resume,setresume]=useState(null)
-const handleUpload=async()=>{
+  const handleUpload = async () => {
+    const user = auth.currentUser;
 
-const user=auth.currentUser;
-if(!user){
-    alert("Please Login First")
-}
-if(!resume){
-    alert("Please Select a File")
-}
-  const resumeUrl = await CloudinaryServices.ResumeUpload(resume);
-//save in firestore
-   console.log("Resume URL:", resumeUrl); 
-await ResumeServices.SaveResume(user,resumeUrl,resume.name)
-if(ResumeServices){
-    toast.success("Resume Uploaded Successfully")
-}
-else{
-    toast.error("Failed to Upload Resume")
-}
-}
+    if (!user) {
+      toast.error("Please Login First");
+      return;
+    }
 
+    if (!resume) {
+      toast.error("Please Select a Resume");
+      return;
+    }
 
+    try {
+      setLoading(true);
+
+      const resumeUrl = await CloudinaryServices.ResumeUpload(resume);
+
+      await ResumeServices.SaveResume(
+        user,
+        resumeUrl,
+        resume.name
+      );
+
+      toast.success("Resume Uploaded Successfully");
+      setResume(null);
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to Upload Resume");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-   <>
-<section
-  className="section-hero overlay inner-page bg-image"
-  style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-  id="home-section"
-><div className="container">
-    <div className="row">
-      <div className="col-md-7">
-        <h1 className="text-white font-weight-bold"><strong>Upload Your Resume</strong></h1>
-        <div className="custom-breadcrumbs">
-          <Link to="/">Home</Link> <span className="mx-2 slash">/</span>
-          {/* <Link to="#">Job</Link> <span className="mx-2 slash">/</span> */}
-          <span className="text-white">
-            <strong>Upload Your Resume</strong>
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    <>
+      {/* Hero Section */}
+      <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-8">
+              <h1 className="text-white font-weight-bold">
+                <strong>Upload Your Resume</strong>
+              </h1>
 
-<section className="site-section">
-  <div className="container">
-    <div className="row align-items-center mb-5  ">
-      <div className="col-lg-8 mb-4 mb-lg-0 ">
-        <div className="d-flex align-items-center">
-          <div className="">
-            <h2><strong>Upload Your Resume</strong></h2>
+              <div className="custom-breadcrumbs">
+                <Link to="/">Home</Link>
+                <span className="mx-2 slash">/</span>
+
+                <span className="text-white">
+                  <strong>Upload Resume</strong>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      
-    </div>
-     <div className="row mb-5">
-      <div className="col-lg-12">
-<input type="file"
-  accept=".pdf,.doc,.docx"
-onChange={(e)=>{
-setresume(e.target.files[0])
-}}
+      </section>
 
-/>
-<br/>
-<button onClick={handleUpload}  className="btn btn-success my-4">Upload</button>
-</div>
-     </div>
-  </div>
-</section>
-   </>
-  )
+      {/* Upload Section */}
+      <section className="site-section bg-light">
+        <div className="container">
+
+          <div className="row justify-content-center">
+
+            <div className="col-lg-8">
+
+              <div className="card shadow border-0">
+
+                <div className="card-header  text-white text-center py-4">
+
+                  <i className="fas fa-file-upload fa-3x mb-3"></i>
+
+                  <h3 className="mb-0">
+                    Upload Your Resume
+                  </h3>
+
+                  <small className="text-black">
+                    PDF, DOC or DOCX files are accepted
+                  </small>
+
+                </div>
+
+                <div className="card-body p-5">
+
+                  <div className="alert alert-info">
+
+                    <strong>Instructions</strong>
+
+                    <ul className="mb-0 mt-2">
+                      <li>Upload your latest Resume.</li>
+                      <li>Maximum recommended size: 5 MB.</li>
+                      <li>Supported formats: PDF, DOC, DOCX.</li>
+                    </ul>
+
+                  </div>
+
+                  <div className="mb-4">
+
+                    <label className="form-label font-weight-bold">
+                      Select Resume
+                    </label>
+
+                    <input
+                      type="file"
+                      className="form-control"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => setResume(e.target.files[0])}
+                    />
+
+                  </div>
+
+                  {resume && (
+
+                    <div className="card border-success mb-4">
+
+                      <div className="card-body">
+
+                        <h5 className="text-success">
+                          Selected File
+                        </h5>
+
+                        <p className="mb-1">
+                          <strong>Name :</strong> {resume.name}
+                        </p>
+
+                        <p className="mb-1">
+                          <strong>Type :</strong> {resume.type}
+                        </p>
+
+                        <p className="mb-0">
+                          <strong>Size :</strong>{" "}
+                          {(resume.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                  )}
+
+                  <button
+                    className="btn btn-success btn-lg btn-block"
+                    disabled={loading}
+                    onClick={handleUpload}
+                  >
+                    {loading ? (
+                      <>
+                        <span
+                          className="spinner-border spinner-border-sm mr-2"
+                          role="status"
+                        ></span>
+
+                        Uploading...
+                      </>
+                    ) : (
+                      <>
+                        <i className="fas fa-cloud-upload-alt mr-2"></i>
+                        Upload Resume
+                      </>
+                    )}
+                  </button>
+
+                </div>
+
+                <div className="card-footer text-center">
+
+                  <small className="text-muted">
+                    Your resume will be securely stored and can be viewed by
+                    recruiters.
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </>
+  );
 }
 
-export default UploadResume
+export default UploadResume;
