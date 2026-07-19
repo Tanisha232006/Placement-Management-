@@ -1,0 +1,84 @@
+/* Popup */
+.interview-popup {
+    border-radius: 18px;
+    padding: 25px;
+}
+
+/* Title */
+.interview-title {
+    color: #198754;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Content */
+.interview-content {
+    text-align: left;
+}
+
+/* Header Box */
+.interview-box {
+    background: #f8f9fa;
+    border-left: 5px solid #198754;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.interview-box h5 {
+    color: #198754;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.interview-box p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Labels */
+.interview-label {
+    display: block;
+    margin-bottom: 6px;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Inputs */
+.interview-input,
+.interview-select,
+.interview-textarea {
+    width: 100%;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    transition: .3s;
+    box-sizing: border-box;
+}
+
+.interview-input:focus,
+.interview-select:focus,
+.interview-textarea:focus {
+    border-color: #198754;
+    outline: none;
+    box-shadow: 0 0 8px rgba(25,135,84,.25);
+}
+
+/* Textarea */
+.interview-textarea{
+    resize:none;
+}
+
+/* Buttons */
+.swal2-confirm{
+    border-radius:8px !important;
+    padding:10px 25px !important;
+}
+
+.swal2-cancel{
+    border-radius:8px !important;
+    padding:10px 25px !important;
+}

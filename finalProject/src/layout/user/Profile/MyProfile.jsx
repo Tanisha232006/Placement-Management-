@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./MyProfile.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   FaUserEdit,
@@ -110,9 +110,12 @@ const percentage = profile ? calculateProfileCompletion() : 0;
               </div>
             </div>
 
+<Link to="./editprofile" > 
             <button className="btn btn-success mt-4 w-100">
               <FaUserEdit /> Edit Profile
             </button>
+              </Link>
+
 
           </div>
 

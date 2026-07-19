@@ -129,10 +129,7 @@ function Header() {
             <li>
               <Link to="/contact">Contact</Link>
             </li>
-            {isLogin&&(
-              <li>
-              <Link to="/myapplications">My Applications</Link>
-            </li>)}
+           
 
               {isLogin&&(
               <li>
@@ -203,11 +200,11 @@ function Header() {
                     <FaFileAlt />
                     <span>My Resume</span>
                 </li>
-
-                <li>
+ <li>
                     <FaBriefcase />
-                    <span>My Applications</span>
-                </li>
+
+              <Link to="/myapplications">My Applications</Link>
+            </li>
 
                 <div className="profile-divider"></div>
 
@@ -219,6 +216,7 @@ function Header() {
                 <li className="logout" onClick={logout}>
                     <FaSignOutAlt />
                     <span>Logout</span>
+
                 </li>
 
             </ul>

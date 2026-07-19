@@ -4,6 +4,7 @@ import ApplicationService from '../../../services/ApplicationService';
 import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
 import ApplicationStatCard from './ApplicationStatCard';
+import "./SwalApp.css"
 
 function ViewApplication() {
 
@@ -25,38 +26,227 @@ if(status==="Rejected"){
   }
    return;
 }
+const today = new Date().toISOString().split("T")[0];
+
 const { value: formValues } = await Swal.fire({
-  title: "Schedule Interview",
-  html: `
-    <input id="date" type="date" class="swal2-input">
-    <input id="time" type="time" class="swal2-input">
-    <input id="mode" type="text" class="swal2-input" placeholder="Online/Offline">
-    <input id="location"  class="swal2-input" placeholder="Meeting Link/Address">
 
-  `,
-  focusConfirm: false,
-  showCancelButton:true,
-  preConfirm: () => {
-    return {
-   interviewDate: document.getElementById("date").value,
-     interviewTime: document.getElementById("time").value,
-   interviewMode:document.getElementById("mode").value,
-   interviewLocation:document.getElementById("location").value
-  }
+    title: "📅 Schedule Interview",
+
+    width: 650,
+
+    customClass:{
+
+        popup:"interview-popup",
+
+        title:"interview-title",
+
+        htmlContainer:"interview-content"
+
+    },
+
+    confirmButtonColor:"#198754",
+
+    confirmButtonText:"Schedule Interview",
+
+    cancelButtonText:"Cancel",
+
+    showCancelButton:true,
+
+    html:`
+
+<div class="interview-box">
+
+<h5>Interview Details</h5>
+
+<p>
+Fill in the interview schedule for the selected candidate.
+</p>
+
+</div>
+
+<label class="interview-label">
+Interview Date
+</label>
+
+<input
+type="date"
+id="date"
+min="${today}"
+class="interview-input">
+
+<label class="interview-label">
+Interview Time
+</label>
+
+<input
+type="time"
+id="time"
+class="interview-input">
+
+<label class="interview-label">
+Interview Mode
+</label>
+
+<select
+id="mode"
+class="interview-select">
+
+<option value="">
+Select Mode
+</option>
+
+<option value="Online">
+Online
+</option>
+
+<option value="Offline">
+Offline
+</option>
+
+</select>
+
+<label class="interview-label">
+Meeting Link / Address
+</label>
+
+<textarea
+id="location"
+rows="4"
+class="interview-textarea"
+placeholder="Enter Google Meet link or office address">
+</textarea>
+
+`,
+
+preConfirm:()=>{
+
+const interviewDate=document.getElementById("date").value;
+
+const interviewTime=document.getElementById("time").value;
+
+const interviewMode=document.getElementById("mode").value;
+
+const interviewLocation=document.getElementById("location").value.trim();
+
+if(!interviewDate){
+
+Swal.showValidationMessage("Please select interview date.");
+
+return false;
+
 }
+
+if(!interviewTime){
+
+Swal.showValidationMessage("Please select interview time.");
+
+return false;
+
+}
+
+if(!interviewMode){
+
+Swal.showValidationMessage("Please select interview mode.");
+
+return false;
+
+}
+
+if(!interviewLocation){
+
+Swal.showValidationMessage("Please enter meeting link or address.");
+
+return false;
+
+}
+
+return{
+
+interviewDate,
+
+interviewTime,
+
+interviewMode,
+
+interviewLocation
+
+};
+
+}
+
 });
-if (!formValues) {
-  return
+
+if(!formValues) return;
+
+Swal.fire({
+
+title:"Scheduling Interview...",
+
+allowOutsideClick:false,
+
+didOpen:()=>{
+
+Swal.showLoading();
+
 }
 
-        let res = await ApplicationService.changeStatus(id, "Accepted",formValues.interviewDate,formValues.interviewTime,formValues.interviewMode,formValues.interviewLocation)
+});
 
-        if (res == 1) {
-            toast.success("Interview Scheduled Successfully")
-            fetchApplications()
-        } else {
-            toast.error("Something Went Wrong")
-        }
+const res=await ApplicationService.changeStatus(
+
+id,
+
+"Accepted",
+
+formValues.interviewDate,
+
+formValues.interviewTime,
+
+formValues.interviewMode,
+
+formValues.interviewLocation
+
+);
+
+Swal.close();
+
+if(res===1){
+
+Swal.fire({
+
+icon:"success",
+
+title:"Interview Scheduled",
+
+html:`
+<b>Date:</b> ${formValues.interviewDate}<br><br>
+
+<b>Time:</b> ${formValues.interviewTime}<br><br>
+
+<b>Mode:</b> ${formValues.interviewMode}
+`,
+
+confirmButtonColor:"#198754"
+
+});
+
+fetchApplications();
+
+}else{
+
+Swal.fire({
+
+icon:"error",
+
+title:"Scheduling Failed",
+
+text:"Something went wrong.",
+
+confirmButtonColor:"#dc3545"
+
+});
+
+}
     }
   return (
     <>

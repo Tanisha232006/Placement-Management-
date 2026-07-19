@@ -46,8 +46,8 @@ import CompHome from "./components/company/CompHome";
 
 import ViewApplication from "./components/company/applications/ViewApplication";
 import MyApplications from "./components/user/MyApplications";
-import AddResult from "./components/company/AddResult";
-import ManageResults from "./components/company/ManageResults";
+import AddResult from "./components/company/results/AddResult";
+import ManageResults from "./components/company/results/ManageResults";
 import Results from "./components/user/Results";
 
 import ContactAdmin from "./components/company/ContactAdmin";
@@ -56,6 +56,7 @@ import StatCount from "./components/admin/complaint-box/StatCount";
 import Complaints from "./components/admin/complaint-box/Complaints";
 import MyProfile from "./layout/user/Profile/MyProfile";
 import EditProfile from "./layout/user/Profile/EditProfile";
+
 
 
 
@@ -109,6 +110,8 @@ function App() {
         <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/editprofile" element={<EditProfile />} />
+        
+
 
 
 
