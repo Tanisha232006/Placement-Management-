@@ -155,7 +155,62 @@ async updateResultStatus(id) {
     }
 
 }
+async getApplicationStats() {
+
+    try {
+
+        const company = auth.currentUser;
+
+        if (!company) {
+            return null;
+        }
+
+        const q = query(
+            collection(db, dbPath),
+            where("companyId", "==", company.uid)
+        );
+
+        const snap = await getDocs(q);
+
+        const applications = snap.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        return {
+            total: applications.length,
+
+            pending: applications.filter(
+                item => item.status === "Pending"
+            ).length,
+
+          
+
+            rejected: applications.filter(
+                item => item.status === "Rejected"
+            ).length,
+
+            accepted: applications.filter(
+                item => item.status === "Accepted"
+            ).length,
+        };
+
+    } catch (err) {
+
+        console.log(err);
+
+        return {
+            total: 0,
+            pending: 0,
+            rejected: 0,
+            accepted: 0
+        };
+
+    }
+
 }
+}
+
 
 
 export default new ApplicationService();

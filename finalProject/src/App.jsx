@@ -44,7 +44,7 @@ import CompHome from "./components/company/CompHome";
 
 // import JobAdd from "./components/company/jobadd";
 
-import ViewApplication from "./components/company/ViewApplication";
+import ViewApplication from "./components/company/applications/ViewApplication";
 import MyApplications from "./components/user/MyApplications";
 import AddResult from "./components/company/AddResult";
 import ManageResults from "./components/company/ManageResults";

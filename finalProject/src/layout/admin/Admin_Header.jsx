@@ -128,12 +128,7 @@ function Admin_Header(){
                 }
                 
           </div>
-          {/* <Link
-            to="#"
-            className="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"
-          >
-            <span className="icon-menu h3 m-0 p-0 mt-2" />
-          </Link> */}
+         
         </div>
       </div>
     </div>

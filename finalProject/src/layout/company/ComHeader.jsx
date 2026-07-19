@@ -1,7 +1,39 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import Swal from 'sweetalert2';
+import AuthServices from '../../services/AuthServices';
 
 function ComHeader() {
+    let isLogin = AuthServices.getIsLogin()
+  
+  const nav = useNavigate()
+
+   const logout = () => {
+  
+      Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, Logout!"
+      }).then((result) => {
+        if (result.isConfirmed) {
+  
+          AuthServices.clear()
+      nav("/login")
+  
+          Swal.fire({
+            title: "Logout!",
+            // text: "Your file has been Lo.",
+            icon: "success"
+          });
+        }
+      });
+  
+      
+    }
   return (
    <>
     <div className="site-mobile-menu site-navbar-target" >
@@ -79,41 +111,32 @@ function ComHeader() {
             </li> */}
           </ul>
         </nav>
-        <div className="right-cta-menu  text-right d-flex aligin-items-center col-6">
-          <div className="ml-auto text-white">
+       <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
+          <div className="ml-auto d-flex">
+            
             <Link
               to="/company/contactadmin"
-              className="btn btn-primary border-width-2 d-none d-lg-inline-block " 
+              className="btn btn-success mx-2"
             >
               <span className="mr-2 " />
-              Contact Admin
-            </Link> 
-             <Link
-              to="/Login"
-              className="btn btn-primary border-width-2 d-none d-lg-inline-block mx-1"
-            >
-              <span className="mr-2 icon-lock_outline" />
-              Log Out
+             Contact Admin
             </Link>
-
-
-           {/* <div className="dropdown">
-             <button  className="btn border-0 p-0"
-        data-bs-toggle="dropdown">
-             <img src="./public/images/logo2.png" alt=" profile" width="40"
-            height="40" className="rounded-circle"  ></img>
-
-             </button>
-
-
-           </div> */}
+            
+             {
+                  isLogin ?
+                    <button onClick={() => {
+                      logout()
+                    }} className="nav-link btn btn-success">
+                      Logout
+                    </button>
+                    :
+                    <Link to="/login" className="nav-link">
+                      Login
+                    </Link>
+                }
+                
           </div>
-          {/* <Link
-            to="#"
-            className="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"
-          >
-            <span className="icon-menu h3 m-0 p-0 mt-2" />
-          </Link> */}
+         
         </div>
       </div>
     </div>
@@ -123,3 +146,4 @@ function ComHeader() {
 }
 
 export default ComHeader
+

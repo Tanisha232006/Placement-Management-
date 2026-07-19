@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import ApplicationService from '../../services/ApplicationService';
+import ApplicationService from '../../../services/ApplicationService';
 import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
+import ApplicationStatCard from './ApplicationStatCard';
 
 function ViewApplication() {
 
@@ -81,11 +82,14 @@ if (!formValues) {
           </div>
         </div>
       </section>
-      <div className="container mt-5">
+
+      <div className="container-fluid mt-5">
 
         <h2 className="mb-4">
           View Applications
         </h2>
+        <ApplicationStatCard applications={applications}/>
+
         <table className="table table-bordered table-hover">
           <thead className="table-light">
             <tr>
