@@ -1,0 +1,86 @@
+/* Page Background */
+body{
+    background:#F7F9FC;
+}
+
+/* Left Profile Card */
+.profile-card{
+    background:#FFFFFF;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    border:1px solid #E8ECEF;
+    position: fixed;
+    width:350px;
+}
+
+/* Profile Image */
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid #D7E9DF;
+    object-fit:cover;
+    
+}
+
+/* Section Cards */
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* Card Header */
+.profile-section-header{
+    background:#EEF7F2;
+    color:#2F5D50;
+    padding:15px 20px;
+    font-size:18px;
+    font-weight:600;
+    border-bottom:1px solid #D7E9DF;
+    border-radius:18px 18px 0 0;
+}
+
+/* Edit Button */
+.edit-profile-btn{
+    width:100%;
+    background:#6BAF92;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.edit-profile-btn:hover{
+    background:#5B9B80;
+}
+
+/* Skills */
+.skill-badge{
+    display:inline-block;
+    background:#EEF7F2;
+    color:#2f5d42;
+    padding:8px 18px;
+    border-radius:30px;
+    margin:6px;
+    font-weight:500;
+}
+
+/* Progress Bar */
+.progress{
+    height:10px;
+    border-radius:20px;
+    background:#E5E7EB;
+}
+
+.progress-bar{
+    background:#6BAF92 !important;
+}
+
+/* Headings */
+h3,h5{
+    color:#2F5D50;
+}

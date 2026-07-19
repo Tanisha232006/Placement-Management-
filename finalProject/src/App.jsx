@@ -54,6 +54,8 @@ import ContactAdmin from "./components/company/ContactAdmin";
 import AddJobs from "./components/company/AddJob";
 import StatCount from "./components/admin/complaint-box/StatCount";
 import Complaints from "./components/admin/complaint-box/Complaints";
+import MyProfile from "./layout/user/Profile/MyProfile";
+import EditProfile from "./layout/user/Profile/EditProfile";
 
 
 
@@ -105,6 +107,10 @@ function App() {
 
         <Route path="/previewresume/:id" element={<PreviewResume />} />
         <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
+        <Route path="/profile" element={<MyProfile />} />
+        <Route path="/editprofile" element={<EditProfile />} />
+
+
 
         {/* Admin Side Layout */}
         <Route path="/admin" element={<Admin_Layout />}>

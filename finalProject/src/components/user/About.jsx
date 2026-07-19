@@ -1,8 +1,15 @@
 import { Link } from "react-router-dom"
-
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
 function About(){
-
+useEffect(() => {
+        AOS.init({
+          duration: 1000,   
+        });
+      }, []);
     return(
+        
 <>
 <>
 <section
@@ -115,14 +122,14 @@ function About(){
             <span className="play-icon">
               <span className="icon-play" />
             </span> */}
-            <img
+            <img 
               src="images/sq_img_6.jpg"
               alt="Image"
               className="img-fluid img-shadow"
             />
          {/* </Link> */}
         </div>
-        <div className="col-lg-5 ml-auto">
+        <div className="col-lg-5 ml-auto" data-aos="fade-up">
           <h2 className="section-title mb-3">
           Why Choose Our Placement Management System?
           </h2>

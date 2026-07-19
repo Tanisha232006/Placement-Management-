@@ -1,0 +1,107 @@
+/* Profile Container */
+.profile-container{
+    position: relative;
+}
+
+/* Profile Icon */
+.profile-icon{
+    font-size: 30px;
+    color: #2E7D32;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-icon:hover{
+    color: #1B5E20;
+    transform: scale(1.08);
+}
+
+/* Dropdown */
+.profile-dropdown{
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 280px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    overflow: hidden;
+    z-index: 9999;
+    animation: dropdown .25s ease;
+}
+
+@keyframes dropdown{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Header */
+.profile-header{
+    padding:20px;
+    background:#E8F5E9;
+    border-bottom:1px solid #ddd;
+}
+
+.profile-header h5{
+    margin:0;
+    font-weight:700;
+    color:#1B5E20;
+}
+
+.profile-header p{
+    margin-top:5px;
+    color:#666;
+    font-size:14px;
+}
+
+/* Menu */
+.profile-menu{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+.profile-menu li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 20px;
+    cursor:pointer;
+    font-size:15px;
+    color:#444;
+    transition:.3s;
+}
+
+.profile-menu li svg{
+    font-size:18px;
+    color:#43A047;
+}
+
+.profile-menu li:hover{
+    background:#F1F8F4;
+    color:#2E7D32;
+}
+
+.profile-divider{
+    height:1px;
+    background:#ececec;
+}
+
+/* Logout */
+.logout{
+    color:#d32f2f !important;
+}
+
+.logout svg{
+    color:#d32f2f !important;
+}
+
+.logout:hover{
+    background:#fdeaea !important;
+}

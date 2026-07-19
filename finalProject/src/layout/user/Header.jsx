@@ -1,8 +1,15 @@
 import { Link, useNavigate } from "react-router-dom";
 import AuthServices from "../../services/AuthServices";
 import Swal from "sweetalert2";
-
+import { FaRegUserCircle,  FaUser, FaFileAlt, FaBriefcase,FaEdit,  FaSignOutAlt} from "react-icons/fa";
+import { MdWavingHand } from "react-icons/md";
+import { MdEmail } from "react-icons/md";
+import { useState } from "react";
+import "./Header.css"
 function Header() {
+  
+      const name=AuthServices.getName();
+      const email=AuthServices.getEmail();
   let isLogin = AuthServices.getIsLogin()
  const nav = useNavigate()
 
@@ -30,6 +37,7 @@ function Header() {
       }
     });
   }
+    const [showProfile, setShowProfile] = useState(false);
   return (
     <>
 
@@ -157,7 +165,7 @@ function Header() {
 
 
 
-{!isLogin ? (
+{!isLogin && (
                 <Link
                   to="/login"
                   className="btn btn-primary mx-3 border-width-2 d-none d-lg-inline-block"
@@ -165,12 +173,62 @@ function Header() {
                   <span className="mr-2 icon-lock_outline" />
                   Log In
                 </Link>
-):(
-<button className="btn btn-success mx-3 border-width-2 d-none d-lg-inline-block"
-    onClick={logout}>
-Logout</button>
+)
 
-)}
+}
+
+{isLogin&&(<div className="profile-container">
+
+    <FaRegUserCircle
+        className="profile-icon "color="white"
+        onClick={() => setShowProfile(!showProfile)}
+    />
+
+    {showProfile && (
+        <div className="profile-dropdown">
+
+            <div className="profile-header">
+                <h5>Hello, {name} <MdWavingHand color="orange"/> </h5>
+                <p> <MdEmail />{email}</p>
+            </div>
+
+            <ul className="profile-menu">
+
+                <li>
+                    <FaUser />
+                  <Link to="/profile">My Profile</Link>
+                </li>
+
+                <li>
+                    <FaFileAlt />
+                    <span>My Resume</span>
+                </li>
+
+                <li>
+                    <FaBriefcase />
+                    <span>My Applications</span>
+                </li>
+
+                <div className="profile-divider"></div>
+
+                <li>
+                    <FaEdit />
+                    <Link to="/editprofile" >Edit Profile</Link>
+                </li>
+
+                <li className="logout" onClick={logout}>
+                    <FaSignOutAlt />
+                    <span>Logout</span>
+                </li>
+
+            </ul>
+
+        </div>
+    )}
+
+</div>)}
+
+
 
               </div>
               {/* // <Link */}
