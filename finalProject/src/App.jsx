@@ -56,6 +56,7 @@ import StatCount from "./components/admin/complaint-box/StatCount";
 import Complaints from "./components/admin/complaint-box/Complaints";
 import MyProfile from "./layout/user/Profile/MyProfile";
 import EditProfile from "./layout/user/Profile/EditProfile";
+import Notification from "./components/user/Notification";
 
 
 
@@ -110,6 +111,8 @@ function App() {
         <Route path="/choosetemplate/:id" element={<ChooseTemplate />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/editprofile" element={<EditProfile />} />
+        <Route path="/notifications" element={<Notification />} />
+
         
 
 

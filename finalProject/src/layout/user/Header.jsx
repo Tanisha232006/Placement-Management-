@@ -4,12 +4,37 @@ import Swal from "sweetalert2";
 import { FaRegUserCircle,  FaUser, FaFileAlt, FaBriefcase,FaEdit,  FaSignOutAlt} from "react-icons/fa";
 import { MdWavingHand } from "react-icons/md";
 import { MdEmail } from "react-icons/md";
-import { useState } from "react";
+ import { FaBell } from "react-icons/fa";
+import { useEffect, useState } from "react";
 import "./Header.css"
+import "./Profile/Notification.css"
+import NotificationService from "../../services/NotificationService";
 function Header() {
   
       const name=AuthServices.getName();
       const email=AuthServices.getEmail();
+
+      const [notificationCount, setNotificationCount] = useState(0);
+    useEffect(() => {
+
+    loadNotificationCount();
+
+    const updateCount = () => {
+        loadNotificationCount();
+    };
+    window.addEventListener("notificationUpdated", updateCount);
+
+    return () => {
+        window.removeEventListener("notificationUpdated", updateCount);
+    };
+
+}, []);
+
+const loadNotificationCount = async () => {
+    let count = await NotificationService.getUnreadNotificationCount();
+    setNotificationCount(count);
+};
+
   let isLogin = AuthServices.getIsLogin()
  const nav = useNavigate()
 
@@ -38,6 +63,7 @@ function Header() {
     });
   }
     const [showProfile, setShowProfile] = useState(false);
+    
   return (
     <>
 
@@ -173,6 +199,18 @@ function Header() {
 )
 
 }
+<div className="d-flex justify-content-center align-items-center gap-4">
+ {isLogin&&(<div className="notification-wrapper mx-4">
+  <Link to="notifications" className="notification-link">
+    <FaBell className="notification-icon" color="orange" />
+
+    {notificationCount > 0 && (
+      <span className="notification-badge">
+        {notificationCount}
+      </span>
+    )}
+  </Link>
+</div>)}
 
 {isLogin&&(<div className="profile-container">
 
@@ -225,7 +263,7 @@ function Header() {
     )}
 
 </div>)}
-
+</div>
 
 
               </div>

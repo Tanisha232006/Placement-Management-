@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
 import ApplicationStatCard from './ApplicationStatCard';
 import "./SwalApp.css"
+import NotificationService from '../../../services/NotificationService';
 
 function ViewApplication() {
 
@@ -17,10 +18,24 @@ function ViewApplication() {
     let data = await ApplicationService.getCompanyApplications()
     setapplications(data)
   }
-  const ChangeStatus = async (id,status) => {
+ const ChangeStatus = async (
+    id,
+    status,
+    studentId,
+    jobTitle
+) => {
 if(status==="Rejected"){
   let res=await ApplicationService.changeStatus(id, "Rejected","", "","", "")
   if(res===1){
+
+        await NotificationService.AddNotification({
+            studentId: studentId,
+            title: "Application Rejected",
+            message: `Your application for "${jobTitle}" has been rejected.`,
+            type: "Rejected"
+
+        });
+
     toast.success("Application Rejeceted");
     fetchApplications()
   }
@@ -121,55 +136,36 @@ placeholder="Enter Google Meet link or office address">
 preConfirm:()=>{
 
 const interviewDate=document.getElementById("date").value;
-
 const interviewTime=document.getElementById("time").value;
-
 const interviewMode=document.getElementById("mode").value;
-
 const interviewLocation=document.getElementById("location").value.trim();
-
 if(!interviewDate){
-
 Swal.showValidationMessage("Please select interview date.");
-
 return false;
 
 }
 
 if(!interviewTime){
-
 Swal.showValidationMessage("Please select interview time.");
-
 return false;
-
 }
 
 if(!interviewMode){
-
 Swal.showValidationMessage("Please select interview mode.");
-
 return false;
-
 }
 
 if(!interviewLocation){
-
 Swal.showValidationMessage("Please enter meeting link or address.");
-
 return false;
 
 }
 
 return{
-
 interviewDate,
-
 interviewTime,
-
 interviewMode,
-
 interviewLocation
-
 };
 
 }
@@ -177,41 +173,39 @@ interviewLocation
 });
 
 if(!formValues) return;
-
 Swal.fire({
-
 title:"Scheduling Interview...",
-
 allowOutsideClick:false,
-
 didOpen:()=>{
-
 Swal.showLoading();
-
 }
-
 });
 
 const res=await ApplicationService.changeStatus(
 
 id,
-
 "Accepted",
-
 formValues.interviewDate,
-
 formValues.interviewTime,
-
 formValues.interviewMode,
-
 formValues.interviewLocation
-
 );
 
 Swal.close();
 
 if(res===1){
+await NotificationService.AddNotification({
 
+    studentId: studentId,
+
+    title: "Interview Scheduled",
+
+    message:
+        `Your interview for ${jobTitle} is scheduled on ${formValues.interviewDate} at ${formValues.interviewTime}.`,
+
+    type: "Interview"
+
+});
 Swal.fire({
 
 icon:"success",
@@ -322,14 +316,22 @@ confirmButtonColor:"#dc3545"
     <>
       <button
         className="btn btn-success btn-sm me-2"
-        onClick={() => ChangeStatus(el.id, "Accepted")}
+       onClick={() =>
+    ChangeStatus(
+        el.id,
+        "Accepted",
+        el.studentId,
+        el.jobTitle
+    )
+}
       >
         Accept
       </button>
 
       <button
         className="btn btn-danger btn-sm"
-        onClick={() => ChangeStatus(el.id, "Rejected")}
+        onClick={() => ChangeStatus(el.id, "Rejected", el.studentId,
+      el.jobTitle)}
       >
         Reject
       </button>
