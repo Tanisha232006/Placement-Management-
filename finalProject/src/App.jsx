@@ -141,6 +141,8 @@ function App() {
           <Route path="/company/manageresults" element={<ManageResults />} />
 
           <Route path="/company/contactadmin" element={<ContactAdmin/>} />
+              <Route path="view-category" element={<ViewCategory />} />
+
 
 
 

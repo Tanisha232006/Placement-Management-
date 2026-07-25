@@ -1,23 +1,35 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom';
-import  "./CateJob.css"
+import "./CateJob.css"
 import CategoryServices from '../../../services/CategoryServices';
+import AuthServices from '../../../services/AuthServices';
 
 function ViewCategory() {
-   
+
     const [load, setLoad] = useState(false);
-    const [Data, setData] = useState([])
+    const [Data, setData] = useState([]);
+
+    const isLogin = AuthServices.getIsLogin();
+    const userType = Number(AuthServices.getUserType());
+
     useEffect(() => {
         fetchData()
     }, [])
     const fetchData = async () => {
-        let res = await CategoryServices.All()
-        setData(res)
-        setLoad(true)
+        try {
+            let res = await CategoryServices.All()
+            setData(res)
+        }
+        catch (err) {
+            console.log(err);
+
+        } finally {
+            setLoad(true)
+        }
     }
     return (
         <>
-            
+
 
             {/* Hero Section */}
             <section
@@ -41,11 +53,11 @@ function ViewCategory() {
                 </div>
             </section>
 
-            
+
             <section className="Cate-section">
                 <div className="container">
                     <div className="row">
-                        {Data.map((el,i) => (
+                        {Data.map((el, i) => (
                             <div
                                 className="col-lg-4 col-md-6 mb-4"
                                 key={el.id}
@@ -71,12 +83,42 @@ function ViewCategory() {
 
                                         <p>{el.Description}</p>
 
-                                        <Link
-                                            to="/blog-single"
-                                            className="btn btn-outline-primary blog-btn px-4"
+                                        {!isLogin ? (<Link
+                                            to="/login"
+                                            className="btn btn-outline-danger px-4"
                                         >
-                                           Related Jobs &rarr; 
+                                            Login to View Jobs →
                                         </Link>
+
+                                        ) : (userType == 2) ? (<Link
+                                            to={`/company/addjobs`}
+                                            // /${el.id}
+                                            className="btn btn-success px-4"
+
+                                        > Add Related Job →
+                                        </Link>) :
+                                            userType === 3 ? (
+
+                                                <Link
+                                                    to={`/jobs/category/${el.id}`}
+                                                    className="btn btn-outline-primary px-4"
+                                                >
+                                                    Related Jobs →
+                                                </Link>
+
+                                            ) : (
+
+                                                <Link
+                                                    to="/login"
+                                                    className="btn btn-outline-danger px-4"
+                                                >
+                                                    Login →
+                                                </Link>
+
+                                            )
+
+
+                                        }
                                     </div>
 
                                 </div>

@@ -95,7 +95,8 @@ const loadNotificationCount = async () => {
                 <li>
                   <Link to="/about">About</Link>
                 </li>
-             {isLogin &&(<li className="has-children">
+             {/* {isLogin &&(<li className="has-children"> */}
+             <li className="has-children">
                   <Link to="/joblisting">Job Listings</Link>
                   <ul className="dropdown">
                     <li>
@@ -105,7 +106,8 @@ const loadNotificationCount = async () => {
                       <Link to="/view-jobs">View Jobs</Link>
                     </li>
                   </ul>
-                </li>)}
+                  </li>
+                {/* </li>)} */}
                {!isLogin&& ( <li className="has-children">
                   <Link to="/pages">Pages</Link>
                   <ul className="dropdown">

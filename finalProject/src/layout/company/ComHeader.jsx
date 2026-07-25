@@ -63,7 +63,7 @@ function ComHeader() {
               <Link to="/about">About</Link>
             </li> */}
             <li className="view">
-              <Link to="/admin/managecategory"> View Category</Link>
+              <Link to="/company/view-category "> View Category</Link>
             
             </li>
             
