@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthServices from "../../services/AuthServices";
-
+import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
-
+import "./Home.css"
 gsap.registerPlugin(TextPlugin);
 function Home(){
 const [name, setName] = useState("");
@@ -38,7 +38,7 @@ const [name, setName] = useState("");
       <div className="container">
         <div className="row align-items-center justify-content-center">
           <div className="col-md-12">
-            <div className="mb-5 text-center">
+            {/* <div className="mb-5 text-center">
               
               { isLogin&&(<h2 className="text-white">Welcome,<span style={{
       background: "linear-gradient(to right, #11998e, #38ef7d)",
@@ -53,80 +53,49 @@ const [name, setName] = useState("");
               <p>
                 A smart platform that connects students, recruiters, and administrators for a seamless placement experience
               </p>
-            </div>
-            {/* <form method="post" className="search-jobs-form">
-              <div className="row mb-5">
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input
-                    type="text"
-                    className="form-control form-control-lg"
-                    placeholder="Job title, Company..."
-                  />
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select
-                    className="selectpicker"
-                    data-style="btn-white btn-lg"
-                    data-width="100%"
-                    data-live-search="true"
-                    title="Select Region"
-                  >
-                    <option>Anywhere</option>
-                    <option>San Francisco</option>
-                    <option>Palo Alto</option>
-                    <option>New York</option>
-                    <option>Manhattan</option>
-                    <option>Ontario</option>
-                    <option>Toronto</option>
-                    <option>Kansas</option>
-                    <option>Mountain View</option>
-                  </select>
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select
-                    className="selectpicker"
-                    data-style="btn-white btn-lg"
-                    data-width="100%"
-                    data-live-search="true"
-                    title="Select Job Type"
-                  >
-                    <option>Part Time</option>
-                    <option>Full Time</option>
-                  </select>
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg btn-block text-white btn-search"
-                  >
-                    <span className="icon-search icon mr-2" />
-                    Search Job
-                  </button>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-md-12 popular-keywords">
-                  <h3>Trending Keywords:</h3>
-                  <ul className="keywords list-unstyled m-0 p-0">
-                    <li>
-                      <Link to="#" className="">
-                        UI Designer
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" className="">
-                        Python
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" className="">
-                        Developer
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </form> */}
+            </div> */}
+            <motion.div
+initial={{ opacity: 0, y: 50 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 1 }}
+className="mb-5 text-center"
+>
+
+{isLogin && (
+<motion.h2
+initial={{ scale: 0.8 }}
+animate={{ scale: 1 }}
+transition={{ delay: .3 }}
+className="text-white"
+>
+Welcome,
+<span className="username">{name}</span>
+</motion.h2>
+)}
+
+<motion.h1
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+transition={{ delay: .5 }}
+className="text-white font-weight-bold"
+>
+
+Launch Your Career with Confidence
+
+</motion.h1>
+
+<motion.p
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+transition={{ delay: .8 }}
+>
+
+A smart platform that connects students , recruiters, and administrators for a seamless placement experience
+
+</motion.p>
+
+</motion.div>
+         
           </div>
         </div>
       </div>
@@ -134,59 +103,7 @@ const [name, setName] = useState("");
         <span className=" icon-keyboard_arrow_down" />
       </Link>
     </section>
-    {/* <section
-      className="py-5 bg-image overlay-primary fixed overlay"
-      id="next"
-      style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-    >
-      <div className="container">
-        <div className="row mb-5 justify-content-center">
-          <div className="col-md-7 text-center">
-            <h2 className="section-title mb-2 text-white">
-              JobBoard Site Stats
-            </h2>
-            <p className="lead text-white">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita
-              unde officiis recusandae sequi excepturi corrupti.
-            </p>
-          </div>
-        </div>
-        <div className="row pb-0 block__19738 section-counter">
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={1930}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Candidates</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={54}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Jobs Posted</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={120}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Jobs Filled</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={550}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Companies</span>
-          </div>
-        </div>
-      </div>
-    </section> */}
+   
     <section className="site-section">
       <div className="container">
         <div className="row mb-5 justify-content-center">
