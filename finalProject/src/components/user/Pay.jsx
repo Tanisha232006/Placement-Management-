@@ -3,7 +3,9 @@ export const Payment = (amt, onPaymentSuccess) => {
     
 
     var options = {
-      "key": "rzp_test_TBecr8cf8CwpOY",
+      // "key": "rzp_test_TT4eLAyspCv70I",
+      "key": "rzp_test_TT4hH6IdORYLmr",
+      // Ouyug8bQ5zCspbECTN2pxh2c
       "amount": amt * 100,
       "currency": "INR",
       "name": "GT Template Store ", 

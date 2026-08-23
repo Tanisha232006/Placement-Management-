@@ -296,7 +296,7 @@ A smart platform that connects students , recruiters, and administrators for a s
       className="py-5 bg-image overlay-primary fixed overlay"
       style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
     >
-      <div className="container">
+      {/* <div className="container">
         <div className="row align-items-center">
           <div className="col-md-8">
             <h2 className="text-white">Looking For A Job?</h2>
@@ -311,7 +311,7 @@ A smart platform that connects students , recruiters, and administrators for a s
             </Link>
           </div>
         </div>
-      </div>
+      </div> */}
     </section>
     <section className="site-section py-4">
       <div className="container">

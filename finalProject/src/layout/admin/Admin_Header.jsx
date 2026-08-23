@@ -91,7 +91,7 @@ function Admin_Header(){
               <Link to="/admin/complaints">Manage Complaints</Link>
             </li>
             <li>
-              <Link to="/contact">Contact</Link>
+              {/* <Link to="/contact">Contact</Link> */}
             </li>
             {/* <li className="d-lg-none">
               <Link to="/Postajob">
