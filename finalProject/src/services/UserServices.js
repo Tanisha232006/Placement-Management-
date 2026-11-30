@@ -53,9 +53,9 @@ class UserServices {
             name: userDoc.user.displayName,
             email: userDoc.user.email,
             status: true,
-            userType:3
+            UserType:3
         }
-        await setDoc(doc(db, dbPath, uid), data)
+        await setDoc(doc(db, "users", uid), data)
     }
 
 }
