@@ -18,9 +18,26 @@ const firebaseConfig = {
   appId: "1:625488667525:web:f7eec45a0c5b957ee95aec",
   measurementId: "G-GG7TVGSX13"
 };
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-export const db = getFirestore();
-export const auth = getAuth();
+try {
+  getAnalytics(app);
+} catch {
+  // Analytics optional in restricted environments
+}
+export const db = getFirestore(app);
+export const auth = getAuth(app);
 export const storage = getStorage(app);
+
+export const waitForAuth = () =>
+  new Promise((resolve) => {
+    if (auth.currentUser) {
+      resolve(auth.currentUser);
+      return;
+    }
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      unsubscribe();
+      resolve(user);
+    });
+  });

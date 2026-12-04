@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { auth } from "../../../Firebase";
+import { waitForAuth } from "../../../Firebase";
 import ResumeServices from "../../../services/ResumeServices";
 import CloudinaryServices from "../../../services/CloudinaryServices";
 import { toast } from "react-toastify";
@@ -10,7 +10,7 @@ function UploadResume() {
   const [loading, setLoading] = useState(false);
 
   const handleUpload = async () => {
-    const user = auth.currentUser;
+    const user = await waitForAuth();
 
     if (!user) {
       toast.error("Please Login First");
@@ -48,7 +48,7 @@ function UploadResume() {
       {/* Hero Section */}
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
         id="home-section"
       >
         <div className="container">

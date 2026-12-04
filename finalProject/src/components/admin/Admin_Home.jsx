@@ -1,538 +1,222 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  FaUsers,
+  FaBuilding,
+  FaBriefcase,
+  FaClipboardList,
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaLayerGroup,
+} from "react-icons/fa";
+import UserServices from "../../services/UserServices";
+import AddJobService from "../../services/AddJobService";
+import CategoryServices from "../../services/CategoryServices";
+import ApplicationService from "../../services/ApplicationService";
+import ResultService from "../../services/ResultService";
+import ContactServices from "../../services/ContactServices";
 
+function Admin_Home() {
+  const [loading, setLoading] = useState(true);
+  const [metrics, setMetrics] = useState({
+    students: 0,
+    companies: 0,
+    categories: 0,
+    jobs: 0,
+    applications: 0,
+    selected: 0,
+    pendingComplaints: 0,
+  });
+  const [recentJobs, setRecentJobs] = useState([]);
+  const [recentComplaints, setRecentComplaints] = useState([]);
 
-function Admin_Home(){
-    return(
+  const loadDashboard = async () => {
+    setLoading(true);
+    try {
+      const contactService = new ContactServices();
+      const [users, jobs, categories, applications, results, complaintsRes] = await Promise.all([
+        UserServices.getAllUsers(),
+        AddJobService.Show(),
+        CategoryServices.All(),
+        ApplicationService.getAllApplications(),
+        ResultService.getAllResults(),
+        contactService.GetAllComplaints(),
+      ]);
 
-<>
-  
+      const complaints = complaintsRes?.data || [];
 
-    {/* HOME */}
-    <section
-      className="home-section section-hero overlay bg-image"
-      style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-      id="home-section"
-    >
-      <div className="container">
-        <div className="row align-items-center justify-content-center">
-          <div className="col-md-12">
-            <div className="mb-5 text-center">
-              <h1 className="text-white font-weight-bold">
-                The Easiest Way To Get Your Dream Job
-              </h1>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                Cupiditate est, consequuntur perferendis.
+      setMetrics({
+        students: users.filter((u) => Number(u.UserType) === 3).length,
+        companies: users.filter((u) => Number(u.UserType) === 2).length,
+        categories: categories.length,
+        jobs: jobs.length,
+        applications: applications.length,
+        selected: results.filter((r) => r.result === "Selected").length,
+        pendingComplaints: complaints.filter((c) => c.Status === "Pending").length,
+      });
+
+      setRecentJobs(jobs.slice(0, 5));
+      setRecentComplaints(complaints.slice(0, 5));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDashboard();
+  }, []);
+
+  const statCards = [
+    { label: "Registered Students", value: metrics.students, icon: <FaUsers />, color: "#0d6efd", bg: "#e8f0ff", link: "/admin/users" },
+    { label: "Registered Companies", value: metrics.companies, icon: <FaBuilding />, color: "#198754", bg: "#e8f8ee", link: "/admin/users" },
+    { label: "Job Categories", value: metrics.categories, icon: <FaLayerGroup />, color: "#6f42c1", bg: "#f3ecff", link: "/admin/managecategory" },
+    { label: "Total Jobs Posted", value: metrics.jobs, icon: <FaBriefcase />, color: "#fd7e14", bg: "#fff2e6", link: "/admin/managejobs" },
+    { label: "Total Applications", value: metrics.applications, icon: <FaClipboardList />, color: "#20c997", bg: "#e6faf4", link: "/admin/managejobs" },
+    { label: "Students Selected", value: metrics.selected, icon: <FaCheckCircle />, color: "#28a745", bg: "#e9f9ef", link: "/admin/managejobs" },
+    { label: "Pending Complaints", value: metrics.pendingComplaints, icon: <FaExclamationCircle />, color: "#dc3545", bg: "#fdecec", link: "/admin/complaints" },
+  ];
+
+  return (
+    <>
+      <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-8">
+              <h1 className="text-white font-weight-bold">Admin Dashboard</h1>
+              <p className="text-white-50 mb-0">
+                Monitor campus placements, job postings, registered students &amp; companies, and support complaints.
               </p>
             </div>
-            <form method="post" className="search-jobs-form">
-              <div className="row mb-5">
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input
-                    type="text"
-                    className="form-control form-control-lg"
-                    placeholder="Job title, Company..."
-                  />
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select
-                    className="selectpicker"
-                    data-style="btn-white btn-lg"
-                    data-width="100%"
-                    data-live-search="true"
-                    title="Select Region"
-                  >
-                    <option>Anywhere</option>
-                    <option>San Francisco</option>
-                    <option>Palo Alto</option>
-                    <option>New York</option>
-                    <option>Manhattan</option>
-                    <option>Ontario</option>
-                    <option>Toronto</option>
-                    <option>Kansas</option>
-                    <option>Mountain View</option>
-                  </select>
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select
-                    className="selectpicker"
-                    data-style="btn-white btn-lg"
-                    data-width="100%"
-                    data-live-search="true"
-                    title="Select Job Type"
-                  >
-                    <option>Part Time</option>
-                    <option>Full Time</option>
-                  </select>
-                </div>
-                <div className="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg btn-block text-white btn-search"
-                  >
-                    <span className="icon-search icon mr-2" />
-                    Search Job
-                  </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section bg-light py-5">
+        <div className="container">
+          {loading ? (
+            <div className="text-center py-5">
+              <div className="spinner-border text-success" role="status" />
+              <p className="mt-3 text-muted">Loading placement overview...</p>
+            </div>
+          ) : (
+            <>
+              <div className="row g-4 mb-5">
+                {statCards.map((card, idx) => (
+                  <div className="col-lg-3 col-md-4 col-sm-6 mb-4" key={idx}>
+                    <Link to={card.link} className="text-decoration-none">
+                      <div className="card border-0 shadow-sm h-100" style={{ borderRadius: "14px" }}>
+                        <div className="card-body d-flex align-items-center">
+                          <div
+                            className="mr-3 d-flex justify-content-center align-items-center"
+                            style={{
+                              width: 58,
+                              height: 58,
+                              borderRadius: 14,
+                              background: card.bg,
+                              color: card.color,
+                              fontSize: 24,
+                              flexShrink: 0,
+                            }}
+                          >
+                            {card.icon}
+                          </div>
+                          <div>
+                            <h3 className="fw-bold mb-0 text-dark">{card.value}</h3>
+                            <small className="text-muted">{card.label}</small>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+                ))}
+              </div>
+
+              <div className="row mb-4">
+                <div className="col-12">
+                  <div className="card border-0 shadow-sm p-4" style={{ borderRadius: "14px" }}>
+                    <h4 className="mb-3">Quick Actions</h4>
+                    <div className="d-flex flex-wrap gap-2">
+                      <Link to="/admin/addcategory" className="btn btn-primary mr-2 mb-2">+ Add Category</Link>
+                      <Link to="/admin/managecategory" className="btn btn-outline-primary mr-2 mb-2">Manage Categories</Link>
+                      <Link to="/admin/addjobs" className="btn btn-success mr-2 mb-2">+ Post Job</Link>
+                      <Link to="/admin/managejobs" className="btn btn-outline-success mr-2 mb-2">Manage All Jobs</Link>
+                      <Link to="/admin/users" className="btn btn-info mr-2 mb-2 text-white">Manage Users</Link>
+                      <Link to="/admin/complaints" className="btn btn-warning mb-2">Review Complaints</Link>
+                    </div>
+                  </div>
                 </div>
               </div>
+
               <div className="row">
-                <div className="col-md-12 popular-keywords">
-                  <h3>Trending Keywords:</h3>
-                  <ul className="keywords list-unstyled m-0 p-0">
-                    <li>
-                      <Link to="#" className="">
-                        UI Designer
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" className="">
-                        Python
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" className="">
-                        Developer
-                      </Link>
-                    </li>
-                  </ul>
+                <div className="col-lg-6 mb-4">
+                  <div className="card border-0 shadow-sm h-100" style={{ borderRadius: "14px" }}>
+                    <div className="card-header bg-white d-flex justify-content-between align-items-center">
+                      <h5 className="mb-0">Recent Job Postings</h5>
+                      <Link to="/admin/managejobs" className="btn btn-sm btn-outline-primary">View All</Link>
+                    </div>
+                    <div className="card-body">
+                      {recentJobs.length === 0 ? (
+                        <p className="text-muted mb-0">No jobs posted yet.</p>
+                      ) : (
+                        <ul className="list-group list-group-flush">
+                          {recentJobs.map((job) => (
+                            <li key={job.id} className="list-group-item d-flex justify-content-between align-items-center px-0">
+                              <div>
+                                <strong>{job.title}</strong>
+                                <div className="small text-muted">
+                                  {job.companyName || "Recruiter"} • {job.location || "Remote"}
+                                </div>
+                              </div>
+                              <span className={`badge ${job.status === false ? "badge-secondary" : "badge-success"}`}>
+                                {job.type || "Open"}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-lg-6 mb-4">
+                  <div className="card border-0 shadow-sm h-100" style={{ borderRadius: "14px" }}>
+                    <div className="card-header bg-white d-flex justify-content-between align-items-center">
+                      <h5 className="mb-0">Recent Complaints</h5>
+                      <Link to="/admin/complaints" className="btn btn-sm btn-outline-warning">Manage</Link>
+                    </div>
+                    <div className="card-body">
+                      {recentComplaints.length === 0 ? (
+                        <p className="text-muted mb-0">No complaints submitted yet.</p>
+                      ) : (
+                        <ul className="list-group list-group-flush">
+                          {recentComplaints.map((c) => (
+                            <li key={c.id} className="list-group-item d-flex justify-content-between align-items-center px-0">
+                              <div>
+                                <strong>{c.ComplaintId} - {c.Subject}</strong>
+                                <div className="small text-muted">{c.OrganizationName}</div>
+                              </div>
+                              <span className={`badge ${c.Status === "Resolved" ? "badge-success" : "badge-warning"}`}>
+                                {c.Status}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </form>
-          </div>
+            </>
+          )}
         </div>
-      </div>
-      <Link to="#next" className="scroll-button smoothscroll">
-        <span className=" icon-keyboard_arrow_down" />
-      </Link>
-    </section>
-    <section
-      className="py-5 bg-image overlay-primary fixed overlay"
-      id="next"
-      style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-    >
-      <div className="container">
-        <div className="row mb-5 justify-content-center">
-          <div className="col-md-7 text-center">
-            <h2 className="section-title mb-2 text-white">
-              JobBoard Site Stats
-            </h2>
-            <p className="lead text-white">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita
-              unde officiis recusandae sequi excepturi corrupti.
-            </p>
-          </div>
-        </div>
-        <div className="row pb-0 block__19738 section-counter">
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={1930}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Candidates</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={54}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Jobs Posted</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={120}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Jobs Filled</span>
-          </div>
-          <div className="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
-            <div className="d-flex align-items-center justify-content-center mb-2">
-              <strong className="number" data-number={550}>
-                0
-              </strong>
-            </div>
-            <span className="caption">Companies</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="site-section">
-      <div className="container">
-        <div className="row mb-5 justify-content-center">
-          <div className="col-md-7 text-center">
-            <h2 className="section-title mb-2">43,167 Job Listed</h2>
-          </div>
-        </div>
-        <ul className="job-listings mb-5">
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_1.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Adidas</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> New York, New York
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-danger">Part Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_2.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Digital Marketing Director</h2>
-                <strong>Sprint</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> Overland Park, Kansas
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_3.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Back-end Engineer (Python)</h2>
-                <strong>Amazon</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> Overland Park, Kansas
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_4.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Senior Art Director</h2>
-                <strong>Microsoft</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> Anywhere
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_5.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Puma</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> San Mateo, CA
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_1.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Product Designer</h2>
-                <strong>Adidas</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> New York, New York
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-danger">Part Time</span>
-              </div>
-            </div>
-          </li>
-          <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-            <Link to="job-single.html" />
-            <div className="job-listing-logo">
-              <img
-                src="images/job_logo_2.jpg"
-                alt="Free Website Template by Free-Template.co"
-                className="img-fluid"
-              />
-            </div>
-            <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-              <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-                <h2>Digital Marketing Director</h2>
-                <strong>Sprint</strong>
-              </div>
-              <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                <span className="icon-room" /> Overland Park, Kansas
-              </div>
-              <div className="job-listing-meta">
-                <span className="badge badge-success">Full Time</span>
-              </div>
-            </div>
-          </li>
-        </ul>
-        <div className="row pagination-wrap">
-          <div className="col-md-6 text-center text-md-left mb-4 mb-md-0">
-            <span>Showing 1-7 Of 43,167 Jobs</span>
-          </div>
-          <div className="col-md-6 text-center text-md-right">
-            <div className="custom-pagination ml-auto">
-              <Link to="#" className="prev">
-                Prev
-              </Link>
-              <div className="d-inline-block">
-                <Link to="#" className="active">
-                  1
-                </Link>
-                <Link to="#">2</Link>
-                <Link to="#">3</Link>
-                <Link to="#">4</Link>
-              </div>
-              <Link to="#" className="next">
-                Next
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section
-      className="py-5 bg-image overlay-primary fixed overlay"
-      style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-    >
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-md-8">
-            <h2 className="text-white">Looking For A Job?</h2>
-            <p className="mb-0 text-white lead">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit tempora
-              adipisci impedit.
-            </p>
-          </div>
-          <div className="col-md-3 ml-auto">
-            <Link to="#" className="btn btn-warning btn-block btn-lg">
-              Sign Up
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="site-section py-4">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-12 text-center mt-4 mb-5">
-            <div className="row justify-content-center">
-              <div className="col-md-7">
-                <h2 className="section-title mb-2">Company We've Helped</h2>
-                <p className="lead">
-                  Porro error reiciendis commodi beatae omnis similique
-                  voluptate rerum ipsam fugit mollitia ipsum facilis expedita
-                  tempora suscipit iste
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_mailchimp.svg"
-              alt="Image"
-              className="img-fluid logo-1"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_paypal.svg"
-              alt="Image"
-              className="img-fluid logo-2"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_stripe.svg"
-              alt="Image"
-              className="img-fluid logo-3"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_visa.svg"
-              alt="Image"
-              className="img-fluid logo-4"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_apple.svg"
-              alt="Image"
-              className="img-fluid logo-5"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_tinder.svg"
-              alt="Image"
-              className="img-fluid logo-6"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_sony.svg"
-              alt="Image"
-              className="img-fluid logo-7"
-            />
-          </div>
-          <div className="col-6 col-lg-3 col-md-6 text-center">
-            <img
-              src="images/logo_airbnb.svg"
-              alt="Image"
-              className="img-fluid logo-8"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="bg-light pt-5 testimony-full">
-      <div className="owl-carousel single-carousel">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-6 align-self-center text-center text-lg-left">
-              <blockquote>
-                <p>
-                  “Soluta quasi cum delectus eum facilis recusandae nesciunt
-                  molestias accusantium libero dolores repellat id in dolorem
-                  laborum ad modi qui at quas dolorum voluptatem voluptatum
-                  repudiandae.”
-                </p>
-                <p>
-                  <cite> — Corey Woods, @Dribbble</cite>
-                </p>
-              </blockquote>
-            </div>
-            <div className="col-lg-6 align-self-end text-center text-lg-right">
-              <img
-                src="images/person_transparent_2.png"
-                alt="Image"
-                className="img-fluid mb-0"
-              />
-            </div>
-          </div>
-        </div>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-6 align-self-center text-center text-lg-left">
-              <blockquote>
-                <p>
-                  “Soluta quasi cum delectus eum facilis recusandae nesciunt
-                  molestias accusantium libero dolores repellat id in dolorem
-                  laborum ad modi qui at quas dolorum voluptatem voluptatum
-                  repudiandae.”
-                </p>
-                <p>
-                  <cite> — Chris Peters, @Google</cite>
-                </p>
-              </blockquote>
-            </div>
-            <div className="col-lg-6 align-self-end text-center text-lg-right">
-              <img
-                src="images/person_transparent.png"
-                alt="Image"
-                className="img-fluid mb-0"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section
-      className="pt-5 bg-image overlay-primary fixed overlay"
-      style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-    >
-      <div className="container">
-        <div className="row">
-          <div className="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-            <h2 className="text-white">Get The Mobile Apps</h2>
-            <p className="mb-5 lead text-white">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit tempora
-              adipisci impedit.
-            </p>
-            <p className="mb-0">
-              <Link to="#" className="btn btn-dark btn-md px-4 border-width-2">
-                <span className="icon-apple mr-3" />
-                App Store
-              </Link>
-              <Link to="#" className="btn btn-dark btn-md px-4 border-width-2">
-                <span className="icon-android mr-3" />
-                Play Store
-              </Link>
-            </p>
-          </div>
-          <div className="col-md-6 ml-auto align-self-end">
-            <img
-              src="images/apps.png"
-              alt="Free Website Template by Free-Template.co"
-              className="img-fluid"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-    
-  
-</>
-
-
-
-
-    );
+      </section>
+    </>
+  );
 }
-export default Admin_Home
+export default Admin_Home;

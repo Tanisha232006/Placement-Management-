@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import "./EditProfile.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { useEffect } from "react";
 import StudentProfileService from "../../../services/StudentProfileService";
 import CloudinaryServices from "../../../services/CloudinaryServices";
 import { toast } from "react-toastify";
 import AuthServices from "../../../services/AuthServices";
+import { Link, useNavigate } from "react-router-dom";
 function EditProfile() {
-
+    const nav = useNavigate();
+    const [saving, setSaving] = useState(false);
 
     const name=AuthServices.getName();
     const email=AuthServices.getEmail();
@@ -32,12 +33,6 @@ const[github,setgithub]=useState("")
 const[linkedin,setlinkedin]=useState("")
 const[about,setabout]=useState("")
 
-    useEffect(() => {
-  AOS.init({
-    duration: 1000,   
-  });
-   loadProfile();
-}, []);
 const loadProfile = async () => {
 
   let data = await StudentProfileService.getProfile();
@@ -72,9 +67,18 @@ const loadProfile = async () => {
   }
 };
 
+    useEffect(() => {
+  AOS.init({
+    duration: 1000,   
+  });
+   loadProfile();
+}, []);
+
 
 const HandleSave=async(e)=>{
 e.preventDefault();
+setSaving(true);
+try {
  let url = photo;
 
 // Upload only if the user selected a new file
@@ -104,14 +108,39 @@ let data={
 }
 let res=await StudentProfileService.saveProfile(data);
 if(res===1){
-    toast.success("Profile is Updated Successfully")
+    toast.success("Profile is Updated Successfully");
+    nav("/profile");
 }else{
     toast.error("Something Went Wrong")
+}
+} finally {
+  setSaving(false);
 }
 }
 
   return (
-    <div className="container py-4">
+    <>
+      <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-7">
+              <h1 className="text-white font-weight-bold">Edit Profile</h1>
+              <div className="custom-breadcrumbs">
+                <Link to="/">Home</Link> <span className="mx-2 slash">/</span>
+                <Link to="/profile">My Profile</Link> <span className="mx-2 slash">/</span>
+                <span className="text-white">
+                  <strong>Edit Profile</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    <div className="container py-5">
 
       <div className="edit-profile-card">
 
@@ -471,13 +500,14 @@ if(res===1){
 
         </div>
 
-        <button className="save-btn mt-4  bg-success text-white" onClick={HandleSave} >
-          Save Profile
+        <button className="save-btn mt-4  bg-success text-white" disabled={saving} onClick={HandleSave} >
+          {saving ? "Saving..." : "Save Profile"}
         </button>
 
       </div>
 
     </div>
+    </>
   );
 }
 

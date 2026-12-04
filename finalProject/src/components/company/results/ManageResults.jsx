@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ResultService from '../../../services/ResultService'
+import ApplicationService from '../../../services/ApplicationService'
+import NotificationService from '../../../services/NotificationService'
 import Swal from 'sweetalert2'
 import { toast } from 'react-toastify'
 
@@ -93,6 +95,14 @@ function ManageResults() {
   let res = await ResultService.editResult(el.id, formValues);
 
   if (res === 1) {
+    if (el.studentId) {
+      await NotificationService.AddNotification({
+        studentId: el.studentId,
+        title: `Result Updated: ${formValues.result}`,
+        message: `Your interview result for "${el.jobTitle}" was updated to ${formValues.result}.`,
+        type: formValues.result === "Selected" ? "Interview" : "Rejected",
+      });
+    }
     Swal.fire({
       icon: "success",
       title: "Updated Successfully",
@@ -109,7 +119,7 @@ function ManageResults() {
     });
   }
 };
-    const deleteResult=async(id)=>{
+    const deleteResult=async(el)=>{
   const confirm= await Swal.fire({
   title: "Delete Result?",
   text: "You won't be able to revert this!",
@@ -120,9 +130,12 @@ function ManageResults() {
   confirmButtonText: "Yes, delete it!"
 })
  if (!confirm.isConfirmed) return;
- let res = await ResultService.deleteResult(id);
+ let res = await ResultService.deleteResult(el.id);
 
   if (res === 1) {
+    if (el.applicationId) {
+      await ApplicationService.updateResultStatus(el.applicationId, false);
+    }
     toast.success("Result Deleted Successfully");
     fetchApplication();
   } else {
@@ -133,7 +146,7 @@ function ManageResults() {
         <>
             <section
                 className="section-hero overlay inner-page bg-image"
-                style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
+                style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
                 id="home-section"
             >
                 <div className="container">
@@ -271,7 +284,7 @@ function ManageResults() {
 
                   <button
                     className="btn btn-danger btn-sm"
-                    onClick={() => deleteResult(el.id)}
+                    onClick={() => deleteResult(el)}
                   >
                     <i className="bi bi-trash me-1"></i>
                     Delete

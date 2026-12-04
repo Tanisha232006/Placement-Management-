@@ -4,6 +4,7 @@ import ApplicationService from "../../../services/ApplicationService";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 import ResultService from "../../../services/ResultService";
+import NotificationService from "../../../services/NotificationService";
 import "./swal.css";
 
 function AddResult() {
@@ -234,6 +235,13 @@ if(res===1){
 
 await ApplicationService.updateResultStatus(application.id);
 
+await NotificationService.AddNotification({
+  studentId: application.studentId,
+  title: `Result Published: ${formValues.result}`,
+  message: `Your interview result for "${application.jobTitle}" is: ${formValues.result}.${formValues.remarks ? " Remarks: " + formValues.remarks : ""}`,
+  type: formValues.result === "Selected" ? "Interview" : "Rejected",
+});
+
 Swal.fire({
 
 icon:"success",
@@ -268,7 +276,7 @@ text:"Something went wrong."
 
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
       >
         <div className="container py-5">
           <div className="row">

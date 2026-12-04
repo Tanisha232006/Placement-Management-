@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaBuilding,
   FaEnvelope,
@@ -6,9 +6,16 @@ import {
   FaComments,
   FaPaperPlane,
 } from "react-icons/fa";
+import ContactServices from "../../../services/ContactServices";
+import { toast } from "react-toastify";
 
-export default function ComplaintDetails({ complaint }) {
+export default function ComplaintDetails({ complaint, onReplied }) {
   const [reply, setReply] = useState("");
+  const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    setReply(complaint?.AdminReply || "");
+  }, [complaint]);
 
   if (!complaint) {
     return (
@@ -26,11 +33,7 @@ export default function ComplaintDetails({ complaint }) {
 
   const formatDate = (date) => {
     if (!date) return "-";
-
-    if (date.toDate) {
-      return date.toDate().toLocaleString();
-    }
-
+    if (date.toDate) return date.toDate().toLocaleString();
     return new Date(date).toLocaleString();
   };
 
@@ -38,120 +41,96 @@ export default function ComplaintDetails({ complaint }) {
     switch (status) {
       case "Pending":
         return "warning";
-
       case "In Progress":
         return "primary";
-
       case "Resolved":
         return "success";
-
       case "Closed":
         return "secondary";
-
       default:
         return "dark";
     }
   };
 
+  const handleSendReply = async () => {
+    if (!reply.trim()) return;
+    setSending(true);
+    const service = new ContactServices();
+    const ok = await service.SendReply(complaint.id, reply.trim());
+    setSending(false);
+    if (ok) {
+      toast.success("Reply sent and complaint marked Resolved!");
+      if (onReplied) onReplied();
+    } else {
+      toast.error("Failed to send reply.");
+    }
+  };
+
   return (
     <div className="card border-0 shadow-sm rounded-4">
-
       <div className="card-header bg-white">
-        <h4 className="fw-bold mb-0">
-          Complaint Details
-        </h4>
+        <h4 className="fw-bold mb-0">Complaint Details</h4>
       </div>
 
       <div className="card-body">
-
         <div className="mb-4">
-
           <span className={`badge bg-${badgeColor(complaint.Status)}`}>
             {complaint.Status}
           </span>
-
         </div>
 
         <div className="mb-3">
-
-          <label className="fw-bold">
-            Complaint ID
-          </label>
-
+          <label className="fw-bold">Complaint ID</label>
           <p>{complaint.ComplaintId}</p>
-
         </div>
 
         <div className="mb-3">
-
           <label className="fw-bold">
-            <FaBuilding className="me-2" />
-            Organization
+            <FaBuilding className="me-2" /> Organization
           </label>
-
           <p>{complaint.OrganizationName}</p>
-
         </div>
 
         <div className="mb-3">
-
           <label className="fw-bold">
-            <FaEnvelope className="me-2" />
-            Domain
+            <FaEnvelope className="me-2" /> Domain
           </label>
-
           <p>{complaint.Domain}</p>
-
         </div>
 
         <div className="mb-3">
-
           <label className="fw-bold">
-            <FaClipboardList className="me-2" />
-            Subject
+            <FaClipboardList className="me-2" /> Subject
           </label>
-
           <p>{complaint.Subject}</p>
-
         </div>
 
         <div className="mb-3">
-
-          <label className="fw-bold">
-            Message
-          </label>
-
-          <div
-            className="p-3 rounded"
-            style={{
-              background: "#f8f9fa",
-              minHeight: "120px",
-            }}
-          >
+          <label className="fw-bold">Message</label>
+          <div className="p-3 rounded" style={{ background: "#f8f9fa", minHeight: "100px" }}>
             {complaint.Message}
           </div>
-
         </div>
 
         <div className="mb-4">
-
-          <label className="fw-bold">
-            Submitted On
-          </label>
-
+          <label className="fw-bold">Submitted On</label>
           <p>{formatDate(complaint.CreatedAt)}</p>
-
         </div>
+
+        {complaint.AdminReply && (
+          <div className="alert alert-success">
+            <strong>Saved Reply:</strong>
+            <p className="mb-0 mt-1">{complaint.AdminReply}</p>
+          </div>
+        )}
 
         <hr />
 
-        <h5 className="fw-bold mb-3">
-          Admin Reply
-        </h5>
+        <h5 className="fw-bold mb-3">Admin Reply</h5>
 
         <textarea
           className="form-control"
-          rows="5"
+          rows="4"
           placeholder="Write your reply..."
           value={reply}
           onChange={(e) => setReply(e.target.value)}
@@ -159,12 +138,12 @@ export default function ComplaintDetails({ complaint }) {
 
         <button
           className="btn btn-success mt-3 w-100"
-          disabled={reply.trim() === ""}
+          disabled={reply.trim() === "" || sending}
+          onClick={handleSendReply}
         >
           <FaPaperPlane className="me-2" />
-          Send Reply
+          {sending ? "Sending..." : "Send Reply"}
         </button>
-
       </div>
     </div>
   );

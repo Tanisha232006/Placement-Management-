@@ -1,62 +1,95 @@
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth"
-import { toast } from "react-toastify";
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { auth, db } from "../Firebase";
-import { getDoc, doc, query, collection, getDocs, where } from "firebase/firestore";
-
-import { useNavigate } from "react-router-dom";
+import { getDoc, doc, setDoc, collection, getDocs, updateDoc } from "firebase/firestore";
 import AuthServices from "./AuthServices";
 
+const dbPath = "users";
 
 class UserServices {
-    //Login
-    async login(email, password) {
-        try {
-            let userCreed = await signInWithEmailAndPassword(auth, email, password)
+  async login(email, password) {
+    try {
+      const userCreed = await signInWithEmailAndPassword(auth, email, password);
+      const uid = userCreed.user.uid;
 
-            const uid = userCreed.user.uid;
+      const userDoc = await getDoc(doc(db, dbPath, uid));
+      if (!userDoc.exists()) {
+        await signOut(auth);
+        return { ok: false, userType: 0, message: "User profile record not found." };
+      }
 
-            let userDoc = await getDoc(doc(db, "users", uid))
-            let userData = userDoc.data()
-            AuthServices.setData(userData, uid)
+      const userData = userDoc.data();
+      if (userData.Status === false) {
+        await signOut(auth);
+        return { ok: false, userType: -1, message: "Your account has been blocked by Admin." };
+      }
 
-            if (userData.UserType == 1) {
-
-                return 1
-            }
-            else if (userData.UserType == 2) {
-                return 2
-            }
-            else if (userData.UserType == 3) {
-                return 3
-
-            }
-            else {
-                return 0
-            }
-
-            
-        }
-        catch (err) {
-            console.log(err);
-
-
-
-        }
+      AuthServices.setData(userData, uid);
+      return { ok: true, userType: Number(userData.UserType) };
+    } catch (err) {
+      console.log(err);
+      const msg =
+        err?.code === "auth/invalid-credential" || err?.code === "auth/wrong-password"
+          ? "Invalid email or password."
+          : err?.code === "auth/user-not-found"
+          ? "No account found with this email."
+          : err?.message || "Failed to login.";
+      return { ok: false, userType: 0, message: msg };
     }
-    async GoogleLogin() {
-        const GoogleProvider = new GoogleAuthProvider();
+  }
 
-        let userDoc = await signInWithPopup(auth, GoogleProvider)
-        const uid = userDoc.user.uid
+  async GoogleLogin() {
+    try {
+      const GoogleProvider = new GoogleAuthProvider();
+      const userCred = await signInWithPopup(auth, GoogleProvider);
+      const uid = userCred.user.uid;
 
-        let data = {
-            name: userDoc.user.displayName,
-            email: userDoc.user.email,
-            status: true,
-            UserType:3
+      const existingDoc = await getDoc(doc(db, dbPath, uid));
+      let userData;
+
+      if (existingDoc.exists()) {
+        userData = existingDoc.data();
+        if (userData.Status === false) {
+          await signOut(auth);
+          return { ok: false, userType: -1, message: "Your account has been blocked by Admin." };
         }
-        await setDoc(doc(db, "users", uid), data)
-    }
+      } else {
+        userData = {
+          FullName: userCred.user.displayName || "Student",
+          email: userCred.user.email || "",
+          Status: true,
+          UserType: 3,
+          CreatedAt: new Date(),
+        };
+        await setDoc(doc(db, dbPath, uid), userData);
+      }
 
+      AuthServices.setData(userData, uid);
+      return { ok: true, userType: Number(userData.UserType) };
+    } catch (err) {
+      console.log(err);
+      return { ok: false, userType: 0, message: err?.message || "Google sign-in failed." };
+    }
+  }
+
+  async getAllUsers() {
+    try {
+      const snap = await getDocs(collection(db, dbPath));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (err) {
+      console.log(err);
+      return [];
+    }
+  }
+
+  async toggleUserStatus(uid, newStatus) {
+    try {
+      await updateDoc(doc(db, dbPath, uid), { Status: newStatus });
+      return 1;
+    } catch (err) {
+      console.log(err);
+      return 0;
+    }
+  }
 }
-export default new UserServices
+
+export default new UserServices();

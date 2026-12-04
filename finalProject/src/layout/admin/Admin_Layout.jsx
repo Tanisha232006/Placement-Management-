@@ -6,27 +6,28 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 
 function Admin_Layout() {
+  const userType = AuthServices.getUserType();
+  const isLogin = AuthServices.getIsLogin();
+  const nav = useNavigate();
 
-    const UserType = AuthServices.getUserType()
+  useEffect(() => {
+    if (!isLogin || String(userType) !== "1") {
+      toast.warning("Admin access required. Please login as Admin.");
+      nav("/login");
+    }
+  }, [isLogin, userType, nav]);
 
-    const nav = useNavigate()
+  if (!isLogin || String(userType) !== "1") {
+    return null;
+  }
 
-    useEffect(() => {
-        if (UserType != 1) {
-            toast.warning("Access Denied")
-            nav('/login')
-        }
-    })
-
-    return (
-        <>
-            <Admin_Header/>
-
-            <Outlet />
-            <Admin_Footer />
-
-        </>
-
-    )
+  return (
+    <>
+      <Admin_Header />
+      <Outlet />
+      <Admin_Footer />
+    </>
+  );
 }
-export default Admin_Layout
+
+export default Admin_Layout;

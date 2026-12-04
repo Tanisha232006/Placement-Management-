@@ -1,41 +1,58 @@
-class AuthServices{
+import { signOut } from "firebase/auth";
+import { auth } from "../Firebase";
 
-
-    setData(data, uid){
-
-         localStorage.setItem("FullName",data.FullName)
-         localStorage.setItem("CompanyName",data.CompanyName)
-
-        localStorage.setItem("uid",uid)
-        localStorage.setItem("email",data.email)
-        // localStorage.setItem("name",data.name)
-        localStorage.setItem("UserType",data.UserType)
-       
-        localStorage.setItem("isLogin",true)   
-        // console.log(localStorage.setItem("isLogin",true) )
-        
+class AuthServices {
+  setData(data, uid) {
+    if (data?.FullName) {
+      localStorage.setItem("FullName", data.FullName);
+    } else {
+      localStorage.removeItem("FullName");
     }
 
-    getEmail(){
-        return localStorage.getItem("email")
-    }
-    
-    getUserType(){
-        return localStorage.getItem("UserType")
+    if (data?.CompanyName) {
+      localStorage.setItem("CompanyName", data.CompanyName);
+    } else {
+      localStorage.removeItem("CompanyName");
     }
 
-    getIsLogin(){
-        return localStorage.getItem("isLogin")
-    }
-    getName(){
-         return localStorage.getItem("FullName")
-    }
+    localStorage.setItem("uid", uid || "");
+    localStorage.setItem("email", data?.email || "");
+    localStorage.setItem("UserType", String(data?.UserType ?? ""));
+    localStorage.setItem("isLogin", "true");
+  }
 
+  getUid() {
+    return localStorage.getItem("uid") || auth.currentUser?.uid || "";
+  }
 
-    clear(){
+  getEmail() {
+    return localStorage.getItem("email") || "";
+  }
 
-        localStorage.clear()
+  getUserType() {
+    return localStorage.getItem("UserType");
+  }
+
+  getIsLogin() {
+    return localStorage.getItem("isLogin") === "true";
+  }
+
+  getName() {
+    return localStorage.getItem("FullName") || localStorage.getItem("CompanyName") || "User";
+  }
+
+  getCompanyName() {
+    return localStorage.getItem("CompanyName") || "";
+  }
+
+  async clear() {
+    localStorage.clear();
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.log(err);
     }
+  }
 }
 
-export default new AuthServices
+export default new AuthServices();

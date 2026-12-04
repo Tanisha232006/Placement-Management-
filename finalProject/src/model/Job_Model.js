@@ -1,18 +1,19 @@
 export class Job_Model {
 
     title = "";
-    // mail = "";
     type = "";
     category = "";
     location = "";
-    requirement= "";
-    experience ="";
+    requirement = "";
+    experience = "";
     description = "";
-    deadline="";
-    Image="";
-   companyId="";
-   
+    deadline = "";
+    salary = "";
+    Image = "";
+    companyId = "";
+    companyName = "";
+
     status = true;
-    createAt = new Date;
+    createAt = new Date();
 
 }

@@ -4,7 +4,7 @@ export const Payment = (amt, onPaymentSuccess) => {
 
     var options = {
       // "key": "rzp_test_TT4eLAyspCv70I",
-      "key": "rzp_test_TTOLjV3F3rYieE",
+      "key": "rzp_test_TT4hH6IdORYLmr",
       // Ouyug8bQ5zCspbECTN2pxh2c
       "amount": amt * 100,
       "currency": "INR",

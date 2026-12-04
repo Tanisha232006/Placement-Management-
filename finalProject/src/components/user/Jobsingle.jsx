@@ -1,545 +1,287 @@
-import { Link } from "react-router-dom"
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import AddJobService from "../../services/AddJobService";
+import ApplicationService from "../../services/ApplicationService";
+import SavedJobService from "../../services/SavedJobService";
+import AuthServices from "../../services/AuthServices";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
-function Jobsingle(){
-    return(
-<>
-<section
-  className="section-hero overlay inner-page bg-image"
-  style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-  id="home-section"
->
-  <div className="container">
-    <div className="row">
-      <div className="col-md-7">
-        <h1 className="text-white font-weight-bold">Product Designer</h1>
-        <div className="custom-breadcrumbs">
-          <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
-          <Link to="#">Job</Link> <span className="mx-2 slash">/</span>
-          <span className="text-white">
-            <strong>Product Designer</strong>
-          </span>
-        </div>
+function Jobsingle() {
+  const { id } = useParams();
+  const nav = useNavigate();
+  const [job, setJob] = useState(null);
+  const [relatedJobs, setRelatedJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const isLogin = AuthServices.getIsLogin();
+
+  useEffect(() => {
+    const loadJob = async () => {
+      setLoading(true);
+      try {
+        const allJobs = await AddJobService.Show();
+        let target = null;
+        if (id) {
+          target = await AddJobService.getById(id);
+        } else if (allJobs.length > 0) {
+          target = allJobs[0];
+        }
+        setJob(target);
+
+        if (target) {
+          setRelatedJobs(
+            allJobs
+              .filter((j) => j.id !== target.id && j.status !== false && j.category === target.category)
+              .slice(0, 4)
+          );
+        }
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadJob();
+  }, [id]);
+
+  const applyJob = async () => {
+    if (!job) return;
+    if (!isLogin) {
+      toast.warning("Please login first to apply");
+      nav("/login");
+      return;
+    }
+
+    const result = await Swal.fire({
+      title: `Apply for ${job.title}?`,
+      text: "Your uploaded resume will be submitted.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, Apply Now!",
+    });
+    if (!result.isConfirmed) return;
+
+    const response = await ApplicationService.ApplyJob(job);
+    if (response == 1) toast.success("Application Submitted Successfully");
+    else if (response == 2) {
+      toast.warning("Please upload your resume first");
+      nav("/uploadresume");
+    } else if (response == 3) {
+      toast.info("You have already applied for this job");
+    } else {
+      toast.error("Something went wrong");
+    }
+  };
+
+  const saveJob = async () => {
+    if (!job) return;
+    if (!isLogin) {
+      toast.warning("Please login to save jobs");
+      nav("/login");
+      return;
+    }
+    const res = await SavedJobService.saveJob(job);
+    if (res === 1) toast.success("Job saved to your bookmarks!");
+    else if (res === 2) toast.info("Already in your saved jobs");
+    else toast.error("Failed to save job");
+  };
+
+  if (loading) {
+    return (
+      <div className="text-center py-5 my-5">
+        <div className="spinner-border text-primary" role="status" />
       </div>
-    </div>
-  </div>
-</section>
+    );
+  }
 
-  <section className="site-section">
-    <div className="container">
-      <div className="row align-items-center mb-5">
-        <div className="col-lg-8 mb-4 mb-lg-0">
-          <div className="d-flex align-items-center">
-            <div className="border p-2 d-inline-block mr-3 rounded">
-              <img src="images/job_logo_5.jpg" alt="Image" />
-            </div>
-            <div>
-              <h2>Product Designer</h2>
-              <div>
-                <span className="ml-0 mr-2 mb-2">
-                  <span className="icon-briefcase mr-2" />
-                  Puma
-                </span>
-                <span className="m-2">
-                  <span className="icon-room mr-2" />
-                  New York City
-                </span>
-                <span className="m-2">
-                  <span className="icon-clock-o mr-2" />
-                  <span className="text-primary">Full Time</span>
+  if (!job) {
+    return (
+      <div className="container py-5 text-center my-5">
+        <h3>Job Not Found</h3>
+        <Link to="/view-jobs" className="btn btn-primary mt-3">
+          Back to Jobs
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-7">
+              <h1 className="text-white font-weight-bold">{job.title}</h1>
+              <div className="custom-breadcrumbs">
+                <Link to="/">Home</Link> <span className="mx-2 slash">/</span>
+                <Link to="/view-jobs">Jobs</Link> <span className="mx-2 slash">/</span>
+                <span className="text-white">
+                  <strong>{job.title}</strong>
                 </span>
               </div>
             </div>
           </div>
         </div>
-        <div className="col-lg-4">
+      </section>
+
+      <section className="site-section">
+        <div className="container">
+          <div className="row align-items-center mb-5">
+            <div className="col-lg-8 mb-4 mb-lg-0">
+              <div className="d-flex align-items-center">
+                <div className="border p-2 d-inline-block mr-3 rounded">
+                  <img
+                    src={job.Image || "/images/job_logo_5.jpg"}
+                    alt={job.title}
+                    style={{ width: 70, height: 70, objectFit: "cover" }}
+                  />
+                </div>
+                <div>
+                  <h2>{job.title}</h2>
+                  <div>
+                    <span className="ml-0 mr-2 mb-2">
+                      <span className="icon-briefcase mr-2" />
+                      {job.companyName || "Recruiter"}
+                    </span>
+                    <span className="m-2">
+                      <span className="icon-room mr-2" />
+                      {job.location || "Remote"}
+                    </span>
+                    <span className="m-2">
+                      <span className="icon-clock-o mr-2" />
+                      <span className="text-primary">{job.type || "Full Time"}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-4">
+              <div className="row">
+                <div className="col-6">
+                  <button
+                    type="button"
+                    onClick={saveJob}
+                    className="btn btn-block btn-light btn-md"
+                  >
+                    <span className="icon-heart-o mr-2 text-danger" />
+                    Save Job
+                  </button>
+                </div>
+                <div className="col-6">
+                  <button
+                    type="button"
+                    onClick={applyJob}
+                    className="btn btn-block btn-primary btn-md"
+                  >
+                    Apply Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="row">
-            <div className="col-6">
-            <Link to="#" className="btn btn-block btn-light btn-md">
-                <span className="icon-heart-o mr-2 text-danger" />
-                Save Job
-             </Link>
-            </div>
-            <div className="col-6">
-            <Link to="#" className="btn btn-block btn-primary btn-md">
-                Apply Now
-             </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="row">
-        <div className="col-lg-8">
-          <div className="mb-5">
-            <figure className="mb-5">
-              <img
-                src="images/job_single_img_1.jpg"
-                alt="Image"
-                className="img-fluid rounded"
-              />
-            </figure>
-            <h3 className="h5 d-flex align-items-center mb-4 text-primary">
-              <span className="icon-align-left mr-3" />
-              Job Description
-            </h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis
-              illum fuga eveniet. Deleniti asperiores, commodi quae ipsum quas
-              est itaque, ipsa, dolore beatae voluptates nemo blanditiis iste
-              eius officia minus.
-            </p>
-            <p>
-              Velit unde aliquam et voluptas reiciendis non sapiente labore,
-              deleniti asperiores blanditiis nihil quia officiis dolor vero iste
-              dolore vel molestiae saepe. Id nisi, consequuntur sunt impedit
-              quidem, vitae mollitia!
-            </p>
-          </div>
-          <div className="mb-5">
-            <h3 className="h5 d-flex align-items-center mb-4 text-primary">
-              <span className="icon-rocket mr-3" />
-              Responsibilities
-            </h3>
-            <ul className="list-unstyled m-0 p-0">
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Necessitatibus quibusdam facilis</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Velit unde aliquam et voluptas reiciendis n Velit unde aliquam
-                  et voluptas reiciendis non sapiente labore
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Commodi quae ipsum quas est itaque</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Deleniti asperiores blanditiis nihil quia officiis dolor
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="mb-5">
-            <h3 className="h5 d-flex align-items-center mb-4 text-primary">
-              <span className="icon-book mr-3" />
-              Education + Experience
-            </h3>
-            <ul className="list-unstyled m-0 p-0">
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Necessitatibus quibusdam facilis</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Velit unde aliquam et voluptas reiciendis non sapiente labore
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Commodi quae ipsum quas est itaque</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Deleniti asperiores blanditiis nihil quia officiis dolor
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="mb-5">
-            <h3 className="h5 d-flex align-items-center mb-4 text-primary">
-              <span className="icon-turned_in mr-3" />
-              Other Benifits
-            </h3>
-            <ul className="list-unstyled m-0 p-0">
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Necessitatibus quibusdam facilis</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Velit unde aliquam et voluptas reiciendis non sapiente labore
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>Commodi quae ipsum quas est itaque</span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit
-                </span>
-              </li>
-              <li className="d-flex align-items-start mb-2">
-                <span className="icon-check_circle mr-2 text-muted" />
-                <span>
-                  Deleniti asperiores blanditiis nihil quia officiis dolor
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="row mb-5">
-            <div className="col-6">
-            <Link to="#" className="btn btn-block btn-light btn-md">
-                <span className="icon-heart-o mr-2 text-danger" />
-                Save Job
-             </Link>
-            </div>
-            <div className="col-6">
-            <Link to="#" className="btn btn-block btn-primary btn-md">
-                Apply Now
-             </Link>
-            </div>
-          </div>
-        </div>
-        <div className="col-lg-4">
-          <div className="bg-light p-3 border rounded mb-4">
-            <h3 className="text-primary  mt-3 h5 pl-3 mb-3 ">Job Summary</h3>
-            <ul className="list-unstyled pl-3 mb-0">
-              <li className="mb-2">
-                <strong className="text-black">Published on:</strong> April 14,
-                2019
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Vacancy:</strong> 20
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Employment Status:</strong>{" "}
-                Full-time
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Experience:</strong> 2 to 3
-                year(s)
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Job Location:</strong> New ork
-                City
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Salary:</strong> $60k - $100k
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Gender:</strong> Any
-              </li>
-              <li className="mb-2">
-                <strong className="text-black">Application Deadline:</strong>{" "}
-                April 28, 2019
-              </li>
-            </ul>
-          </div>
-          <div className="bg-light p-3 border rounded">
-            <h3 className="text-primary  mt-3 h5 pl-3 mb-3 ">Share</h3>
-            <div className="px-3">
-            <Link to="#" className="pt-3 pb-3 pr-3 pl-0">
-                <span className="icon-facebook" />
-             </Link>
-            <Link to="#" className="pt-3 pb-3 pr-3 pl-0">
-                <span className="icon-twitter" />
-             </Link>
-            <Link to="#" className="pt-3 pb-3 pr-3 pl-0">
-                <span className="icon-linkedin" />
-             </Link>
-            <Link to="#" className="pt-3 pb-3 pr-3 pl-0">
-                <span className="icon-pinterest" />
-             </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section className="site-section" id="next">
-    <div className="container">
-      <div className="row mb-5 justify-content-center">
-        <div className="col-md-7 text-center">
-          <h2 className="section-title mb-2">22,392 Related Jobs</h2>
-        </div>
-      </div>
-      <ul className="job-listings mb-5">
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_1.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Product Designer</h2>
-              <strong>Adidas</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> New York, New York
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-danger">Part Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_2.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Digital Marketing Director</h2>
-              <strong>Sprint</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> Overland Park, Kansas
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-success">Full Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_3.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Back-end Engineer (Python)</h2>
-              <strong>Amazon</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> Overland Park, Kansas
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-success">Full Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_4.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Senior Art Director</h2>
-              <strong>Microsoft</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> Anywhere
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-success">Full Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_5.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Product Designer</h2>
-              <strong>Puma</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> San Mateo, CA
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-success">Full Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_1.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Product Designer</h2>
-              <strong>Adidas</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> New York, New York
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-danger">Part Time</span>
-            </div>
-          </div>
-        </li>
-        <li className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <Link to="job-single.html" />
-          <div className="job-listing-logo">
-            <img
-              src="images/job_logo_2.jpg"
-              alt="Image"
-              className="img-fluid"
-            />
-          </div>
-          <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
-            <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
-              <h2>Digital Marketing Director</h2>
-              <strong>Sprint</strong>
-            </div>
-            <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-              <span className="icon-room" /> Overland Park, Kansas
-            </div>
-            <div className="job-listing-meta">
-              <span className="badge badge-success">Full Time</span>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <div className="row pagination-wrap">
-        <div className="col-md-6 text-center text-md-left mb-4 mb-md-0">
-          <span>Showing 1-7 Of 22,392 Jobs</span>
-        </div>
-        <div className="col-md-6 text-center text-md-right">
-          <div className="custom-pagination ml-auto">
-          <Link to="#" className="prev">
-              Prev
-           </Link>
-            <div className="d-inline-block">
-            <Link to="#" className="active">
-                1
-             </Link>
-            <Link to="#">2</Link>
-            <Link to="#">3</Link>
-            <Link to="#">4</Link>
-            </div>
-          <Link to="#" className="next">
-              Next
-           </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section className="bg-light pt-5 testimony-full">
-    <div className="owl-carousel single-carousel">
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-6 align-self-center text-center text-lg-left">
-            <blockquote>
-              <p>
-                “Soluta quasi cum delectus eum facilis recusandae nesciunt
-                molestias accusantium libero dolores repellat id in dolorem
-                laborum ad modi qui at quas dolorum voluptatem voluptatum
-                repudiandae.”
-              </p>
-              <p>
-                <cite> — Corey Woods, @Dribbble</cite>
-              </p>
-            </blockquote>
-          </div>
-          <div className="col-lg-6 align-self-end text-center text-lg-right">
-            <img
-              src="images/person_transparent_2.png"
-              alt="Image"
-              className="img-fluid mb-0"
-            />
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-6 align-self-center text-center text-lg-left">
-            <blockquote>
-              <p>
-                “Soluta quasi cum delectus eum facilis recusandae nesciunt
-                molestias accusantium libero dolores repellat id in dolorem
-                laborum ad modi qui at quas dolorum voluptatem voluptatum
-                repudiandae.”
-              </p>
-              <p>
-                <cite> — Chris Peters, @Google</cite>
-              </p>
-            </blockquote>
-          </div>
-          <div className="col-lg-6 align-self-end text-center text-lg-right">
-            <img
-              src="images/person_transparent.png"
-              alt="Image"
-              className="img-fluid mb-0"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section
-    className="pt-5 bg-image overlay-primary fixed overlay"
-    style={{ backgroundImage: 'url("images/hero_1.jpg")' }}
-  >
-    <div className="container">
-      <div className="row">
-        <div className="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
-          <h2 className="text-white">Get The Mobile Apps</h2>
-          <p className="mb-5 lead text-white">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit tempora
-            adipisci impedit.
-          </p>
-          <p className="mb-0">
-          <Link to="#" className="btn btn-dark btn-md px-4 border-width-2">
-              <span className="icon-apple mr-3" />
-              App Store
-           </Link>
-          <Link to="#" className="btn btn-dark btn-md px-4 border-width-2">
-              <span className="icon-android mr-3" />
-              Play Store
-           </Link>
-          </p>
-        </div>
-        <div className="col-md-6 ml-auto align-self-end">
-          <img src="images/apps.png" alt="Image" className="img-fluid" />
-        </div>
-      </div>
-    </div>
-  </section>
-</>
+            <div className="col-lg-8">
+              <div className="mb-5">
+                <h3 className="h5 d-flex align-items-center mb-3 text-primary">
+                  <span className="icon-align-left mr-3" />
+                  Job Description
+                </h3>
+                <p style={{ whiteSpace: "pre-line" }}>
+                  {job.description || "No detailed description provided."}
+                </p>
+              </div>
 
+              <div className="mb-5">
+                <h3 className="h5 d-flex align-items-center mb-3 text-primary">
+                  <span className="icon-book mr-3" />
+                  Requirements &amp; Eligibility
+                </h3>
+                <p>{job.requirement || "Refer to job description."}</p>
+              </div>
+            </div>
 
+            <div className="col-lg-4">
+              <div className="bg-light p-3 border rounded mb-4">
+                <h3 className="text-primary mt-3 h5 pl-3 mb-3">Job Summary</h3>
+                <ul className="list-unstyled pl-3 mb-0">
+                  <li className="mb-2">
+                    <strong className="text-black">Company:</strong>{" "}
+                    {job.companyName || "Recruiter"}
+                  </li>
+                  <li className="mb-2">
+                    <strong className="text-black">Employment Status:</strong>{" "}
+                    {job.type || "Full Time"}
+                  </li>
+                  <li className="mb-2">
+                    <strong className="text-black">Experience:</strong>{" "}
+                    {job.experience || "Fresher"}
+                  </li>
+                  <li className="mb-2">
+                    <strong className="text-black">Job Location:</strong>{" "}
+                    {job.location || "Remote"}
+                  </li>
+                  {job.salary && (
+                    <li className="mb-2">
+                      <strong className="text-black">Salary / Package:</strong> {job.salary}
+                    </li>
+                  )}
+                  <li className="mb-2">
+                    <strong className="text-black">Application Deadline:</strong>{" "}
+                    {job.deadline || "Open"}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    )
+      {relatedJobs.length > 0 && (
+        <section className="site-section bg-light" id="next">
+          <div className="container">
+            <div className="row mb-4 justify-content-center">
+              <div className="col-md-7 text-center">
+                <h2 className="section-title mb-2">Related Jobs</h2>
+              </div>
+            </div>
+            <ul className="job-listings mb-5">
+              {relatedJobs.map((rj) => (
+                <li
+                  key={rj.id}
+                  className="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center"
+                >
+                  <Link to={`/job/${rj.id}`} />
+                  <div className="job-listing-logo">
+                    <img
+                      src={rj.Image || "/images/job_logo_1.jpg"}
+                      alt={rj.title}
+                      className="img-fluid"
+                    />
+                  </div>
+                  <div className="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
+                    <div className="job-listing-position custom-width w-50 mb-3 mb-sm-0">
+                      <h2>{rj.title}</h2>
+                      <strong>{rj.companyName || "Recruiter"}</strong>
+                    </div>
+                    <div className="job-listing-location mb-3 mb-sm-0 custom-width w-25">
+                      <span className="icon-room" /> {rj.location}
+                    </div>
+                    <div className="job-listing-meta">
+                      <span className="badge badge-success">{rj.type}</span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
+  );
 }
-export default Jobsingle
+export default Jobsingle;

@@ -12,48 +12,31 @@ import {
   where,
 } from "firebase/firestore";
 
-import { db } from "../firebase";
+import { db, waitForAuth } from "../Firebase";
 import { ContactModel } from "../model/ContactModel";
 
 export default class ContactServices {
-
-  
   async Send(data) {
-
     try {
-
+      const user = await waitForAuth();
       const counterRef = doc(db, "Counters", "ComplaintCounter");
 
       const complaintId = await runTransaction(db, async (transaction) => {
-
         const counterDoc = await transaction.get(counterRef);
-
-        let current = 0;
+        let current;
 
         if (!counterDoc.exists()) {
-
           current = 1;
-
-          transaction.set(counterRef, {
-            current: current,
-          });
-
+          transaction.set(counterRef, { current: current });
         } else {
-
           current = counterDoc.data().current + 1;
-
-          transaction.update(counterRef, {
-            current: current,
-          });
-
+          transaction.update(counterRef, { current: current });
         }
 
         return `CMP${String(current).padStart(4, "0")}`;
-
       });
 
       const obj = new ContactModel();
-
       obj.ComplaintId = complaintId;
       obj.OrganizationName = data.OrganizationName;
       obj.Domain = data.Domain;
@@ -64,24 +47,70 @@ export default class ContactServices {
 
       await addDoc(collection(db, "Complaints"), {
         ...obj,
+        CompanyId: user?.uid || "",
+        AdminReply: "",
+        RepliedAt: null,
       });
 
       return {
         success: true,
         complaintId: complaintId,
       };
-
     } catch (err) {
-
       console.log(err);
-
       return {
         success: false,
         complaintId: null,
       };
-
     }
+  }
 
+  async GetMyComplaints() {
+    try {
+      const user = await waitForAuth();
+      if (!user) return [];
+      const q = query(
+        collection(db, "Complaints"),
+        where("CompanyId", "==", user.uid)
+      );
+      const snap = await getDocs(q);
+      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      return list.sort((a, b) => (b.CreatedAt?.seconds || 0) - (a.CreatedAt?.seconds || 0));
+    } catch (err) {
+      console.log(err);
+      return [];
+    }
+  }
+
+  async SendReply(id, replyText) {
+    try {
+      await updateDoc(doc(db, "Complaints", id), {
+        AdminReply: replyText,
+        RepliedAt: new Date(),
+        Status: "Resolved",
+      });
+      return true;
+    } catch (err) {
+      console.log(err);
+      return false;
+    }
+  }
+
+  async SendPublicContact(data) {
+    try {
+      await addDoc(collection(db, "PublicContacts"), {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        subject: data.subject,
+        message: data.message,
+        createdAt: new Date(),
+      });
+      return true;
+    } catch (err) {
+      console.log(err);
+      return false;
+    }
   }
 
 

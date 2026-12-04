@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./MyProfile.css";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -7,33 +7,31 @@ import {
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
-  FaGraduationCap,
   FaUniversity,
   FaCode,
   FaGithub,
   FaLinkedin,
-  FaFilePdf
 } from "react-icons/fa";
 import AuthServices from "../../../services/AuthServices";
 import StudentProfileService from "../../../services/StudentProfileService";
 
 function MyProfile() {
-    const nav=useNavigate()
-        const name=AuthServices.getName();
-        const email=AuthServices.getEmail();
-       
-     const[profile,setprofile] =useState(null)
-        useEffect(() => {
-    loadProfile();
-}, []);
- 
-const loadProfile=async()=>{
-let data=await StudentProfileService.getProfile();
-if(data){
-setprofile(data);
+  const nav = useNavigate();
+  const name = AuthServices.getName();
+  const email = AuthServices.getEmail();
 
-}
-}
+  const [profile, setprofile] = useState(null);
+
+  const loadProfile = async () => {
+    let data = await StudentProfileService.getProfile();
+    if (data) {
+      setprofile(data);
+    }
+  };
+
+  useEffect(() => {
+    loadProfile();
+  }, []);
 const calculateProfileCompletion = () => {
 
     if (!profile) return 0;
@@ -65,7 +63,27 @@ const calculateProfileCompletion = () => {
 };
 const percentage = profile ? calculateProfileCompletion() : 0;
   return (
-    <div className="container py-4">
+    <>
+      <section
+        className="section-hero overlay inner-page bg-image"
+        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        id="home-section"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-md-7">
+              <h1 className="text-white font-weight-bold">My Profile</h1>
+              <div className="custom-breadcrumbs">
+                <Link to="/">Home</Link> <span className="mx-2 slash">/</span>
+                <span className="text-white">
+                  <strong>My Profile</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="container py-5">
 
       <div className="row">
 
@@ -110,7 +128,7 @@ const percentage = profile ? calculateProfileCompletion() : 0;
               </div>
             </div>
 
-<Link to="./editprofile" > 
+<Link to="/editprofile" > 
             <button className="btn btn-success mt-4 w-100">
               <FaUserEdit /> Edit Profile
             </button>
@@ -345,6 +363,7 @@ const percentage = profile ? calculateProfileCompletion() : 0;
       </div>
 
     </div>
+    </>
   );
 }
 
