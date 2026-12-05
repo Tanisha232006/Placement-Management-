@@ -117,3 +117,18 @@
 .pro-theme .logout:hover {
   background: #fef2f2 !important;
 }
+.student-profile-photo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.student-profile-photo:hover {
+  border-color: #90ee90;
+  box-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+  transform: scale(1.05);
+}

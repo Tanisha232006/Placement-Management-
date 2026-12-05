@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import "./Header.css";
 import "./Profile/Notification.css";
 import NotificationService from "../../services/NotificationService";
+import StudentProfileService from "../../services/StudentProfileService";
 
 function Header() {
   const name = AuthServices.getName();
@@ -25,6 +26,8 @@ function Header() {
 
   const [notificationCount, setNotificationCount] = useState(0);
   const [showProfile, setShowProfile] = useState(false);
+  const [profilePhoto, setProfilePhoto] = useState("");
+
   const nav = useNavigate();
 
   useEffect(() => {
@@ -46,6 +49,32 @@ function Header() {
       window.removeEventListener("notificationUpdated", updateCount);
     };
   }, [isLogin]);
+
+  useEffect(() => {
+    const fetchProfilePhoto = async () => {
+      try {
+        if (isLogin && String(userType) === "3") {
+          const data = await StudentProfileService.getProfile();
+
+          setProfilePhoto(data?.photo || "");
+        } else {
+          setProfilePhoto("");
+        }
+      } catch (error) {
+        console.log("Error fetching profile photo:", error);
+        setProfilePhoto("");
+      }
+    };
+
+    fetchProfilePhoto();
+
+    window.addEventListener("profileUpdated", fetchProfilePhoto);
+
+    return () => {
+      window.removeEventListener("profileUpdated", fetchProfilePhoto);
+    };
+
+  }, [isLogin, userType, email]);
 
   const logout = () => {
     setShowProfile(false);
@@ -206,11 +235,21 @@ function Header() {
                     </div>
 
                     <div className="profile-container">
-                      <FaRegUserCircle
-                        className="profile-icon"
-                        color="white"
-                        onClick={() => setShowProfile(!showProfile)}
-                      />
+                      {profilePhoto ? (
+                        <img
+                          src={profilePhoto}
+                          alt="Student Profile"
+                          className="student-profile-photo"
+                          onClick={() => setShowProfile(!showProfile)}
+                          onError={() => setProfilePhoto("")}
+                        />
+                      ) : (
+                        <FaRegUserCircle
+                          className="profile-icon"
+                          color="white"
+                          onClick={() => setShowProfile(!showProfile)}
+                        />
+                      )}
 
                       {showProfile && (
                         <div className="profile-dropdown">
