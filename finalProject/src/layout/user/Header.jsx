@@ -83,11 +83,11 @@ function Header() {
       <header className="site-navbar mt-3">
         <div className="container-fluid">
           <div className="row align-items-center">
-            <div className="site-logo col-6">
+            <div className="site-logo">
               <Link to="/">JobBoard</Link>
             </div>
-            <nav className="mx-auto site-navigation">
-              <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+            <nav className="site-navigation">
+              <ul className="site-menu js-clone-nav d-none d-lg-flex ml-0 pl-0">
                 <li>
                   <Link to="/" className="nav-link active">
                     Home
@@ -173,12 +173,12 @@ function Header() {
                 )}
               </ul>
             </nav>
-            <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
-              <div className="ml-auto">
+            <div className="right-cta-menu text-right d-flex align-items-center">
+              <div className="ml-auto d-flex align-items-center">
                 {!isLogin && (
                   <Link
                     to="/register"
-                    className="btn btn-primary border-width-2 d-none d-lg-inline-block"
+                    className="btn btn-primary border-width-2"
                   >
                     Register
                   </Link>
@@ -187,16 +187,16 @@ function Header() {
                 {!isLogin && (
                   <Link
                     to="/login"
-                    className="btn btn-primary mx-3 border-width-2 d-none d-lg-inline-block"
+                    className="btn btn-primary border-width-2"
                   >
-                    <span className="mr-2 icon-lock_outline" />
+                    <span className="mr-1 icon-lock_outline" />
                     Log In
                   </Link>
                 )}
 
-                <div className="d-flex justify-content-center align-items-center gap-4">
-                  {isLogin && (
-                    <div className="notification-wrapper mx-4">
+                {isLogin && (
+                  <div className="d-flex justify-content-center align-items-center">
+                    <div className="notification-wrapper">
                       <Link to="/notifications" className="notification-link">
                         <FaBell className="notification-icon" color="orange" />
                         {notificationCount > 0 && (
@@ -204,9 +204,7 @@ function Header() {
                         )}
                       </Link>
                     </div>
-                  )}
 
-                  {isLogin && (
                     <div className="profile-container">
                       <FaRegUserCircle
                         className="profile-icon"
@@ -261,8 +259,8 @@ function Header() {
                         </div>
                       )}
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
