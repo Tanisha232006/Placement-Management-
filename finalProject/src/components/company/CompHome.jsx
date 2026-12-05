@@ -71,7 +71,7 @@ function CompHome() {
                 Welcome,{" "}
                 <span
                   style={{
-                    background: "linear-gradient(to right, #11998e, #38ef7d)",
+                    background: "linear-gradient(to right, #60a5fa, #38bdf8)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     fontWeight: "bold",
@@ -98,7 +98,7 @@ function CompHome() {
         <div className="container">
           {loading ? (
             <div className="text-center py-5">
-              <div className="spinner-border text-success" role="status" />
+              <div className="spinner-border text-primary" role="status" />
               <p className="mt-3 text-muted">Loading company metrics...</p>
             </div>
           ) : (
@@ -153,7 +153,7 @@ function CompHome() {
               <div className="card border-0 shadow-sm" style={{ borderRadius: "14px" }}>
                 <div className="card-header bg-white d-flex justify-content-between align-items-center">
                   <h5 className="mb-0">Recent Candidate Applications</h5>
-                  <Link to="/company/viewapplication" className="btn btn-sm btn-outline-success">
+                  <Link to="/company/viewapplication" className="btn btn-sm btn-outline-primary">
                     View All Applications
                   </Link>
                 </div>

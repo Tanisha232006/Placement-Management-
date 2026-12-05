@@ -58,7 +58,7 @@ function Login() {
     <>
       {load ? (
         <div className="d-flex justify-content-center align-items-center vh-100">
-          <PacmanLoader color="#8DB600" />
+          <PacmanLoader color="#2563eb" />
         </div>
       ) : (
         <>
@@ -85,8 +85,8 @@ function Login() {
             <div className="container">
               <div className="row d-flex justify-content-center">
                 <div className="col-lg-6">
-                  <h2 className="mb-4">Log In To JobBoard</h2>
-                  <form className="p-4 border rounded" onSubmit={handleForm}>
+                  <h2 className="mb-4 font-weight-bold">Log In To JobBoard</h2>
+                  <form className="p-4 p-md-5 border rounded bg-white shadow-sm" onSubmit={handleForm}>
                     <div className="row form-group">
                       <div className="col-md-12 mb-3 mb-md-0">
                         <label className="text-black" htmlFor="loginEmail">

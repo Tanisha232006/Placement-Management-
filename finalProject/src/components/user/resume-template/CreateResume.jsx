@@ -339,7 +339,7 @@ else{
             />
           </div>
          
-          <button className="btn btn-success" >+ Add Project</button>
+          <button className="btn btn-outline-primary" >+ Add Project</button>
 
  <h3 className="text-black my-4  pb-2">
          
@@ -412,7 +412,7 @@ else{
            </Link>
           </div> */}
           <div className="col-6">
-            <button className="btn btn-success">
+            <button className="btn btn-primary">
               Create resume
            </button>
           </div>

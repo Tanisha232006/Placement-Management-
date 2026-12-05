@@ -85,13 +85,7 @@ function Footer(){
           <div className="col-12">
             <p className="copyright">
               <small>
-                {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
-                Copyright © All rights reserved | This website is made by{" "}
-                {/* <i className="icon-heart text-danger" aria-hidden="true" /> by{" "} */}
-                <Link to="https://colorlib.com" target="_blank">
-                  GT
-                </Link>
-                {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+                Copyright © {new Date().getFullYear()} JobBoard Placement Portal. All rights reserved.
               </small>
             </p>
           </div>

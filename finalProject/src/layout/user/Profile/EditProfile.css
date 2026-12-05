@@ -1,67 +1,58 @@
-body{
-    background:#F8FBF9;
+.pro-theme .edit-profile-card {
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
 
-.edit-profile-card{
-    background:#fff;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,.06);
+.pro-theme .profile-title {
+  color: #0f172a;
+  font-weight: 800;
 }
 
-.profile-title{
-    color:#2F5D50;
-    font-weight:700;
+.pro-theme .profile-image {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #dbeafe;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
 }
 
-.profile-image{
-    width:140px;
-    height:140px;
-    border-radius:50%;
-    object-fit:cover;
-    border:4px solid #CFE8DA;
+.pro-theme .section-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
 }
 
-.section-card{
-    background:#fff;
-    border:1px solid #E2F0E8;
-    border-radius:15px;
-    padding:20px;
-    margin-bottom:25px;
+.pro-theme .section-title {
+  background: #eff6ff;
+  color: #1e3a8a;
+  padding: 12px 18px;
+  font-weight: 700;
+  border-radius: 10px;
+  border-left: 4px solid #2563eb;
+  margin-bottom: 20px;
+  font-size: 17px;
 }
 
-.section-title{
-    background:#F1FAF5;
-    color:#2F5D50;
-    padding:12px 18px;
-    font-weight:600;
-    border-radius:10px;
-    margin-bottom:20px;
-    font-size:18px;
+.pro-theme .save-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
 }
 
-.form-control,
-.form-select{
-    border-radius:10px;
-    border:1px solid #DCEEE6;
-    padding:10px;
+.pro-theme .save-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+  transform: translateY(-1px);
 }
-
-.form-control:focus,
-.form-select:focus{
-    border-color:#78B89A;
-    box-shadow:0 0 0 .15rem rgba(120,184,154,.25);
-}
-
-.save-btn{
-    width:100%;
-    background:#78B89A;
-    color:#fff;
-    border:none;
-    padding:14px;
-    border-radius:10px;
-    font-size:18px;
-    font-weight:600;
-    transition:.3s;
-}
-

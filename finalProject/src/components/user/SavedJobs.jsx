@@ -104,7 +104,7 @@ function SavedJobs() {
                           View
                         </Link>
                         <button
-                          className="btn btn-success btn-sm"
+                          className="btn btn-primary btn-sm"
                           onClick={() => handleApply(item)}
                         >
                           Apply

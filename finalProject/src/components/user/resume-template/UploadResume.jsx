@@ -81,15 +81,15 @@ function UploadResume() {
 
               <div className="card shadow border-0">
 
-                <div className="card-header  text-white text-center py-4">
+                <div className="card-header bg-primary text-white text-center py-4">
 
                   <i className="fas fa-file-upload fa-3x mb-3"></i>
 
-                  <h3 className="mb-0">
+                  <h3 className="mb-0 text-white">
                     Upload Your Resume
                   </h3>
 
-                  <small className="text-black">
+                  <small className="text-white-50">
                     PDF, DOC or DOCX files are accepted
                   </small>
 
@@ -126,11 +126,11 @@ function UploadResume() {
 
                   {resume && (
 
-                    <div className="card border-success mb-4">
+                    <div className="card border-primary mb-4">
 
                       <div className="card-body">
 
-                        <h5 className="text-success">
+                        <h5 className="text-primary">
                           Selected File
                         </h5>
 
@@ -154,7 +154,7 @@ function UploadResume() {
                   )}
 
                   <button
-                    className="btn btn-success btn-lg btn-block"
+                    className="btn btn-primary btn-lg btn-block"
                     disabled={loading}
                     onClick={handleUpload}
                   >

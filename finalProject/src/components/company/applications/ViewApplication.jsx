@@ -232,7 +232,7 @@ function ViewApplication() {
 
         {loading ? (
           <div className="text-center py-5">
-            <div className="spinner-border text-success" role="status" />
+            <div className="spinner-border text-primary" role="status" />
           </div>
         ) : (
           <div className="table-responsive">

@@ -119,7 +119,7 @@ function ViewCategory() {
                       ) : userType === 2 ? (
                         <Link
                           to={`/company/addjobs/${el.id}`}
-                          className="btn btn-success px-4"
+                          className="btn btn-primary px-4"
                         >
                           Add Related Job →
                         </Link>

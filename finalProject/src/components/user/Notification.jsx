@@ -43,13 +43,13 @@ function Notification() {
       </section>
 
       <div className="container my-5">
-        <h2 className="mb-4 text-success">
+        <h2 className="mb-4 text-primary">
           <FaBell className="mr-2" /> Notifications
         </h2>
 
         {loading ? (
           <div className="text-center py-5">
-            <div className="spinner-border text-success" role="status" />
+            <div className="spinner-border text-primary" role="status" />
           </div>
         ) : notifications.length > 0 ? (
           notifications.map((item) => (

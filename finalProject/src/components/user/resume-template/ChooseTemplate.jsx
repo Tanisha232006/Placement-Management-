@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Payment } from "../Pay";
+import "../../../styles/professional-theme.css";
 
 function ChooseTemplate() {
   const nav = useNavigate();
@@ -35,7 +36,8 @@ function ChooseTemplate() {
   };
 
   return (
-    <div className="container py-5">
+    <div className="pro-theme">
+      <div className="container py-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="mb-0">Choose Your Resume Template</h2>
         <Link to="/my-resumes" className="btn btn-outline-secondary btn-sm">
@@ -56,7 +58,7 @@ function ChooseTemplate() {
 
               <div className="card-body text-center">
                 <h5>{e.name}</h5>
-                <h5 className="text-success mb-3">
+                <h5 className="text-primary mb-3">
                   {e.price === 0 ? "Free" : `₹ ${e.price}`}
                 </h5>
 
@@ -68,7 +70,7 @@ function ChooseTemplate() {
                 </button>
 
                 <button
-                  className="btn btn-success"
+                  className="btn btn-primary"
                   onClick={() => {
                     if (e.price === 0) {
                       selectTemplate(e.id);
@@ -85,6 +87,7 @@ function ChooseTemplate() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

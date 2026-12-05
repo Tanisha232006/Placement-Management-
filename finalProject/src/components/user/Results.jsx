@@ -45,7 +45,7 @@ function Results() {
 
         {loading ? (
           <div className="text-center py-5">
-            <div className="spinner-border text-success" role="status" />
+            <div className="spinner-border text-primary" role="status" />
           </div>
         ) : result.length === 0 ? (
           <div className="alert alert-info text-center py-4">

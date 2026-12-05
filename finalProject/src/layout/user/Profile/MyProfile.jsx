@@ -129,7 +129,7 @@ const percentage = profile ? calculateProfileCompletion() : 0;
             </div>
 
 <Link to="/editprofile" > 
-            <button className="btn btn-success mt-4 w-100">
+            <button className="edit-profile-btn mt-4">
               <FaUserEdit /> Edit Profile
             </button>
               </Link>
@@ -146,8 +146,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
 
           <div className="card shadow-sm border-0 mb-4">
 
-            <div className="card-header text-success bg-success">
-              <h5> <FaUserEdit className="me-2" /> About Me</h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0"> <FaUserEdit className="me-2" /> About Me</h5>
             </div>
 
             <div className="card-body">
@@ -164,8 +164,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
 
           <div className="card shadow-sm border-0 mb-4 ">
 
-            <div className="card-header text-success bg-success">
-              <h5>Personal Information</h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0">Personal Information</h5>
             </div>
 
             <div className="card-body">
@@ -215,8 +215,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
 
           <div className="card shadow-sm border-0 mb-4">
 
-            <div className="card-header text-success bg-success">
-              <h5>Academic Information</h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0">Academic Information</h5>
             </div>
 
             <div className="card-body">
@@ -274,8 +274,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
           {/* Skills */}
 
           <div className="card shadow-sm border-0 mb-4">
-            <div className="card-header text-success bg-success">
-              <h5><FaCode /> Skills</h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0"><FaCode /> Skills</h5>
             </div>
             <div className="card-body">
               <p className={profile?.skills ? "text-dark" : "text-muted fst-italic"}>
@@ -304,8 +304,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
           </div> */}
           
           <div className="card shadow-sm border-0 mb-4">
-            <div className="card-header text-success  bg-success">
-              <h5><FaCode /> Projects </h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0"><FaCode /> Projects </h5>
             </div>
             <div className="card-body">
       <h5>Project Name</h5>   <p className={profile?.projectName ? "text-dark" : "text-muted fst-italic"}>
@@ -333,8 +333,8 @@ const percentage = profile ? calculateProfileCompletion() : 0;
 
           <div className="card shadow-sm border-0 mb-4">
 
-            <div className="card-header text-success bg-success ">
-              <h5>Professional Links</h5>
+            <div className="profile-section-header">
+              <h5 className="mb-0">Professional Links</h5>
             </div>
 
             <div className="card-body">
@@ -352,7 +352,7 @@ const percentage = profile ? calculateProfileCompletion() : 0;
           </div>
 
        <button
-    className="btn btn-success w-100 mt-4"
+    className="edit-profile-btn mt-4"
     onClick={() => nav("/editprofile")}
 >
     <FaUserEdit className="me-2"/>
