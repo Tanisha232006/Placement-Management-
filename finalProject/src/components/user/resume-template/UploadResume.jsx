@@ -60,11 +60,11 @@ function UploadResume() {
                 return;
             }
 
-<<<<<<< Updated upstream
+
             console.log("Uploaded Resume URL:", resumeUrl);
-=======
+
                 <div className="card-header  text-white text-center py-4">
->>>>>>> Stashed changes
+
 
             const result = await ResumeServices.SaveResume(
                 user,
@@ -72,12 +72,12 @@ function UploadResume() {
                 resume.name
             );
 
-<<<<<<< Updated upstream
+
             if (result === 1) {
                 toast.success("Resume Uploaded Successfully");
 
                 setResume(null);
-=======
+
                   <h3 className="mb-0">
                     Upload Your Resume
                   </h3>
@@ -85,7 +85,7 @@ function UploadResume() {
                   <small className="text-black">
                     PDF, DOC or DOCX files are accepted
                   </small>
->>>>>>> Stashed changes
+
 
                 if (fileInputRef.current) {
                     fileInputRef.current.value = "";
@@ -132,12 +132,11 @@ function UploadResume() {
 
                                 <span className="mx-2 slash">/</span>
 
-<<<<<<< Updated upstream
                                 <span className="text-white">
                                     <strong>Upload Resume</strong>
                                 </span>
                             </div>
-=======
+
                   {resume && (
 
                     <div className="card border-success mb-4">
@@ -162,12 +161,10 @@ function UploadResume() {
                         </p>
 
                       </div>
->>>>>>> Stashed changes
+
 
                         </div>
                     </div>
-<<<<<<< Updated upstream
-=======
 
                   )}
 
@@ -193,7 +190,7 @@ function UploadResume() {
                     )}
                   </button>
 
->>>>>>> Stashed changes
+
                 </div>
             </section>
 
