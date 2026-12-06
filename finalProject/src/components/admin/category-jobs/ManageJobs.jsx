@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaPlus, FaSearch } from "react-icons/fa";
 import AddJobService from "../../../services/AddJobService";
 import CategoryServices from "../../../services/CategoryServices";
 import { toast } from "react-toastify";
@@ -27,7 +28,22 @@ function ManageJobs() {
   };
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    Promise.all([AddJobService.Show(), CategoryServices.All()]).then(
+      ([jobList, catList]) => {
+        if (!active) return;
+        const catMap = {};
+        (catList || []).forEach((c) => {
+          catMap[c.id] = c.CategoryName;
+        });
+        setCategories(catMap);
+        setJobs(jobList || []);
+        setLoad(false);
+      }
+    );
+    return () => {
+      active = false;
+    };
   }, []);
 
   const toggleJobStatus = async (job) => {
@@ -70,107 +86,104 @@ function ManageJobs() {
 
   return (
     <>
-      <section
-        className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
-        id="home-section"
-      >
-        <div className="container">
-          <div className="row">
-            <div className="col-md-7">
-              <h1 className="text-white font-weight-bold">Manage Jobs</h1>
-              <div className="custom-breadcrumbs">
-                <Link to="/admin">Dashboard</Link> <span className="mx-2 slash">/</span>
-                <span className="text-white">
-                  <strong>Manage Jobs</strong>
-                </span>
-              </div>
+      <div className="admin-page-header">
+        <div>
+          <h2 className="admin-page-title">Job Listings</h2>
+          <p className="admin-page-subtitle">
+            Review, activate, close, or remove job postings submitted across the placement portal.
+          </p>
+        </div>
+        <Link to="/admin/addjobs" className="btn btn-primary d-inline-flex align-items-center gap-2">
+          <FaPlus />
+          <span>Add Job</span>
+        </Link>
+      </div>
+
+      <div className="card">
+        <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h5 className="mb-0 fw-bold">All Posted Jobs ({filtered.length})</h5>
+          <div className="input-group" style={{ width: 290 }}>
+            <div className="input-group-prepend">
+              <span className="input-group-text bg-white">
+                <FaSearch className="text-muted" />
+              </span>
             </div>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search title, company, location..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
         </div>
-      </section>
 
-      <section className="site-section" id="next-section">
-        <div className="container">
-          <div className="d-flex justify-content-between align-items-center flex-wrap mb-4">
-            <h3 className="mb-2">All Posted Jobs ({filtered.length})</h3>
-            <div className="d-flex gap-2">
-              <input
-                type="text"
-                className="form-control mr-2"
-                placeholder="Search title, company, location..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                style={{ minWidth: 250 }}
-              />
-              <Link to="/admin/addjobs" className="btn btn-primary text-nowrap">
-                + Add Job
-              </Link>
-            </div>
+        {load ? (
+          <div className="text-center py-5">
+            <div className="spinner-border text-primary" role="status" />
+            <p className="mt-3 mb-0 text-muted">Loading job postings...</p>
           </div>
-
-          {load ? (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status" />
-            </div>
-          ) : (
-            <div className="table-responsive">
-              <table className="table table-striped table-bordered align-middle">
-                <thead className="table-light">
+        ) : (
+          <div className="table-responsive">
+            <table className="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Job Title</th>
+                  <th>Company</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Location</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.length === 0 ? (
                   <tr>
-                    <th>#</th>
-                    <th>Job Title</th>
-                    <th>Company</th>
-                    <th>Category</th>
-                    <th>Type</th>
-                    <th>Location</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
-                    <th>Action</th>
+                    <td colSpan="9" className="text-center py-5 text-muted">
+                      No jobs found.
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {filtered.length === 0 ? (
-                    <tr>
-                      <td colSpan="9" className="text-center py-4">
-                        No jobs found.
+                ) : (
+                  filtered.map((el, i) => (
+                    <tr key={el.id}>
+                      <th>{i + 1}</th>
+                      <td>
+                        <strong>{el.title}</strong>
+                      </td>
+                      <td>{el.companyName || "Admin / Recruiter"}</td>
+                      <td>{categories[el.category] || el.category || "-"}</td>
+                      <td>{el.type || "-"}</td>
+                      <td>{el.location || "-"}</td>
+                      <td>{el.deadline || "-"}</td>
+                      <td>
+                        <button
+                          className={`btn btn-sm ${
+                            el.status === false ? "btn-secondary" : "btn-success"
+                          }`}
+                          onClick={() => toggleJobStatus(el)}
+                        >
+                          {el.status === false ? "Closed" : "Active"}
+                        </button>
+                      </td>
+                      <td>
+                        <button
+                          className="btn btn-danger btn-sm"
+                          onClick={() => deleteJob(el.id)}
+                        >
+                          Delete
+                        </button>
                       </td>
                     </tr>
-                  ) : (
-                    filtered.map((el, i) => (
-                      <tr key={el.id}>
-                        <th>{i + 1}</th>
-                        <td><strong>{el.title}</strong></td>
-                        <td>{el.companyName || "Admin / Recruiter"}</td>
-                        <td>{categories[el.category] || el.category || "-"}</td>
-                        <td>{el.type || "-"}</td>
-                        <td>{el.location || "-"}</td>
-                        <td>{el.deadline || "-"}</td>
-                        <td>
-                          <button
-                            className={`btn btn-sm ${el.status === false ? "btn-secondary" : "btn-success"}`}
-                            onClick={() => toggleJobStatus(el)}
-                          >
-                            {el.status === false ? "Closed" : "Active"}
-                          </button>
-                        </td>
-                        <td>
-                          <button
-                            className="btn btn-danger btn-sm"
-                            onClick={() => deleteJob(el.id)}
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </section>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </>
   );
 }

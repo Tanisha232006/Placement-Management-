@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaPlus } from "react-icons/fa";
 import CategoryServices from "../../../services/CategoryServices";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -16,7 +17,15 @@ function ManageCategory() {
   };
 
   useEffect(() => {
-    FetchData();
+    let active = true;
+    CategoryServices.All().then((data) => {
+      if (!active) return;
+      setData(data || []);
+      setLoad(false);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const deleteCategory = async (id) => {
@@ -51,84 +60,83 @@ function ManageCategory() {
 
   return (
     <>
-      <section
-        className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
-        id="home-section"
-      >
-        <div className="container">
-          <div className="row">
-            <div className="col-md-7">
-              <h1 className="text-white font-weight-bold">Manage Category</h1>
-              <div className="custom-breadcrumbs">
-                <Link to="/admin">Dashboard</Link> <span className="mx-2 slash">/</span>
-                <span className="text-white">
-                  <strong>Manage Category</strong>
-                </span>
-              </div>
-            </div>
-          </div>
+      <div className="admin-page-header">
+        <div>
+          <h2 className="admin-page-title">Job Categories</h2>
+          <p className="admin-page-subtitle">
+            Organize and moderate job categories available across the platform.
+          </p>
         </div>
-      </section>
+        <Link to="/admin/addcategory" className="btn btn-primary d-inline-flex align-items-center gap-2">
+          <FaPlus />
+          <span>Add Category</span>
+        </Link>
+      </div>
 
-      <section className="site-section" id="next-section">
-        <div className="container">
-          <div className="d-flex justify-content-between align-items-center mb-4">
-            <h3 className="mb-0">Job Categories ({Data.length})</h3>
-            <Link to="/admin/addcategory" className="btn btn-primary">
-              + Add Category
-            </Link>
+      <div className="card">
+        <div className="card-header d-flex justify-content-between align-items-center">
+          <h5 className="mb-0 fw-bold">All Categories ({Data.length})</h5>
+        </div>
+
+        {load ? (
+          <div className="text-center py-5">
+            <div className="spinner-border text-primary" role="status" />
+            <p className="mt-3 mb-0 text-muted">Loading categories...</p>
           </div>
-
-          {load ? (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status" />
-            </div>
-          ) : (
-            <div className="table-responsive">
-              <table className="table table-striped table-bordered align-middle">
-                <thead className="table-light">
+        ) : (
+          <div className="table-responsive">
+            <table className="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Category Name</th>
+                  <th>Description</th>
+                  <th>Image</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Data.length === 0 ? (
                   <tr>
-                    <th>#</th>
-                    <th>Category Name</th>
-                    <th>Description</th>
-                    <th>Image</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <td colSpan="6" className="text-center py-5 text-muted">
+                      No categories found.
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {Data.length === 0 ? (
-                    <tr>
-                      <td colSpan="6" className="text-center py-4">
-                        No categories found.
+                ) : (
+                  Data.map((el, i) => (
+                    <tr key={el.id}>
+                      <th scope="row">{i + 1}</th>
+                      <td>
+                        <strong>{el.CategoryName}</strong>
                       </td>
-                    </tr>
-                  ) : (
-                    Data.map((el, i) => (
-                      <tr key={el.id}>
-                        <th scope="row">{i + 1}</th>
-                        <td><strong>{el.CategoryName}</strong></td>
-                        <td>{el.Description}</td>
-                        <td>
-                          {el.image ? (
-                            <img width={80} height={55} style={{ objectFit: "cover", borderRadius: 6 }} src={el.image} alt={el.CategoryName} />
-                          ) : (
-                            <span className="text-muted">No Image</span>
-                          )}
-                        </td>
-                        <td>
-                          <button
-                            className={`btn btn-sm ${el.status ? "btn-success" : "btn-secondary"}`}
-                            onClick={() => toggleStatus(el)}
-                          >
-                            {el.status ? "Active" : "Blocked"}
-                          </button>
-                        </td>
-                        <td>
+                      <td style={{ maxWidth: 340 }}>{el.Description}</td>
+                      <td>
+                        {el.image ? (
+                          <img
+                            width={68}
+                            height={46}
+                            style={{ objectFit: "cover", borderRadius: 8, border: "1px solid #e2e8f0" }}
+                            src={el.image}
+                            alt={el.CategoryName}
+                          />
+                        ) : (
+                          <span className="text-muted">No Image</span>
+                        )}
+                      </td>
+                      <td>
+                        <button
+                          className={`btn btn-sm ${el.status ? "btn-success" : "btn-secondary"}`}
+                          onClick={() => toggleStatus(el)}
+                        >
+                          {el.status ? "Active" : "Blocked"}
+                        </button>
+                      </td>
+                      <td>
+                        <div className="d-flex gap-2">
                           <Link
                             to={"/admin/updatecategory/" + el.id}
-                            className="btn btn-warning btn-sm mr-2"
+                            className="btn btn-warning btn-sm"
                           >
                             Update
                           </Link>
@@ -138,16 +146,16 @@ function ManageCategory() {
                           >
                             Delete
                           </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </section>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </>
   );
 }

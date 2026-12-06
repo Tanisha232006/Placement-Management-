@@ -84,32 +84,48 @@ function AddJob() {
     FetchData();
   }, []);
 
+  const isAdmin = userType === "1";
+
   return (
     <>
-      <section
-        className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
-        id="home-section"
-      >
-        <div className="container">
-          <div className="row">
-            <div className="col-md-7">
-              <h1 className="text-white font-weight-bold">Add Job</h1>
-              <div className="custom-breadcrumbs">
-                <Link to={userType === "1" ? "/admin" : "/company"}>Home</Link>{" "}
-                <span className="mx-2 slash">/</span>
-                <span className="text-white">
-                  <strong>Add Job</strong>
-                </span>
+      {isAdmin ? (
+        <div className="admin-page-header">
+          <div>
+            <h2 className="admin-page-title">Post a New Job</h2>
+            <p className="admin-page-subtitle">
+              Publish a placement opportunity directly from the admin console.
+            </p>
+          </div>
+          <Link to="/admin/managejobs" className="btn btn-outline-secondary">
+            Back to Manage Jobs
+          </Link>
+        </div>
+      ) : (
+        <section
+          className="section-hero overlay inner-page bg-image"
+          style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+          id="home-section"
+        >
+          <div className="container">
+            <div className="row">
+              <div className="col-md-7">
+                <h1 className="text-white font-weight-bold">Add Job</h1>
+                <div className="custom-breadcrumbs">
+                  <Link to="/company">Home</Link>{" "}
+                  <span className="mx-2 slash">/</span>
+                  <span className="text-white">
+                    <strong>Add Job</strong>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="site-section">
-        <div className="container">
-          <form className="p-4 p-md-5 border rounded bg-white shadow-sm" method="post" onSubmit={HandleForm}>
+      <section className={isAdmin ? "" : "site-section"}>
+        <div className={isAdmin ? "" : "container"}>
+          <form className="p-4 p-md-5 border rounded bg-white shadow-sm card" method="post" onSubmit={HandleForm}>
             <div className="row align-items-center mb-4">
               <div className="col-lg-8 mb-3 mb-lg-0">
                 <h2 className="mb-0">Post a New Job</h2>

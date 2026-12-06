@@ -1,14 +1,12 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { FaSyncAlt } from "react-icons/fa";
 
 import StatCount from "./StatCount";
 import ComplaintTable from "./ComplaintTable";
 import ComplaintDetails from "./ComplaintDetails";
 import ContactServices from "../../../services/ContactServices";
-import { Link } from "react-router-dom";
-import "./complaints.css"
-
-
+import "./complaints.css";
 
 function Complaints() {
   const service = new ContactServices();
@@ -17,28 +15,33 @@ function Complaints() {
   const [selectedComplaint, setSelectedComplaint] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const loadComplaints = async () => {
-    setLoading(true);
-
-    const result = await service.GetAllComplaints();
-
+  const applyComplaintsResult = (result) => {
     if (result.success) {
       setComplaints(result.data);
-
-      if (result.data.length > 0) {
-        setSelectedComplaint(result.data[0]);
-      } else {
-        setSelectedComplaint(null);
-      }
+      setSelectedComplaint(result.data.length > 0 ? result.data[0] : null);
     } else {
       toast.error("Unable to load complaints.");
     }
+  };
 
+  const loadComplaints = async () => {
+    setLoading(true);
+    const result = await service.GetAllComplaints();
+    applyComplaintsResult(result);
     setLoading(false);
   };
 
   useEffect(() => {
-    loadComplaints();
+    let active = true;
+    const contactService = new ContactServices();
+    contactService.GetAllComplaints().then((result) => {
+      if (!active) return;
+      applyComplaintsResult(result);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleView = (complaint) => {
@@ -71,73 +74,56 @@ function Complaints() {
 
   return (
     <>
-     <section
-        className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
-        id="home-section"
-      >
-        <div className="container">
-          <div className="row">
-            <div className="col-md-7">
-              <h1 className="text-white font-weight-bold">Manage Complaint</h1>
-              <div className="custom-breadcrumbs">
-                <Link to="#">Home</Link> <span className="mx-2 slash">/</span>
-                <span className="text-white">
-                  <strong>Manage Complaint</strong>
-                </span>
-              </div>
-            </div>
-          </div>
+      <div className="admin-page-header">
+        <div>
+          <h2 className="admin-page-title">Complaints &amp; Support</h2>
+          <p className="admin-page-subtitle">
+            Track, triage, and reply to support tickets submitted by companies and users.
+          </p>
         </div>
-      </section>
-    <div className="container-fluid py-4">
+        <button
+          type="button"
+          onClick={loadComplaints}
+          disabled={loading}
+          className="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+        >
+          <FaSyncAlt />
+          <span>Refresh</span>
+        </button>
+      </div>
 
       <StatCount complaints={complaints} />
 
-      <div className="row mt-4">
-
-        <div className="col-lg-8">
-
+      <div className="row mt-2">
+        <div className="col-lg-8 mb-4">
           {loading ? (
-            <div className="card shadow-sm border-0">
+            <div className="card">
               <div className="card-body text-center py-5">
-                <div
-                  className="spinner-border text-success"
-                  role="status"
-                ></div>
-
-                <h5 className="mt-3">
-                  Loading Complaints...
-                </h5>
+                <div className="spinner-border text-primary" role="status" />
+                <p className="mt-3 mb-0 text-muted">Loading complaints...</p>
               </div>
             </div>
           ) : (
             <ComplaintTable
               complaints={complaints}
+              selectedId={selectedComplaint?.id}
               onView={handleView}
               onDelete={handleDelete}
               onStatusChange={handleStatusChange}
             />
           )}
-
         </div>
 
-        <div className="col-lg-4">
-
+        <div className="col-lg-4 mb-4">
           <ComplaintDetails
+            key={selectedComplaint?.id || "none"}
             complaint={selectedComplaint}
             onReplied={loadComplaints}
           />
-
         </div>
-
       </div>
-
-    </div>
     </>
   );
-  
 }
-
 
 export default Complaints;

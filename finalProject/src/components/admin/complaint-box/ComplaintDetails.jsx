@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   FaBuilding,
   FaEnvelope,
@@ -10,21 +10,17 @@ import ContactServices from "../../../services/ContactServices";
 import { toast } from "react-toastify";
 
 export default function ComplaintDetails({ complaint, onReplied }) {
-  const [reply, setReply] = useState("");
+  const [reply, setReply] = useState(complaint?.AdminReply || "");
   const [sending, setSending] = useState(false);
-
-  useEffect(() => {
-    setReply(complaint?.AdminReply || "");
-  }, [complaint]);
 
   if (!complaint) {
     return (
-      <div className="card border-0 shadow-sm rounded-4">
+      <div className="card details-card">
         <div className="card-body text-center py-5">
-          <FaComments size={60} className="text-secondary mb-3" />
+          <FaComments size={52} className="text-secondary mb-3" />
           <h5>No Complaint Selected</h5>
-          <p className="text-muted">
-            Click the View button to see complaint details.
+          <p className="text-muted mb-0">
+            Click the View button to inspect complaint details and send a reply.
           </p>
         </div>
       </div>
@@ -67,54 +63,51 @@ export default function ComplaintDetails({ complaint, onReplied }) {
   };
 
   return (
-    <div className="card border-0 shadow-sm rounded-4">
-      <div className="card-header bg-white">
-        <h4 className="fw-bold mb-0">Complaint Details</h4>
+    <div className="card details-card">
+      <div className="card-header d-flex justify-content-between align-items-center">
+        <h5 className="fw-bold mb-0">Complaint Details</h5>
+        <span className={`badge badge-${badgeColor(complaint.Status)}`}>
+          {complaint.Status}
+        </span>
       </div>
 
       <div className="card-body">
-        <div className="mb-4">
-          <span className={`badge bg-${badgeColor(complaint.Status)}`}>
-            {complaint.Status}
-          </span>
+        <div className="mb-3">
+          <label className="text-muted small d-block mb-1">Complaint ID</label>
+          <div className="fw-bold">{complaint.ComplaintId}</div>
         </div>
 
         <div className="mb-3">
-          <label className="fw-bold">Complaint ID</label>
-          <p>{complaint.ComplaintId}</p>
-        </div>
-
-        <div className="mb-3">
-          <label className="fw-bold">
-            <FaBuilding className="me-2" /> Organization
+          <label className="text-muted small d-block mb-1">
+            <FaBuilding className="me-1" /> Organization
           </label>
-          <p>{complaint.OrganizationName}</p>
+          <div>{complaint.OrganizationName}</div>
         </div>
 
         <div className="mb-3">
-          <label className="fw-bold">
-            <FaEnvelope className="me-2" /> Domain
+          <label className="text-muted small d-block mb-1">
+            <FaEnvelope className="me-1" /> Domain
           </label>
-          <p>{complaint.Domain}</p>
+          <div>{complaint.Domain}</div>
         </div>
 
         <div className="mb-3">
-          <label className="fw-bold">
-            <FaClipboardList className="me-2" /> Subject
+          <label className="text-muted small d-block mb-1">
+            <FaClipboardList className="me-1" /> Subject
           </label>
-          <p>{complaint.Subject}</p>
+          <div className="fw-semibold">{complaint.Subject}</div>
         </div>
 
         <div className="mb-3">
-          <label className="fw-bold">Message</label>
-          <div className="p-3 rounded" style={{ background: "#f8f9fa", minHeight: "100px" }}>
+          <label className="text-muted small d-block mb-1">Message</label>
+          <div className="complaint-box" style={{ minHeight: "90px" }}>
             {complaint.Message}
           </div>
         </div>
 
-        <div className="mb-4">
-          <label className="fw-bold">Submitted On</label>
-          <p>{formatDate(complaint.CreatedAt)}</p>
+        <div className="mb-3">
+          <label className="text-muted small d-block mb-1">Submitted On</label>
+          <div className="small text-muted">{formatDate(complaint.CreatedAt)}</div>
         </div>
 
         {complaint.AdminReply && (
@@ -126,7 +119,7 @@ export default function ComplaintDetails({ complaint, onReplied }) {
 
         <hr />
 
-        <h5 className="fw-bold mb-3">Admin Reply</h5>
+        <h6 className="fw-bold mb-2">Admin Reply</h6>
 
         <textarea
           className="form-control"
@@ -137,12 +130,12 @@ export default function ComplaintDetails({ complaint, onReplied }) {
         />
 
         <button
-          className="btn btn-success mt-3 w-100"
+          className="btn btn-success mt-3 w-100 d-inline-flex align-items-center justify-content-center gap-2"
           disabled={reply.trim() === "" || sending}
           onClick={handleSendReply}
         >
-          <FaPaperPlane className="me-2" />
-          {sending ? "Sending..." : "Send Reply"}
+          <FaPaperPlane />
+          <span>{sending ? "Sending..." : "Send Reply"}</span>
         </button>
       </div>
     </div>
