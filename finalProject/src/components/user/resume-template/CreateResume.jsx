@@ -34,6 +34,7 @@ function CreateResume() {
         hobbies: ""
     });
 
+    // Handle input changes
     const handleChange = (e) => {
 
         const { name, value } = e.target;
@@ -44,35 +45,57 @@ function CreateResume() {
         }));
     };
 
+    // Handle form submission
     const HandleForm = async (e) => {
 
         e.preventDefault();
 
         if (loading) return;
 
+        if (
+            !data.fullName.trim() ||
+            !data.email.trim() ||
+            !data.phoneNumber.trim() ||
+            !data.address.trim()
+        ) {
+            toast.error("Please Fill All Required Fields");
+            return;
+        }
+
         try {
+
             setLoading(true);
 
             const id = await ResumeServices.Add(data);
 
-            if (id) {
+            if (typeof id === "string" && id.trim()) {
+
                 toast.success("Resume is Created Successfully");
 
                 nav(`/choosetemplate/${id}`);
 
             } else {
+
                 toast.error("Failed to Create Resume");
+
             }
 
         } catch (error) {
-            console.error(error);
-            toast.error("Something Went Wrong");
+
+            console.error("Create Resume Error:", error);
+
+            toast.error(
+                error?.message || "Something Went Wrong"
+            );
 
         } finally {
+
             setLoading(false);
+
         }
     };
 
+    // Reusable Input Component
     const renderInput = (
         name,
         label,
@@ -85,6 +108,10 @@ function CreateResume() {
 
             <label htmlFor={name}>
                 {label}
+
+                {required && (
+                    <span className="text-danger"> *</span>
+                )}
             </label>
 
             <input
@@ -96,11 +123,13 @@ function CreateResume() {
                 value={data[name]}
                 onChange={handleChange}
                 required={required}
+                disabled={loading}
             />
 
         </div>
     );
 
+    // Reusable Textarea Component
     const renderTextarea = (
         name,
         placeholder,
@@ -118,12 +147,12 @@ function CreateResume() {
                 placeholder={placeholder}
                 value={data[name]}
                 onChange={handleChange}
+                disabled={loading}
             />
 
         </div>
     );
 
-<<<<<<< Updated upstream
     return (
         <>
             {/* Hero Section */}
@@ -135,231 +164,11 @@ function CreateResume() {
                 }}
                 id="home-section"
             >
-=======
-            </div>
-        {/* Education */}
-          <h3 className="text-black my-4 border-bottom pb-2">
-           <strong>3. Education</strong> 
-          </h3>
-          <div className="form-group ">
-            <label htmlFor="company-name">Degree</label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-name"
-              placeholder="e.g. Bachelor of Computer Application"
-              value={degree}
-              onChange={(e)=>{
-               setdegree(e.target.value)
-              }}
-            />
-            
-          </div>
-          <div className="form-group">
-            <label htmlFor="company-tagline">College Name</label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-tagline"
-              placeholder="Enter Your College Name"
-              value={collegeName}
-              onChange={(e)=>{
-               setcollegeName(e.target.value)
-              }}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="job-description">
-              University Name
-            </label>
-           <input
-              type="text"
-              className="form-control"
-              id="company-tagline"
-              placeholder="Enter Your University Name"
-              value={uniName}
-              onChange={(e)=>{
-               setuniName(e.target.value)
-              }}
-            />
-          </div>
-          <div className="form-group">
-            <div className="d-flex">
-                <div  > <label htmlFor="company-website">Passing Year</label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website"
-              placeholder="e.g. 2028"
-              value={passingYear}
-              onChange={(e)=>{
-               setpassingYear(e.target.value)
-              }}
-            /></div>
-           <div className="mx-5"> <label htmlFor="company-website">CGPA/Percentage</label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website"
-              placeholder="e.g. 8.5 CGPA or 85%"
-              value={cgpa}
-              onChange={(e)=>{
-               setcgpa(e.target.value)
-              }}
-            /></div>
-           
-          </div>
-          <h3 className="text-black my-4 border-bottom pb-2">
-           <strong>4. Skills</strong> 
-          </h3>
-           <label htmlFor="company-website">Technical Skills</label>
-            <textarea className=" form-control " rows={8} cols={110} placeholder="Write your Technical Skills..."
-            value={skills}
-              onChange={(e)=>{
-               setskills(e.target.value)
-              }} ></textarea>
-           
-          </div>
-          <h3 className="text-black my-4 border-bottom pb-2">
-           <strong>5. Projects</strong> 
-          </h3>
-          
-          <div className="form-group">
-            <label htmlFor="company-website-fb">
-              Project Title
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website-fb"
-              placeholder="Write project title"
-               value={projectTitle}
-              onChange={(e)=>{
-               setprojectTitle(e.target.value)
-              }}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="company-website-tw">
-              Project Description
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website-tw"
-              placeholder="Write about your project"
-               value={projectDescription}
-              onChange={(e)=>{
-               setprojectDescription(e.target.value)
-              }}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="company-website-tw">
-              Technologies Used
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website-tw"
-              placeholder="e.g. React,Javascript,HTML etc"
-               value={projectTechnologies}
-              onChange={(e)=>{
-               setprojectTechnologies(e.target.value)
-              }}
-            />
-          </div>
-         
-          <button className="btn btn-success" >+ Add Project</button>
-
- <h3 className="text-black my-4  pb-2">
-         
-           <strong>6. Experience</strong>  </h3>
-           <textarea  className=" form-control " rows={8} cols={110} placeholder="Describe your work Experience or write Fresher " 
-           value={experience}
-              onChange={(e)=>{
-               setexperience(e.target.value)
-              }} ></textarea>
- <h3 className="text-black my-4  pb-2">
-         
-           <strong>7. Certifications</strong>  </h3>
-           <label htmlFor="company-website-tw">
-             
-            </label>
- <textarea  className=" form-control " rows={8} cols={110} placeholder="Write about your certifications " 
-           value={certifications}
-              onChange={(e)=>{
-               setcertifications(e.target.value)
-              }}></textarea>
-              
-             
-             
-            
-       
-<h3 className="text-black my-4  pb-2">
-         
-           <strong>8. Achievements</strong>  </h3>
-           <textarea  className=" form-control mb-3 " rows={8} cols={110} placeholder="write about your achievements  " 
-            value={achievements}
-              onChange={(e)=>{
-               setachievements(e.target.value)
-              }}></textarea>
-    <div className="form-group">
-      <h3> <strong>9. Additional Information</strong>  </h3>
-       <label htmlFor="company-website-tw">
-             Languages Known
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website-tw"
-              placeholder="eg. Hindi,English,French etc"
-               value={languages}
-              onChange={(e)=>{
-               setlanguages(e.target.value)
-              }}
-            />
-        <label htmlFor="company-website-tw">
-             Hobbies
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="company-website-tw"
-              placeholder="eg. Book Reading,Playing etc"
-               value={hobbies}
-              onChange={(e)=>{
-               sethobbies(e.target.value)
-              }}
-            />
-            </div>
-             <div className="row align-items-center mb-5">
-      <div className="col-lg-4 ml-auto">
-        <div className="row">
-          {/* <div className="col-6">
-            <Link to="previewresume" className="btn btn-block btn-light btn-md">
-              <span className="icon-open_in_new mr-2" />
-              Preview
-           </Link>
-          </div> */}
-          <div className="col-6">
-            <button className="btn btn-success">
-              Create resume
-           </button>
-          </div>
-        </div>
-      </div>
-    </div>
-        </form>
-      </div>
-    </div>
-   
-  </div>
-</section>
->>>>>>> Stashed changes
 
                 <div className="container">
+
                     <div className="row">
+
                         <div className="col-md-7">
 
                             <h1 className="text-white font-weight-bold">
@@ -370,7 +179,9 @@ function CreateResume() {
 
                                 <Link to="/">Home</Link>
 
-                                <span className="mx-2 slash">/</span>
+                                <span className="mx-2 slash">
+                                    /
+                                </span>
 
                                 <span className="text-white">
                                     <strong>Create Resume</strong>
@@ -379,8 +190,11 @@ function CreateResume() {
                             </div>
 
                         </div>
+
                     </div>
+
                 </div>
+
             </section>
 
             {/* Resume Form */}
@@ -398,7 +212,7 @@ function CreateResume() {
                         onSubmit={HandleForm}
                     >
 
-                        {/* Personal Information */}
+                        {/* 1. Personal Information */}
 
                         <h3 className="text-black mb-4 border-bottom pb-2">
                             <strong>1. Personal Information</strong>
@@ -448,7 +262,7 @@ function CreateResume() {
                             "https://github.com/yourusername"
                         )}
 
-                        {/* Career Objective */}
+                        {/* 2. Career Objective */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>2. Career Objective</strong>
@@ -459,7 +273,7 @@ function CreateResume() {
                             "Write a short Career Objective..."
                         )}
 
-                        {/* Education */}
+                        {/* 3. Education */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>3. Education</strong>
@@ -507,7 +321,7 @@ function CreateResume() {
 
                         </div>
 
-                        {/* Skills */}
+                        {/* 4. Skills */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>4. Skills</strong>
@@ -518,7 +332,7 @@ function CreateResume() {
                             "Write Your Technical Skills..."
                         )}
 
-                        {/* Projects */}
+                        {/* 5. Projects */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>5. Projects</strong>
@@ -541,7 +355,7 @@ function CreateResume() {
                             "e.g. React, JavaScript, Firebase"
                         )}
 
-                        {/* Experience */}
+                        {/* 6. Experience */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>6. Experience</strong>
@@ -552,7 +366,7 @@ function CreateResume() {
                             "Describe Your Work Experience or Write Fresher"
                         )}
 
-                        {/* Certifications */}
+                        {/* 7. Certifications */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>7. Certifications</strong>
@@ -563,7 +377,7 @@ function CreateResume() {
                             "Write About Your Certifications"
                         )}
 
-                        {/* Achievements */}
+                        {/* 8. Achievements */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>8. Achievements</strong>
@@ -574,7 +388,7 @@ function CreateResume() {
                             "Write About Your Achievements"
                         )}
 
-                        {/* Additional Information */}
+                        {/* 9. Additional Information */}
 
                         <h3 className="text-black my-4 border-bottom pb-2">
                             <strong>9. Additional Information</strong>
@@ -598,28 +412,48 @@ function CreateResume() {
 
                             <button
                                 type="submit"
-                                className="btn btn-primary"
+                                className="btn btn-success btn-lg"
                                 disabled={loading}
                             >
 
-                                {loading
-                                    ? "Creating Resume..."
-                                    : "Create Resume"
-                                }
+                                {loading ? (
+
+                                    <>
+
+                                        <span
+                                            className="spinner-border spinner-border-sm mr-2"
+                                            role="status"
+                                            aria-hidden="true"
+                                        ></span>
+
+                                        Creating Resume...
+
+                                    </>
+
+                                ) : (
+
+                                    <>
+
+                                        <i className="fas fa-file-alt mr-2"></i>
+
+                                        Create Resume
+
+                                    </>
+
+                                )}
 
                             </button>
 
                         </div>
 
                     </form>
+
                 </div>
+
             </section>
+
         </>
     );
 }
-<<<<<<< Updated upstream
 
 export default CreateResume;
-=======
-export default CreateResume
->>>>>>> Stashed changes
