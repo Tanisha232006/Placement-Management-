@@ -1,73 +1,86 @@
+/* Page Background */
+body{
+    background:#F7F9FC;
+}
+
 /* Left Profile Card */
-.pro-theme .profile-card {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-  border: 1px solid #e2e8f0;
-  position: sticky;
-  top: 24px;
-  width: 100%;
+.profile-card{
+    background:#FFFFFF;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    border:1px solid #E8ECEF;
+    position: fixed;
+    width:350px;
 }
 
 /* Profile Image */
-.pro-theme .profile-img {
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  border: 4px solid #dbeafe;
-  object-fit: cover;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid #D7E9DF;
+    object-fit:cover;
+    
+}
+
+/* Section Cards */
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.05);
 }
 
 /* Card Header */
-.pro-theme .profile-section-header {
-  background: #eff6ff;
-  color: #1e3a8a;
-  padding: 14px 20px;
-  font-size: 17px;
-  font-weight: 700;
-  border-bottom: 1px solid #dbeafe;
-  border-radius: 16px 16px 0 0;
+.profile-section-header{
+    background:#EEF7F2;
+    color:#2F5D50;
+    padding:15px 20px;
+    font-size:18px;
+    font-weight:600;
+    border-bottom:1px solid #D7E9DF;
+    border-radius:18px 18px 0 0;
 }
 
 /* Edit Button */
-.pro-theme .edit-profile-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: #ffffff;
-  border: none;
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: 0.25s ease;
+.edit-profile-btn{
+    width:100%;
+    background:#6BAF92;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
 }
 
-.pro-theme .edit-profile-btn:hover {
-  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+.edit-profile-btn:hover{
+    background:#5B9B80;
 }
 
 /* Skills */
-.pro-theme .skill-badge {
-  display: inline-block;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
-  padding: 6px 16px;
-  border-radius: 999px;
-  margin: 4px;
-  font-weight: 600;
-  font-size: 13px;
+.skill-badge{
+    display:inline-block;
+    background:#EEF7F2;
+    color:#2f5d42;
+    padding:8px 18px;
+    border-radius:30px;
+    margin:6px;
+    font-weight:500;
 }
 
 /* Progress Bar */
-.pro-theme .progress {
-  height: 10px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  overflow: hidden;
+.progress{
+    height:10px;
+    border-radius:20px;
+    background:#E5E7EB;
 }
 
-.pro-theme .progress-bar {
-  background: linear-gradient(90deg, #2563eb, #4f46e5) !important;
+.progress-bar{
+    background:#6BAF92 !important;
+}
+
+/* Headings */
+h3,h5{
+    color:#2F5D50;
 }

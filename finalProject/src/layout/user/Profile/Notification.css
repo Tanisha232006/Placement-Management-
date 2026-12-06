@@ -1,56 +1,50 @@
-.pro-theme .notification-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-right: 10px;
+.notification-wrapper{
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
 }
 
-.pro-theme .notification-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: #ffffff;
+.notification-link{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
 }
 
-.pro-theme .notification-icon {
-  font-size: 24px;
-  cursor: pointer;
-  color: #f8fafc !important;
-  transition: color 0.2s ease, transform 0.2s ease;
+.notification-icon{
+    font-size: 30px;
+    cursor: pointer;
+   
 }
 
-.pro-theme .notification-icon:hover {
-  color: #93c5fd !important;
-  transform: scale(1.06);
+
+.notification-badge{
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    min-width: 20px;
+    height: 20px;
+    background: #ff3b30;
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+}
+.profile-icon{
+    font-size: 34px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.pro-theme .notification-badge {
-  position: absolute;
-  top: -8px;
-  right: -10px;
-  min-width: 19px;
-  height: 19px;
-  background: #ef4444;
-  color: #ffffff;
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 2px solid #0f172a;
-}
-
-.pro-theme .profile-icon {
-  font-size: 32px;
-  color: #ffffff;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.pro-theme .profile-icon:hover {
-  color: #93c5fd;
-  transform: scale(1.05);
+.profile-icon:hover{
+    color: #28a745;
+    transform: scale(1.05);
 }

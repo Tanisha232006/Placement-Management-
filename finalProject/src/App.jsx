@@ -54,7 +54,7 @@ import ManageResults from "./components/company/results/ManageResults";
 import ContactAdmin from "./components/company/ContactAdmin";
 import AddJobs from "./components/company/AddJob";
 import CompanyManageJobs from "./components/company/CompanyManageJobs";
-
+import ForgotPassword from "./components/user/ForgotPassword";
 function App() {
   return (
     <>
@@ -80,8 +80,9 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/view-jobs" element={<ViewJobs />} />
+<Route path="/login" element={<Login />} />
+<Route path="/forgot-password" element={<ForgotPassword />} />
+<Route path="/view-jobs" element={<ViewJobs />} />
             <Route path="/jobs/category/:id" element={<ViewJobs />} />
             <Route path="/view-category" element={<ViewCategory />} />
             <Route path="/saved-jobs" element={<SavedJobs />} />
@@ -94,6 +95,7 @@ function App() {
             <Route path="/editprofile" element={<EditProfile />} />
             <Route path="/notifications" element={<Notification />} />
             <Route path="/stats" element={<Stats />} />
+           
           </Route>
 
           {/* Standalone Printable / Template Selector Routes */}
@@ -123,6 +125,7 @@ function App() {
             <Route path="/company/manageresults" element={<ManageResults />} />
             <Route path="/company/contactadmin" element={<ContactAdmin />} />
             <Route path="/company/view-category" element={<ViewCategory />} />
+           
           </Route>
         </Routes>
       </BrowserRouter>

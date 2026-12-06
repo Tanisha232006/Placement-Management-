@@ -60,7 +60,11 @@ function UploadResume() {
                 return;
             }
 
+<<<<<<< Updated upstream
             console.log("Uploaded Resume URL:", resumeUrl);
+=======
+                <div className="card-header  text-white text-center py-4">
+>>>>>>> Stashed changes
 
             const result = await ResumeServices.SaveResume(
                 user,
@@ -68,10 +72,20 @@ function UploadResume() {
                 resume.name
             );
 
+<<<<<<< Updated upstream
             if (result === 1) {
                 toast.success("Resume Uploaded Successfully");
 
                 setResume(null);
+=======
+                  <h3 className="mb-0">
+                    Upload Your Resume
+                  </h3>
+
+                  <small className="text-black">
+                    PDF, DOC or DOCX files are accepted
+                  </small>
+>>>>>>> Stashed changes
 
                 if (fileInputRef.current) {
                     fileInputRef.current.value = "";
@@ -118,13 +132,68 @@ function UploadResume() {
 
                                 <span className="mx-2 slash">/</span>
 
+<<<<<<< Updated upstream
                                 <span className="text-white">
                                     <strong>Upload Resume</strong>
                                 </span>
                             </div>
+=======
+                  {resume && (
+
+                    <div className="card border-success mb-4">
+
+                      <div className="card-body">
+
+                        <h5 className="text-success">
+                          Selected File
+                        </h5>
+
+                        <p className="mb-1">
+                          <strong>Name :</strong> {resume.name}
+                        </p>
+
+                        <p className="mb-1">
+                          <strong>Type :</strong> {resume.type}
+                        </p>
+
+                        <p className="mb-0">
+                          <strong>Size :</strong>{" "}
+                          {(resume.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
+
+                      </div>
+>>>>>>> Stashed changes
 
                         </div>
                     </div>
+<<<<<<< Updated upstream
+=======
+
+                  )}
+
+                  <button
+                    className="btn btn-success btn-lg btn-block"
+                    disabled={loading}
+                    onClick={handleUpload}
+                  >
+                    {loading ? (
+                      <>
+                        <span
+                          className="spinner-border spinner-border-sm mr-2"
+                          role="status"
+                        ></span>
+
+                        Uploading...
+                      </>
+                    ) : (
+                      <>
+                        <i className="fas fa-cloud-upload-alt mr-2"></i>
+                        Upload Resume
+                      </>
+                    )}
+                  </button>
+
+>>>>>>> Stashed changes
                 </div>
             </section>
 

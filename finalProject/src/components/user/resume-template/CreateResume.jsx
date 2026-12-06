@@ -123,6 +123,7 @@ function CreateResume() {
         </div>
     );
 
+<<<<<<< Updated upstream
     return (
         <>
             {/* Hero Section */}
@@ -134,6 +135,228 @@ function CreateResume() {
                 }}
                 id="home-section"
             >
+=======
+            </div>
+        {/* Education */}
+          <h3 className="text-black my-4 border-bottom pb-2">
+           <strong>3. Education</strong> 
+          </h3>
+          <div className="form-group ">
+            <label htmlFor="company-name">Degree</label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-name"
+              placeholder="e.g. Bachelor of Computer Application"
+              value={degree}
+              onChange={(e)=>{
+               setdegree(e.target.value)
+              }}
+            />
+            
+          </div>
+          <div className="form-group">
+            <label htmlFor="company-tagline">College Name</label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-tagline"
+              placeholder="Enter Your College Name"
+              value={collegeName}
+              onChange={(e)=>{
+               setcollegeName(e.target.value)
+              }}
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="job-description">
+              University Name
+            </label>
+           <input
+              type="text"
+              className="form-control"
+              id="company-tagline"
+              placeholder="Enter Your University Name"
+              value={uniName}
+              onChange={(e)=>{
+               setuniName(e.target.value)
+              }}
+            />
+          </div>
+          <div className="form-group">
+            <div className="d-flex">
+                <div  > <label htmlFor="company-website">Passing Year</label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website"
+              placeholder="e.g. 2028"
+              value={passingYear}
+              onChange={(e)=>{
+               setpassingYear(e.target.value)
+              }}
+            /></div>
+           <div className="mx-5"> <label htmlFor="company-website">CGPA/Percentage</label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website"
+              placeholder="e.g. 8.5 CGPA or 85%"
+              value={cgpa}
+              onChange={(e)=>{
+               setcgpa(e.target.value)
+              }}
+            /></div>
+           
+          </div>
+          <h3 className="text-black my-4 border-bottom pb-2">
+           <strong>4. Skills</strong> 
+          </h3>
+           <label htmlFor="company-website">Technical Skills</label>
+            <textarea className=" form-control " rows={8} cols={110} placeholder="Write your Technical Skills..."
+            value={skills}
+              onChange={(e)=>{
+               setskills(e.target.value)
+              }} ></textarea>
+           
+          </div>
+          <h3 className="text-black my-4 border-bottom pb-2">
+           <strong>5. Projects</strong> 
+          </h3>
+          
+          <div className="form-group">
+            <label htmlFor="company-website-fb">
+              Project Title
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website-fb"
+              placeholder="Write project title"
+               value={projectTitle}
+              onChange={(e)=>{
+               setprojectTitle(e.target.value)
+              }}
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="company-website-tw">
+              Project Description
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website-tw"
+              placeholder="Write about your project"
+               value={projectDescription}
+              onChange={(e)=>{
+               setprojectDescription(e.target.value)
+              }}
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="company-website-tw">
+              Technologies Used
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website-tw"
+              placeholder="e.g. React,Javascript,HTML etc"
+               value={projectTechnologies}
+              onChange={(e)=>{
+               setprojectTechnologies(e.target.value)
+              }}
+            />
+          </div>
+         
+          <button className="btn btn-success" >+ Add Project</button>
+
+ <h3 className="text-black my-4  pb-2">
+         
+           <strong>6. Experience</strong>  </h3>
+           <textarea  className=" form-control " rows={8} cols={110} placeholder="Describe your work Experience or write Fresher " 
+           value={experience}
+              onChange={(e)=>{
+               setexperience(e.target.value)
+              }} ></textarea>
+ <h3 className="text-black my-4  pb-2">
+         
+           <strong>7. Certifications</strong>  </h3>
+           <label htmlFor="company-website-tw">
+             
+            </label>
+ <textarea  className=" form-control " rows={8} cols={110} placeholder="Write about your certifications " 
+           value={certifications}
+              onChange={(e)=>{
+               setcertifications(e.target.value)
+              }}></textarea>
+              
+             
+             
+            
+       
+<h3 className="text-black my-4  pb-2">
+         
+           <strong>8. Achievements</strong>  </h3>
+           <textarea  className=" form-control mb-3 " rows={8} cols={110} placeholder="write about your achievements  " 
+            value={achievements}
+              onChange={(e)=>{
+               setachievements(e.target.value)
+              }}></textarea>
+    <div className="form-group">
+      <h3> <strong>9. Additional Information</strong>  </h3>
+       <label htmlFor="company-website-tw">
+             Languages Known
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website-tw"
+              placeholder="eg. Hindi,English,French etc"
+               value={languages}
+              onChange={(e)=>{
+               setlanguages(e.target.value)
+              }}
+            />
+        <label htmlFor="company-website-tw">
+             Hobbies
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="company-website-tw"
+              placeholder="eg. Book Reading,Playing etc"
+               value={hobbies}
+              onChange={(e)=>{
+               sethobbies(e.target.value)
+              }}
+            />
+            </div>
+             <div className="row align-items-center mb-5">
+      <div className="col-lg-4 ml-auto">
+        <div className="row">
+          {/* <div className="col-6">
+            <Link to="previewresume" className="btn btn-block btn-light btn-md">
+              <span className="icon-open_in_new mr-2" />
+              Preview
+           </Link>
+          </div> */}
+          <div className="col-6">
+            <button className="btn btn-success">
+              Create resume
+           </button>
+          </div>
+        </div>
+      </div>
+    </div>
+        </form>
+      </div>
+    </div>
+   
+  </div>
+</section>
+>>>>>>> Stashed changes
 
                 <div className="container">
                     <div className="row">
@@ -394,5 +617,9 @@ function CreateResume() {
         </>
     );
 }
+<<<<<<< Updated upstream
 
 export default CreateResume;
+=======
+export default CreateResume
+>>>>>>> Stashed changes

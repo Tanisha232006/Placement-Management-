@@ -93,7 +93,7 @@ function Register() {
   if (load) {
     return (
       <div className="d-flex justify-content-center align-items-center vh-100">
-        <PacmanLoader color="#2563eb" />
+        <PacmanLoader color="#8DB600" />
       </div>
     );
   }
@@ -174,7 +174,7 @@ function Register() {
           <div className={`register-wrapper ${student ? "" : "active"}`}>
             {/* Student Form */}
             <div className="register-form student-form">
-              <form className="p-4 p-md-5 border rounded bg-white shadow-sm" onSubmit={HandleForm}>
+              <form className="p-4 border rounded bg-white" onSubmit={HandleForm}>
                 <h2 className="mb-4">Register as Student</h2>
 
                 <input
@@ -221,7 +221,7 @@ function Register() {
 
             {/* Company Form */}
             <div className="register-form company-form">
-              <form className="p-4 p-md-5 border rounded bg-white shadow-sm" onSubmit={HandleForm}>
+              <form className="p-4 border rounded bg-white" onSubmit={HandleForm}>
                 <h2 className="mb-4">Register as Company</h2>
                 <input
                   className="form-control mb-3"

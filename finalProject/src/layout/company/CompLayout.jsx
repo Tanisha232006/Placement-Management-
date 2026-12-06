@@ -4,7 +4,6 @@ import ComHeader from "./ComHeader";
 import ComFooter from "./ComFooter";
 import AuthServices from "../../services/AuthServices";
 import { toast } from "react-toastify";
-import "../../styles/professional-theme.css";
 
 function CompLayout() {
   const userType = AuthServices.getUserType();
@@ -23,11 +22,11 @@ function CompLayout() {
   }
 
   return (
-    <div className="pro-theme pro-theme-company">
+    <>
       <ComHeader />
       <Outlet />
       <ComFooter />
-    </div>
+    </>
   );
 }
 

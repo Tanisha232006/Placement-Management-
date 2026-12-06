@@ -1,6 +1,6 @@
 import { signOut } from "firebase/auth";
 import { auth } from "../Firebase";
-
+import { getAuth, sendPasswordResetEmail } from "firebase/auth";
 class AuthServices {
   setData(data, uid) {
     if (data?.FullName) {
@@ -53,6 +53,13 @@ class AuthServices {
       console.log(err);
     }
   }
+  async forgotPassword(email) {
+    const auth = getAuth();
+
+    await sendPasswordResetEmail(auth, email.trim());
+
+    return 1;
+}
 }
 
 export default new AuthServices();

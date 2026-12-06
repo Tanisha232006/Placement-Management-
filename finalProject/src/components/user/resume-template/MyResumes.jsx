@@ -40,6 +40,7 @@ function MyResumes() {
         }
     };
 
+<<<<<<< Updated upstream
     useEffect(() => {
         loadResumes();
     }, []);
@@ -124,6 +125,21 @@ function MyResumes() {
                                 <span className="text-white">
                                     <strong>My Resumes</strong>
                                 </span>
+=======
+      <section className="site-section bg-light">
+        <div className="container">
+          <div className="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <h3 className="mb-2">Manage Your Resumes</h3>
+            <div className="d-flex gap-2">
+              <Link to="/uploadresume" className="btn btn-success mr-2">
+                <FaUpload className="mr-1" /> Upload Resume PDF
+              </Link>
+              <Link to="/createresume" className="btn btn-primary">
+                <FaPlus className="mr-1" /> Build New Resume
+              </Link>
+            </div>
+          </div>
+>>>>>>> Stashed changes
 
                             </div>
                         </div>

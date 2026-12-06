@@ -41,11 +41,11 @@ function ComHeader() {
       <header className="site-navbar mt-3">
         <div className="container-fluid">
           <div className="row align-items-center">
-            <div className="site-logo">
+            <div className="site-logo col-6">
               <Link to="/company">Company Portal</Link>
             </div>
-            <nav className="site-navigation">
-              <ul className="site-menu js-clone-nav d-none d-lg-flex ml-0 pl-0">
+            <nav className="mx-auto site-navigation">
+              <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
                 <li>
                   <Link to="/company" className="nav-link active">
                     Dashboard
@@ -81,18 +81,18 @@ function ComHeader() {
                 </li>
               </ul>
             </nav>
-            <div className="right-cta-menu text-right d-flex align-items-center">
-              <div className="ml-auto d-flex align-items-center">
-                <Link to="/company/contactadmin" className="btn btn-primary">
+            <div className="right-cta-menu text-right d-flex aligin-items-center col-6">
+              <div className="ml-auto d-flex">
+                <Link to="/company/contactadmin" className="btn btn-success mx-2">
                   Contact Admin
                 </Link>
 
                 {isLogin ? (
-                  <button onClick={logout} className="btn btn-outline-white border-width-2">
+                  <button onClick={logout} className="nav-link btn btn-outline-white border-width-2">
                     Logout
                   </button>
                 ) : (
-                  <Link to="/login" className="btn btn-outline-white border-width-2">
+                  <Link to="/login" className="nav-link">
                     Login
                   </Link>
                 )}

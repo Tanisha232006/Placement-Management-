@@ -1,64 +1,57 @@
-.pro-theme .Cate-section {
-  background: #f8fafc;
-  padding: 64px 0;
+.Cate-section {
+  background: #f8f9fa;
+  padding: 60px 0;
 }
 
-.pro-theme .Cate-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+.Cate-card {
+  border: none;
+  border-radius: 15px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   cursor: pointer;
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
-.pro-theme .Cate-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px -10px rgba(15, 23, 42, 0.14);
-  border-color: #bfdbfe;
+.Cate-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
 }
 
-.pro-theme .Cate-img {
+.Cate-img {
   height: 190px;
   width: 100%;
   object-fit: cover;
-  transition: 0.4s ease;
+  transition: 0.5s;
 }
 
-.pro-theme .Cate-card:hover .Cate-img {
-  transform: scale(1.06);
+.Cate-card:hover .Cate-img {
+  transform: scale(1.1);
 }
 
-.pro-theme .Cate-card h5 {
-  transition: 0.25s ease;
+.Cate-card h5 {
+  transition: 0.3s;
   font-weight: 700;
-  color: #0f172a;
 }
 
-.pro-theme .Cate-card:hover h5 {
-  color: #2563eb;
+.Cate-card:hover h5 {
+  color: #0d6efd;
 }
 
-.pro-theme .Cate-card p {
+.Cate-card p {
   font-size: 14px;
-  color: #64748b;
+  color: #6c757d;
 }
 
-.pro-theme .Cate-btn {
-  border-radius: 10px;
-  transition: 0.25s ease;
+.Cate-btn {
+  border-radius: 30px;
+  transition: 0.3s;
 }
 
-.pro-theme .Cate-card:hover .Cate-btn {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #ffffff;
+.Cate-card:hover .Cate-btn {
+  background: #0d6efd;
+  color: #fff;
 }
 
-.pro-theme .page-link {
-  border-radius: 10px;
-  margin: 0 4px;
-  color: #1e293b;
-  border-color: #e2e8f0;
+.page-link {
+  border-radius: 50%;
+  margin: 0 5px;
 }
