@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Student & Public Career Portal Theme (Indigo & Sky Slate)
+   Scoped to .student-portal so Admin & Company portals remain independent.
+   ========================================================================== */
+
+.student-portal {
+  --student-primary: #4f46e5;
+  --student-primary-hover: #4338ca;
+  --student-accent: #0ea5e9;
+  --student-navy: #0f172a;
+  --student-indigo-dark: #1e1b4b;
+  --student-bg: #f8fafc;
+  --student-surface: #ffffff;
+  --student-border: #e2e8f0;
+  --student-text: #0f172a;
+  --student-muted: #64748b;
+
+  background-color: var(--student-bg);
+  color: #334155;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Hero Header Photo & Overlay ---------- */
+.student-portal .section-hero.bg-image,
+.student-portal .bg-image.overlay,
+.student-portal .bg-image.overlay-2 {
+  background-image: url("/images/student-hero.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.student-portal .section-hero.overlay::before,
+.student-portal .bg-image.overlay::before,
+.student-portal .bg-image.overlay-2::before {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.84) 0%,
+    rgba(30, 27, 75, 0.74) 55%,
+    rgba(14, 116, 144, 0.58) 100%
+  ) !important;
+}
+
+.student-portal .custom-breadcrumbs a {
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+.student-portal .custom-breadcrumbs a:hover {
+  color: #7dd3fc !important;
+}
+
+/* ---------- Navbar ---------- */
+.student-portal .site-navbar .site-logo a {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-portal .site-navbar .site-menu > li > a {
+  color: rgba(248, 250, 252, 0.82) !important;
+  font-weight: 500;
+}
+
+.student-portal .site-navbar .site-menu > li > a:hover,
+.student-portal .site-navbar .site-menu > li > a.active {
+  color: #ffffff !important;
+}
+
+.student-portal .site-navbar .site-menu .has-children .dropdown {
+  border-top: 3px solid var(--student-primary) !important;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+
+.student-portal .site-navbar .site-menu .has-children .dropdown a:hover,
+.student-portal .site-navbar .site-menu .has-children .dropdown a.active {
+  color: var(--student-primary) !important;
+  background: #eef2ff !important;
+}
+
+/* ---------- Buttons, Links & Controls ---------- */
+.student-portal a {
+  color: var(--student-primary);
+}
+
+.student-portal a:hover {
+  color: var(--student-primary-hover);
+}
+
+.student-portal .btn-primary {
+  background-color: var(--student-primary) !important;
+  border-color: var(--student-primary) !important;
+  color: #ffffff !important;
+  border-radius: 9px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+}
+
+.student-portal .btn-primary:hover,
+.student-portal .btn-primary:focus {
+  background-color: var(--student-primary-hover) !important;
+  border-color: var(--student-primary-hover) !important;
+}
+
+.student-portal .btn-outline-primary {
+  color: var(--student-primary) !important;
+  border-color: var(--student-primary) !important;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.student-portal .btn-outline-primary:hover {
+  background-color: var(--student-primary) !important;
+  color: #ffffff !important;
+}
+
+.student-portal .text-primary {
+  color: var(--student-primary) !important;
+}
+
+.student-portal .badge-primary {
+  background-color: var(--student-primary) !important;
+}
+
+.student-portal .form-control:focus,
+.student-portal .form-control:active,
+.student-portal .form-select:focus {
+  border-color: var(--student-primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+.student-portal .card {
+  border-radius: 14px;
+  border: 1px solid var(--student-border);
+}
+
+/* ---------- Pagination & Accordions ---------- */
+.student-portal .custom-pagination a.active,
+.student-portal .custom-pagination a:hover,
+.student-portal .page-item.active .page-link {
+  background-color: var(--student-primary) !important;
+  border-color: var(--student-primary) !important;
+  color: #ffffff !important;
+}
+
+.student-portal .page-link {
+  color: var(--student-primary);
+}
+
+.student-portal .block__76208 .accordion-item .heading > a[aria-expanded="true"]:before {
+  background: var(--student-primary) !important;
+  border-color: var(--student-primary) !important;
+}
+
+/* ---------- Footer ---------- */
+.student-portal .site-footer.student-footer {
+  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%) !important;
+  color: #94a3b8;
+  padding: 4.5rem 0 2.5rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.student-portal .student-footer h3 {
+  color: #f8fafc !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.student-portal .student-footer ul li {
+  margin-bottom: 10px;
+}
+
+.student-portal .student-footer ul li a {
+  color: #94a3b8 !important;
+  font-size: 14px;
+  transition: color 0.18s ease, padding-left 0.18s ease;
+}
+
+.student-portal .student-footer ul li a:hover {
+  color: #38bdf8 !important;
+  text-decoration: none;
+  padding-left: 4px;
+}
+
+.student-portal .student-footer .footer-social a {
+  background: rgba(79, 70, 229, 0.2) !important;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #e0e7ff !important;
+  transition: all 0.2s ease;
+}
+
+.student-portal .student-footer .footer-social a:hover {
+  background: var(--student-primary) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.student-portal .student-footer .scroll-top {
+  background: var(--student-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+}
+
+.student-portal .student-footer .copyright {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding-top: 22px;
+  margin-top: 10px;
+  color: #64748b;
+}

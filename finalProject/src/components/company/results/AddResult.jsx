@@ -276,7 +276,7 @@ text:"Something went wrong."
 
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/company-hero.jpg")' }}
       >
         <div className="container py-5">
           <div className="row">

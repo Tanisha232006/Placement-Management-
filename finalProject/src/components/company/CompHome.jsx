@@ -23,45 +23,53 @@ function CompHome() {
   });
   const [recentApps, setRecentApps] = useState([]);
 
-  const loadDashboard = async () => {
-    setLoading(true);
-    try {
-      const [jobs, apps, results] = await Promise.all([
-        AddJobService.getByCompany(),
-        ApplicationService.getCompanyApplications(),
-        ResultService.getCompanyResults(),
-      ]);
+  const fetchCompanyMetrics = async () => {
+    const [jobs, apps, results] = await Promise.all([
+      AddJobService.getByCompany(),
+      ApplicationService.getCompanyApplications(),
+      ResultService.getCompanyResults(),
+    ]);
 
-      setStats({
+    return {
+      stats: {
         jobs: jobs.length,
         applications: apps.length,
         interviews: apps.filter((a) => a.status === "Accepted").length,
         selected: results.filter((r) => r.result === "Selected").length,
-      });
-      setRecentApps(apps.slice(0, 5));
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
+      },
+      recentApps: apps.slice(0, 5),
+    };
   };
 
   useEffect(() => {
-    loadDashboard();
+    let active = true;
+    fetchCompanyMetrics()
+      .then((data) => {
+        if (!active) return;
+        setStats(data.stats);
+        setRecentApps(data.recentApps);
+      })
+      .catch((err) => console.log(err))
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const cards = [
-    { label: "Jobs Posted", value: stats.jobs, icon: <FaBriefcase />, color: "#0d6efd", bg: "#e8f0ff", link: "/company/managejobs" },
-    { label: "Total Applications", value: stats.applications, icon: <FaUsers />, color: "#fd7e14", bg: "#fff2e6", link: "/company/viewapplication" },
-    { label: "Interviews Scheduled", value: stats.interviews, icon: <FaCalendarCheck />, color: "#198754", bg: "#e8f8ee", link: "/company/viewapplication" },
-    { label: "Candidates Selected", value: stats.selected, icon: <FaAward />, color: "#6f42c1", bg: "#f3ecff", link: "/company/manageresults" },
+    { label: "Jobs Posted", value: stats.jobs, icon: <FaBriefcase />, color: "#0d9488", bg: "#f0fdfa", link: "/company/managejobs" },
+    { label: "Total Applications", value: stats.applications, icon: <FaUsers />, color: "#0284c7", bg: "#e0f2fe", link: "/company/viewapplication" },
+    { label: "Interviews Scheduled", value: stats.interviews, icon: <FaCalendarCheck />, color: "#059669", bg: "#ecfdf5", link: "/company/viewapplication" },
+    { label: "Candidates Selected", value: stats.selected, icon: <FaAward />, color: "#7c3aed", bg: "#f5f3ff", link: "/company/manageresults" },
   ];
 
   return (
     <>
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/company-hero.jpg")' }}
         id="home-section"
       >
         <div className="container">
@@ -71,7 +79,7 @@ function CompHome() {
                 Welcome,{" "}
                 <span
                   style={{
-                    background: "linear-gradient(to right, #11998e, #38ef7d)",
+                    background: "linear-gradient(to right, #2dd4bf, #38bdf8)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     fontWeight: "bold",

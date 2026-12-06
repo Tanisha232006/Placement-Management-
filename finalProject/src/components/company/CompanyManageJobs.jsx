@@ -26,7 +26,22 @@ function CompanyManageJobs() {
   };
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    Promise.all([AddJobService.getByCompany(), CategoryServices.All()]).then(
+      ([jobList, catList]) => {
+        if (!active) return;
+        const map = {};
+        (catList || []).forEach((c) => {
+          map[c.id] = c.CategoryName;
+        });
+        setCategories(map);
+        setJobs(jobList || []);
+        setLoading(false);
+      }
+    );
+    return () => {
+      active = false;
+    };
   }, []);
 
   const toggleStatus = async (job) => {
@@ -105,7 +120,7 @@ function CompanyManageJobs() {
     <>
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/company-hero.jpg")' }}
         id="home-section"
       >
         <div className="container">
