@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Company Recruiter Portal Theme (Executive Emerald-Teal & Charcoal Slate)
+   Scoped to .company-portal so Student & Admin portals remain independent.
+   ========================================================================== */
+
+.company-portal {
+  --comp-primary: #0d9488;
+  --comp-primary-hover: #0f766e;
+  --comp-accent: #14b8a6;
+  --comp-dark: #0f172a;
+  --comp-header-bg: #0b1324;
+  --comp-bg: #f1f5f9;
+  --comp-surface: #ffffff;
+  --comp-border: #e2e8f0;
+  --comp-text: #0f172a;
+  --comp-muted: #64748b;
+
+  background-color: var(--comp-bg);
+  color: var(--comp-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- Dedicated Sticky Company Top Navbar ---------- */
+.company-topbar {
+  background: linear-gradient(90deg, #0b1324 0%, #0f292e 100%);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.22);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+}
+
+.company-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.company-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  flex-shrink: 0;
+}
+
+.company-brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+}
+
+.company-brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.company-brand-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2dd4bf;
+}
+
+.company-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.company-nav-item {
+  position: relative;
+}
+
+.company-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: #cbd5e1 !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.company-nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.company-nav-link.is-active {
+  color: #ffffff !important;
+  background: rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  font-weight: 600;
+}
+
+.company-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 195px;
+  background: #ffffff;
+  border: 1px solid var(--comp-border);
+  border-top: 3px solid var(--comp-primary);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  padding: 6px;
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.18s ease;
+  z-index: 1050;
+}
+
+.company-nav-item:hover .company-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.company-dropdown-menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: #334155 !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.company-dropdown-menu a:hover {
+  background: #f0fdfa;
+  color: var(--comp-primary-hover) !important;
+}
+
+.company-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.company-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: #99f6e4;
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-btn-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: var(--comp-primary);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease;
+}
+
+.company-btn-contact:hover {
+  background: var(--comp-primary-hover);
+}
+
+.company-btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(239, 68, 68, 0.14);
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.company-btn-logout:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.company-mobile-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.company-mobile-drawer {
+  display: none;
+  background: #0f172a;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 12px 16px 16px;
+}
+
+.company-mobile-drawer.is-open {
+  display: block;
+}
+
+.company-mobile-drawer a,
+.company-mobile-drawer button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  text-align: left;
+}
+
+.company-mobile-drawer a:hover,
+.company-mobile-drawer a.is-active {
+  background: rgba(20, 184, 166, 0.18);
+  color: #ffffff;
+}
+
+@media (max-width: 1199.98px) {
+  .company-nav-links,
+  .company-topbar-actions {
+    display: none;
+  }
+  .company-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Company Header Banner & Photo ---------- */
+.company-portal .section-hero.inner-page {
+  padding-top: 4.5rem !important;
+  padding-bottom: 4rem !important;
+  min-height: 240px;
+}
+
+.company-portal .section-hero.bg-image {
+  background-image: url("/images/company-hero.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
+
+.company-portal .section-hero.overlay::before {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 19, 36, 0.86) 0%,
+    rgba(15, 118, 110, 0.72) 100%
+  ) !important;
+}
+
+.company-portal .custom-breadcrumbs a {
+  color: #5eead4 !important;
+  font-weight: 600;
+}
+
+/* ---------- Workspace Surfaces, Cards, Tables & Buttons ---------- */
+.company-portal .site-section {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.company-portal .card {
+  background: var(--comp-surface);
+  border: 1px solid var(--comp-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+}
+
+.company-portal .card-header.bg-success {
+  background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+  border-bottom: none;
+  border-top-left-radius: 14px !important;
+  border-top-right-radius: 14px !important;
+}
+
+.company-portal .btn-primary {
+  background-color: var(--comp-primary) !important;
+  border-color: var(--comp-primary) !important;
+  color: #ffffff !important;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.company-portal .btn-primary:hover {
+  background-color: var(--comp-primary-hover) !important;
+  border-color: var(--comp-primary-hover) !important;
+}
+
+.company-portal .btn-outline-primary {
+  color: var(--comp-primary) !important;
+  border-color: var(--comp-primary) !important;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.company-portal .btn-outline-primary:hover {
+  background-color: var(--comp-primary) !important;
+  color: #ffffff !important;
+}
+
+.company-portal .btn-success {
+  background-color: #059669 !important;
+  border-color: #059669 !important;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.company-portal .btn-success:hover {
+  background-color: #047857 !important;
+  border-color: #047857 !important;
+}
+
+.company-portal .form-control:focus,
+.company-portal .form-select:focus {
+  border-color: var(--comp-primary) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16) !important;
+}
+
+.company-portal .table thead th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--comp-border);
+}
+
+.company-portal .table-success th {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+
+/* ---------- Company Footer ---------- */
+.company-footer {
+  margin-top: auto;
+  background: #0b1324;
+  color: #94a3b8;
+  border-top: 1px solid rgba(20, 184, 166, 0.2);
+  padding: 20px 0;
+  font-size: 13px;
+}
+
+.company-footer a {
+  color: #cbd5e1 !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.company-footer a:hover {
+  color: #2dd4bf !important;
+}

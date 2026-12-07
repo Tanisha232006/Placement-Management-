@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthServices from "../../services/AuthServices";
 import Swal from "sweetalert2";
 import {
@@ -29,6 +29,7 @@ function Header() {
   const [profilePhoto, setProfilePhoto] = useState("");
 
   const nav = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const loadNotificationCount = async () => {
@@ -118,12 +119,14 @@ function Header() {
             <nav className="mx-auto site-navigation">
               <ul className="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
                 <li>
-                  <Link to="/" className="nav-link active">
+                  <Link to="/" className={`nav-link ${pathname === "/" ? "active" : ""}`}>
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about">About</Link>
+                  <Link to="/about" className={pathname === "/about" ? "active" : ""}>
+                    About
+                  </Link>
                 </li>
                 <li className="has-children">
                   <Link to="/view-jobs">Job Listings</Link>
@@ -227,7 +230,7 @@ function Header() {
                   {isLogin && (
                     <div className="notification-wrapper mx-4">
                       <Link to="/notifications" className="notification-link">
-                        <FaBell className="notification-icon" color="orange" />
+                        <FaBell className="notification-icon" color="#38bdf8" />
                         {notificationCount > 0 && (
                           <span className="notification-badge">{notificationCount}</span>
                         )}

@@ -1,9 +1,10 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import ComHeader from "./ComHeader";
 import ComFooter from "./ComFooter";
 import AuthServices from "../../services/AuthServices";
 import { toast } from "react-toastify";
+import "./CompanyTheme.css";
 
 function CompLayout() {
   const userType = AuthServices.getUserType();
@@ -22,11 +23,13 @@ function CompLayout() {
   }
 
   return (
-    <>
+    <div className="company-portal">
       <ComHeader />
-      <Outlet />
+      <main className="flex-grow-1">
+        <Outlet />
+      </main>
       <ComFooter />
-    </>
+    </div>
   );
 }
 

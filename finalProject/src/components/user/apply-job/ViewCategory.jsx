@@ -15,20 +15,19 @@ function ViewCategory() {
   const isLogin = AuthServices.getIsLogin();
   const userType = Number(AuthServices.getUserType());
 
-  const fetchData = async () => {
-    setLoad(true);
-    try {
-      let res = await CategoryServices.All();
-      setData((res || []).filter((c) => c.status !== false));
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoad(false);
-    }
-  };
-
   useEffect(() => {
-    fetchData();
+    let active = true;
+    CategoryServices.All()
+      .then((res) => {
+        if (active) setData((res || []).filter((c) => c.status !== false));
+      })
+      .catch((err) => console.log(err))
+      .finally(() => {
+        if (active) setLoad(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const filtered = Data.filter(
@@ -48,14 +47,18 @@ function ViewCategory() {
     <>
       <section
         className="section-hero overlay inner-page bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        style={{
+          backgroundImage: `url("${
+            userType === 2 ? "/images/company-hero.jpg" : "/images/student-hero.jpg"
+          }")`,
+        }}
       >
         <div className="container">
           <div className="row">
             <div className="col-md-7">
               <h1 className="text-white fw-bold">Job Categories</h1>
               <div className="custom-breadcrumbs">
-                <Link to="/">Home</Link>
+                <Link to={userType === 2 ? "/company" : "/"}>Home</Link>
                 <span className="mx-2">/</span>
                 <span className="text-white">
                   <strong>View Category</strong>

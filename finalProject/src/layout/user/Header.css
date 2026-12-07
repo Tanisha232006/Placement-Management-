@@ -1,123 +1,132 @@
 /* Profile Container */
-.profile-container{
-    position: relative;
+.profile-container {
+  position: relative;
 }
 
 /* Profile Icon */
-.profile-icon{
-    font-size: 30px;
-    color: #2E7D32;
-    cursor: pointer;
-    transition: 0.3s;
+.profile-icon {
+  font-size: 30px;
+  color: #e0e7ff;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.profile-icon:hover{
-    color: #1B5E20;
-    transform: scale(1.08);
+.profile-icon:hover {
+  color: #38bdf8;
+  transform: scale(1.08);
 }
 
 /* Dropdown */
-.profile-dropdown{
-    position: absolute;
-    top: 50px;
-    right: 0;
-    width: 280px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.15);
-    overflow: hidden;
-    z-index: 9999;
-    animation: dropdown .25s ease;
+.profile-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  z-index: 9999;
+  animation: dropdown 0.22s ease;
 }
 
-@keyframes dropdown{
-    from{
-        opacity:0;
-        transform:translateY(-10px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Header */
-.profile-header{
-    padding:20px;
-    background:#E8F5E9;
-    border-bottom:1px solid #ddd;
+.profile-header {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.profile-header h5{
-    margin:0;
-    font-weight:700;
-    color:#1B5E20;
+.profile-header h5 {
+  margin: 0;
+  font-weight: 700;
+  color: #1e1b4b;
 }
 
-.profile-header p{
-    margin-top:5px;
-    color:#666;
-    font-size:14px;
+.profile-header p {
+  margin-top: 5px;
+  margin-bottom: 0;
+  color: #475569;
+  font-size: 13.5px;
 }
 
 /* Menu */
-.profile-menu{
-    list-style:none;
-    margin:0;
-    padding:0;
+.profile-menu {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
 }
 
-.profile-menu li{
-    display:flex;
-    align-items:center;
-    gap:15px;
-    padding:15px 20px;
-    cursor:pointer;
-    font-size:15px;
-    color:#444;
-    transition:.3s;
+.profile-menu li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14.5px;
+  color: #334155;
+  transition: 0.2s;
 }
 
-.profile-menu li svg{
-    font-size:18px;
-    color:#43A047;
+.profile-menu li a {
+  color: inherit !important;
+  text-decoration: none;
+  flex: 1;
 }
 
-.profile-menu li:hover{
-    background:#F1F8F4;
-    color:#2E7D32;
+.profile-menu li svg {
+  font-size: 17px;
+  color: #4f46e5;
 }
 
-.profile-divider{
-    height:1px;
-    background:#ececec;
+.profile-menu li:hover {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.profile-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 4px 0;
 }
 
 /* Logout */
-.logout{
-    color:#d32f2f !important;
+.logout {
+  color: #dc2626 !important;
 }
 
-.logout svg{
-    color:#d32f2f !important;
+.logout svg {
+  color: #dc2626 !important;
 }
 
-.logout:hover{
-    background:#fdeaea !important;
+.logout:hover {
+  background: #fef2f2 !important;
 }
 
 .student-profile-photo {
-  width: 45px;
-  height: 45px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #ffffff;
+  border: 2px solid #818cf8;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .student-profile-photo:hover {
-  border-color: #90ee90;
-  box-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
   transform: scale(1.05);
 }

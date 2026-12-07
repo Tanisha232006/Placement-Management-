@@ -1,105 +1,96 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
-function Footer(){
-    return(
-<>
-<footer className="site-footer">
-      <Link to="#top" className="smoothscroll scroll-top">
+function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer student-footer">
+      <a href="#top" className="smoothscroll scroll-top" aria-label="Scroll to top">
         <span className="icon-keyboard_arrow_up" />
-      </Link>
+      </a>
       <div className="container">
-        <div className="row mb-5">
+        <div className="row mb-4">
           <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <h3>Search Trending</h3>
+            <h3>Opportunities</h3>
             <ul className="list-unstyled">
               <li>
-                <Link to="#">Web Design</Link>
+                <Link to="/view-jobs">Browse All Jobs</Link>
               </li>
               <li>
-                <Link to="#">Graphic Design</Link>
+                <Link to="/view-category">Job Categories</Link>
               </li>
               <li>
-                <Link to="#">Web Developers</Link>
+                <Link to="/saved-jobs">Saved Jobs</Link>
               </li>
               <li>
-                <Link to="#">Python</Link>
-              </li>
-              <li>
-                <Link to="#">HTML5</Link>
-              </li>
-              <li>
-                <Link to="#">CSS3</Link>
+                <Link to="/results">Placement Results</Link>
               </li>
             </ul>
           </div>
           <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <h3>Company</h3>
+            <h3>Career Tools</h3>
             <ul className="list-unstyled">
               <li>
-                <Link to="#">About Us</Link>
+                <Link to="/createresume">Resume Builder</Link>
               </li>
               <li>
-                <Link to="#">Career</Link>
+                <Link to="/uploadresume">Upload Resume</Link>
               </li>
               <li>
-                <Link to="#">Blog</Link>
+                <Link to="/my-resumes">My Resumes</Link>
               </li>
               <li>
-                <Link to="#">Resources</Link>
+                <Link to="/myapplications">My Applications</Link>
               </li>
             </ul>
           </div>
           <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <h3>Support</h3>
+            <h3>Platform</h3>
             <ul className="list-unstyled">
               <li>
-                <Link to="#">Support</Link>
+                <Link to="/about">About Campus Portal</Link>
               </li>
               <li>
-                <Link to="#">Privacy</Link>
+                <Link to="/faq">FAQs</Link>
               </li>
               <li>
-                <Link to="#">Terms of Service</Link>
+                <Link to="/contact">Contact Placement Cell</Link>
+              </li>
+              <li>
+                <Link to="/login">Portal Login</Link>
               </li>
             </ul>
           </div>
           <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <h3>Contact Us</h3>
+            <h3>Connect With Us</h3>
             <div className="footer-social">
-              <Link to="#">
+              <Link to="#" aria-label="Facebook">
                 <span className="icon-facebook" />
               </Link>
-              <Link to="#">
+              <Link to="#" aria-label="Twitter">
                 <span className="icon-twitter" />
               </Link>
-              <Link to="#">
+              <Link to="#" aria-label="Instagram">
                 <span className="icon-instagram" />
               </Link>
-              <Link to="#">
+              <Link to="#" aria-label="LinkedIn">
                 <span className="icon-linkedin" />
               </Link>
             </div>
           </div>
         </div>
+
         <div className="row text-center">
           <div className="col-12">
-            <p className="copyright">
+            <p className="copyright mb-0">
               <small>
-                {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
-                Copyright © All rights reserved | This website is made by{" "}
-                {/* <i className="icon-heart text-danger" aria-hidden="true" /> by{" "} */}
-                <Link to="https://colorlib.com" target="_blank">
-                  GT
-                </Link>
-                {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+                &copy; {year} JobBoard Placement Management System &middot; Student Career Portal
               </small>
             </p>
           </div>
         </div>
       </div>
     </footer>
-</>
-
-    )
+  );
 }
-export default Footer
+export default Footer;

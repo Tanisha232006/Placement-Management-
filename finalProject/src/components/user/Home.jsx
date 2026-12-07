@@ -15,13 +15,15 @@ function Home() {
   const isLogin = AuthServices.getIsLogin();
   const nav = useNavigate();
 
-  const loadLatestJobs = async () => {
-    const jobs = await AddJobService.Show();
-    setLatestJobs((jobs || []).filter((j) => j.status !== false).slice(0, 6));
-  };
-
   useEffect(() => {
-    loadLatestJobs();
+    let active = true;
+    AddJobService.Show().then((jobs) => {
+      if (!active) return;
+      setLatestJobs((jobs || []).filter((j) => j.status !== false).slice(0, 6));
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleSearch = (e) => {
@@ -38,7 +40,7 @@ function Home() {
       {/* HOME */}
       <section
         className="home-section section-hero overlay bg-image"
-        style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+        style={{ backgroundImage: 'url("/images/student-hero.jpg")' }}
         id="home-section"
       >
         <div className="container">
@@ -205,7 +207,7 @@ function Home() {
       {!isLogin && (
         <section
           className="py-5 bg-image overlay-primary fixed overlay"
-          style={{ backgroundImage: 'url("/images/hero_1.jpg")' }}
+          style={{ backgroundImage: 'url("/images/student-hero.jpg")' }}
         >
           <div className="container">
             <div className="row align-items-center">
