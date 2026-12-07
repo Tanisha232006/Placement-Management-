@@ -1,0 +1,151 @@
+
+/* Company Profile Card */
+
+.company-profile-card {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #d8eadb;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  margin-bottom: 25px;
+}
+
+/* Company Logo */
+
+.company-profile-img,
+.company-default-logo {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  border: 4px solid #d5edda;
+  margin: 0 auto 20px;
+  background: #f0faf2;
+}
+
+.company-profile-img {
+  object-fit: cover;
+}
+
+.company-default-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #28864c;
+  font-size: 55px;
+}
+
+/* Company Name */
+
+.company-profile-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #234c35;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.company-profile-card p {
+  font-size: 14px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Profile Completion */
+
+.company-profile-card .progress {
+  height: 9px;
+  border-radius: 20px;
+  background: #e5eee7;
+}
+
+.company-profile-card .progress-bar {
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* Information Cards */
+
+.company-profile-page .card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.company-profile-page .card-header {
+  background: #e8f5e9;
+  border-bottom: 1px solid #cde7d1;
+  padding: 16px 22px;
+}
+
+.company-profile-page .card-header h5 {
+  margin: 0;
+  font-weight: 600;
+  color: #287a43;
+  font-size: 18px;
+}
+
+.company-profile-page .card-body {
+  padding: 24px;
+}
+
+.company-profile-page .card-body strong {
+  color: #34443a;
+  font-size: 15px;
+}
+
+.company-profile-page .card-body strong svg {
+  color: #39965b;
+  margin-right: 6px;
+}
+
+.company-profile-page .card-body p {
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Edit Profile Button */
+
+.company-profile-page .btn-success {
+  background: #328c50;
+  border-color: #328c50;
+  border-radius: 8px;
+  padding: 11px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.company-profile-page .btn-success:hover {
+  background: #246d3c;
+  border-color: #246d3c;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .company-profile-card {
+    margin-bottom: 30px;
+  }
+
+  .company-profile-page .card-body {
+    padding: 18px;
+  }
+
+  .company-profile-img,
+  .company-default-logo {
+    width: 110px;
+    height: 110px;
+  }
+}
+.company-profile-card .company-profile-img {
+  width: 130px !important;
+  height: 130px !important;
+  max-width: 130px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #d5edda;
+  display: block;
+  margin: 0 auto 20px;
+}

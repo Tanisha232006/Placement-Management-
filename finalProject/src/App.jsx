@@ -55,6 +55,8 @@ import ContactAdmin from "./components/company/ContactAdmin";
 import AddJobs from "./components/company/AddJob";
 import CompanyManageJobs from "./components/company/CompanyManageJobs";
 import ForgotPassword from "./components/user/ForgotPassword";
+import CompanyProfile from "./layout/company/Profile/CompanyProfile";
+import EditCompanyProfile from "./layout/company/Profile/EditCompanyProfile";
 function App() {
   return (
     <>
@@ -125,8 +127,8 @@ function App() {
             <Route path="/company/manageresults" element={<ManageResults />} />
             <Route path="/company/contactadmin" element={<ContactAdmin />} />
             <Route path="/company/view-category" element={<ViewCategory />} />
-           
-          </Route>
+<Route path="editprofile" element={<EditCompanyProfile />} />
+<Route path="profile" element={<CompanyProfile />} />          </Route>
         </Routes>
       </BrowserRouter>
       <ToastContainer />

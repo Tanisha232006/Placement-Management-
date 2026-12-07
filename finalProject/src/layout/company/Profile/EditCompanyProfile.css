@@ -1,0 +1,167 @@
+
+/* Main Card */
+
+.edit-company-profile-card {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #d8eadb;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* Main Title */
+
+.company-edit-title {
+  color: #287a43;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Company Logo */
+
+.company-edit-logo,
+.company-no-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid #cde7d1;
+  margin: auto;
+  background: #edf8ef;
+}
+
+.company-edit-logo {
+  object-fit: cover;
+}
+
+.company-no-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #328c50;
+  font-size: 55px;
+}
+
+.company-logo-upload {
+  max-width: 400px;
+  margin: auto;
+}
+
+/* Section Cards */
+
+.company-edit-section {
+  background: #ffffff;
+  border: 1px solid #dceade;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Section Title */
+
+.company-edit-section-title {
+  background: #e8f5e9;
+  color: #287a43;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 25px;
+  border-left: 4px solid #328c50;
+}
+
+/* Labels */
+
+.edit-company-profile-card label {
+  display: block;
+  font-weight: 500;
+  color: #34443a;
+  margin-bottom: 8px;
+}
+
+/* Form Controls */
+
+.edit-company-profile-card .form-control {
+  border: 1px solid #d5e5d8;
+  border-radius: 7px;
+  padding: 11px 13px;
+  color: #334155;
+}
+
+.edit-company-profile-card input.form-control,
+.edit-company-profile-card select.form-control {
+  height: auto;
+  min-height: 45px;
+}
+
+.edit-company-profile-card .form-control:focus {
+  border-color: #328c50;
+  box-shadow: 0 0 0 3px rgba(50, 140, 80, 0.12);
+}
+
+.edit-company-profile-card input[readonly] {
+  background: #f1f5f2;
+  cursor: not-allowed;
+}
+
+.edit-company-profile-card textarea {
+  resize: vertical;
+}
+
+/* Save Button */
+
+.company-profile-save-btn {
+  width: 100%;
+  border: none;
+  background: #328c50;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.company-profile-save-btn:hover {
+  background: #246d3c;
+}
+
+.company-profile-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .edit-company-profile-card {
+    padding: 18px;
+  }
+
+  .company-edit-section {
+    padding: 15px;
+  }
+
+  .company-edit-title {
+    font-size: 23px;
+  }
+
+  .company-edit-logo,
+  .company-no-logo {
+    width: 110px;
+    height: 110px;
+  }
+}
+.edit-company-profile-card .company-edit-logo {
+  width: 130px !important;
+  height: 130px !important;
+  max-width: 130px !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #d5edda;
+  display: block;
+  margin: 0 auto;
+}
