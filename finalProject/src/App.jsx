@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-
+import "./Responsive.css";
 // User Components
 import Home from "./components/user/Home";
 import Userlayout from "./layout/user/Userlayout";
