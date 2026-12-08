@@ -84,7 +84,7 @@ function Footer() {
           <div className="col-12">
             <p className="copyright mb-0">
               <small>
-                &copy; {year} JobBoard Placement Management System &middot; Student Career Portal
+                &copy; {year} CampusConnect Placement Management System &middot; Student Career Portal
               </small>
             </p>
           </div>

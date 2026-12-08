@@ -3,7 +3,7 @@ function Admin_Footer() {
   return (
     <footer className="admin-footer">
       <div>
-        <strong>JobBoard Admin Console</strong> &middot; Placement Management System &copy; {year}
+        <strong>CampusConnect Admin Console</strong> &middot; Placement Management System &copy; {year}
       </div>
       <div className="d-flex align-items-center gap-2">
         <span className="admin-status-dot" />

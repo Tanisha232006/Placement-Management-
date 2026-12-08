@@ -85,7 +85,7 @@ function Login() {
             <div className="container">
               <div className="row d-flex justify-content-center">
                 <div className="col-lg-6">
-                  <h2 className="mb-4">Log In To JobBoard</h2>
+                  <h2 className="mb-4">Log In To CampusConnect</h2>
                   <form className="p-4 border rounded" onSubmit={handleForm}>
                     <div className="row form-group">
                       <div className="col-md-12 mb-3 mb-md-0">

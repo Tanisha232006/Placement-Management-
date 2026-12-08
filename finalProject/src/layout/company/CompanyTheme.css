@@ -270,9 +270,11 @@
 }
 
 @media (max-width: 1199.98px) {
-  .company-nav-links,
-  .company-topbar-actions {
+  .company-topbar nav {
     display: none;
+  }
+  .company-topbar-actions {
+    margin-left: auto;
   }
   .company-mobile-toggle {
     display: inline-flex;

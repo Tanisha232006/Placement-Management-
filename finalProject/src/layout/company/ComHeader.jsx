@@ -37,9 +37,15 @@ function ComHeader() {
   const nav = useNavigate();
   const { pathname } = useLocation();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
+  const [openMobilePath, setOpenMobilePath] = useState(null);
+  const [openProfilePath, setOpenProfilePath] = useState(null);
   const [companyLogo, setCompanyLogo] = useState("");
+
+  const mobileOpen = openMobilePath === pathname;
+  const showProfile = openProfilePath === pathname;
+
+  const setMobileOpen = (val) => setOpenMobilePath(val ? pathname : null);
+  const setShowProfile = (val) => setOpenProfilePath(val ? pathname : null);
 
   const profileRef = useRef(null);
 
@@ -50,7 +56,7 @@ function ComHeader() {
         profileRef.current &&
         !profileRef.current.contains(event.target)
       ) {
-        setShowProfile(false);
+        setOpenProfilePath(null);
       }
     };
 
@@ -63,12 +69,6 @@ function ComHeader() {
       );
     };
   }, []);
-
-  // Close dropdown when route changes
-  useEffect(() => {
-    setShowProfile(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   const isActive = (path, exact = false) => {
     if (exact) return pathname === path;
@@ -153,7 +153,7 @@ function ComHeader() {
 
             <div>
               <div className="company-brand-title">
-                JobBoard
+                CampusConnect
               </div>
               <span className="company-brand-sub">
                 Recruiter Portal
@@ -288,17 +288,16 @@ function ComHeader() {
                   aria-expanded={showProfile}
                 >
                   {companyLogo ? (
-  <img
-    src={companyLogo}
-    alt="Company Logo"
-    className="company-header-logo"
-    onError={() => setCompanyLogo("")}
-  />
-) : (
-  <FaRegUserCircle
-    className="company-profile-icon"
-  />
-)}
+                    <img
+                      src={companyLogo}
+                      alt="Company Logo"
+                      className="company-header-logo"
+                      onError={() => setCompanyLogo("")}
+                    />
+                  ) : (
+                    <FaRegUserCircle className="company-profile-icon" />
+                  )}
+                  <FaChevronDown className="company-profile-caret" />
                 </button>
 
                 {showProfile && (

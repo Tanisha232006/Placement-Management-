@@ -8,7 +8,7 @@ function ComFooter() {
       <div className="container">
         <div className="d-flex justify-content-between align-items-center flex-wrap" style={{ gap: 12 }}>
           <div>
-            <strong style={{ color: "#f8fafc" }}>JobBoard Recruiter Portal</strong> &middot; Campus Placement System &copy; {year}
+            <strong style={{ color: "#f8fafc" }}>CampusConnect Recruiter Portal</strong> &middot; Campus Placement System &copy; {year}
           </div>
           <div className="d-flex align-items-center flex-wrap" style={{ gap: 18 }}>
             <Link to="/company">Dashboard</Link>

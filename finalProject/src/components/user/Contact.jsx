@@ -164,7 +164,7 @@ function Contact() {
                 <p className="mb-0 font-weight-bold">Phone</p>
                 <p className="mb-4">+91 23232 31414</p>
                 <p className="mb-0 font-weight-bold">Email Address</p>
-                <p className="mb-0">placement@jobboard.edu</p>
+                <p className="mb-0">placement@campusconnect.edu</p>
               </div>
             </div>
           </div>

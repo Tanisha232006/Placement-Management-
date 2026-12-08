@@ -92,7 +92,7 @@ function Admin_Sidebar({ open, onClose }) {
               <FaShieldAlt />
             </div>
             <div>
-              <div className="admin-brand-title">JobBoard</div>
+              <div className="admin-brand-title">CampusConnect</div>
               <span className="admin-brand-sub">Admin Console</span>
             </div>
           </Link>
