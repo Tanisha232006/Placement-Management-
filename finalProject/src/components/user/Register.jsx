@@ -104,32 +104,42 @@ function Register() {
         .register-wrapper {
           position: relative;
           max-width: 600px;
-          min-height: 520px;
           margin: auto;
           overflow: hidden;
         }
         .register-form {
-          position: absolute;
           width: 100%;
-          transition: .6s;
+          transition: opacity .35s ease, transform .35s ease;
         }
         .student-form {
-          left: 0;
+          position: relative;
           opacity: 1;
           transform: translateX(0);
         }
         .company-form {
-          left: 100%;
+          position: absolute;
+          top: 0;
+          left: 0;
           opacity: 0;
-          transform: translateX(100%);
+          pointer-events: none;
+          visibility: hidden;
+          transform: translateX(30px);
         }
         .register-wrapper.active .student-form {
-          transform: translateX(-100%);
+          position: absolute;
+          top: 0;
+          left: 0;
           opacity: 0;
+          pointer-events: none;
+          visibility: hidden;
+          transform: translateX(-30px);
         }
         .register-wrapper.active .company-form {
-          transform: translateX(-100%);
+          position: relative;
           opacity: 1;
+          pointer-events: auto;
+          visibility: visible;
+          transform: translateX(0);
         }
       `}</style>
       <section

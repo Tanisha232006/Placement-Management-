@@ -132,26 +132,26 @@ function Jobsingle() {
         <div className="container">
           <div className="row align-items-center mb-5">
             <div className="col-lg-8 mb-4 mb-lg-0">
-              <div className="d-flex align-items-center">
-                <div className="border p-2 d-inline-block mr-3 rounded">
+              <div className="d-flex flex-wrap align-items-center" style={{ gap: "14px" }}>
+                <div className="border p-2 d-inline-block rounded flex-shrink-0">
                   <img
                     src={job.Image || "/images/job_logo_5.jpg"}
                     alt={job.title}
                     style={{ width: 70, height: 70, objectFit: "cover" }}
                   />
                 </div>
-                <div>
+                <div style={{ minWidth: 0, flex: "1 1 220px" }}>
                   <h2>{job.title}</h2>
-                  <div>
-                    <span className="ml-0 mr-2 mb-2">
+                  <div className="d-flex flex-wrap align-items-center" style={{ gap: "10px" }}>
+                    <span>
                       <span className="icon-briefcase mr-2" />
                       {job.companyName || "Recruiter"}
                     </span>
-                    <span className="m-2">
+                    <span>
                       <span className="icon-room mr-2" />
                       {job.location || "Remote"}
                     </span>
-                    <span className="m-2">
+                    <span>
                       <span className="icon-clock-o mr-2" />
                       <span className="text-primary">{job.type || "Full Time"}</span>
                     </span>
@@ -159,7 +159,7 @@ function Jobsingle() {
                 </div>
               </div>
             </div>
-            <div className="col-lg-4">
+            <div className="col-lg-4 mt-3 mt-lg-0">
               <div className="row">
                 <div className="col-6">
                   <button

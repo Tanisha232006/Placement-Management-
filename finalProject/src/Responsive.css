@@ -1,13 +1,19 @@
+/* ==========================================================================
+   Global Responsive Styling Across All Devices & Modules
+   ========================================================================== */
 
-/* Global Responsive Styling */
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 img {
@@ -24,31 +30,110 @@ textarea {
 .table-responsive {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Tablet Devices */
+/* SweetAlert2 Responsive Modals */
+.swal2-popup {
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box;
+}
 
-@media (max-width: 991px) {
+.detail-box table td {
+  word-break: break-word;
+}
 
+/* Footer Social Wrapping */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-social a {
+  margin-right: 0 !important;
+}
+
+/* Laptop / Compact Desktop (1200px - 1380px) */
+@media (min-width: 1200px) and (max-width: 1380px) {
+  .site-navbar.user-navbar .site-navigation .site-menu > li > a {
+    padding: 16px 12px !important;
+  }
+}
+
+/* Tablet & Below (<= 991.98px) */
+@media (max-width: 991.98px) {
   .container {
     max-width: 100%;
     padding-left: 20px;
     padding-right: 20px;
   }
 
+  /* Prevent home hero search form from overflowing fixed 80vh */
+  .section-hero,
+  .section-hero > .container > .row {
+    height: auto !important;
+    min-height: 70vh;
+  }
+
+  .section-hero:not(.inner-page) {
+    padding-top: 115px;
+    padding-bottom: 70px;
+  }
+
+  .home-section {
+    animation: none !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
   .section-hero h1 {
     font-size: 36px;
   }
 
+  .stats-section {
+    padding: 60px 0;
+  }
+
+  .stats-section h2 {
+    font-size: 30px;
+    margin-bottom: 36px;
+  }
+
+  .cta-section {
+    padding: 64px 0;
+  }
+
+  .cta-section h2 {
+    font-size: 32px;
+  }
+
+  .site-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .site-footer {
+    padding: 4.5rem 0 2.5rem;
+  }
 }
 
-/* Mobile Devices */
-
-@media (max-width: 767px) {
-
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
   .container {
     padding-left: 15px;
     padding-right: 15px;
+  }
+
+  .section-hero:not(.inner-page) {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .section-hero.inner-page,
+  .section-hero.inner-page > .container > .row {
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
   }
 
   .section-hero h1 {
@@ -57,6 +142,53 @@ textarea {
 
   .section-hero p {
     font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .stats-section {
+    padding: 48px 0;
+  }
+
+  .stats-section h2 {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .stats-card {
+    padding: 26px 18px;
+  }
+
+  .stats-card h3 {
+    font-size: 28px;
+  }
+
+  .cta-section {
+    padding: 48px 0;
+  }
+
+  .cta-section h2 {
+    font-size: 26px;
+  }
+
+  .cta-section p {
+    font-size: 15px;
+  }
+
+  /* Job Listings Mobile Spacing */
+  .job-listings .job-listing .job-listing-about {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 14px 16px;
+  }
+
+  .job-listings .job-listing .job-listing-logo {
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 12px;
+    text-align: center;
   }
 
   .edit-company-profile-card {
@@ -80,12 +212,46 @@ textarea {
     max-width: calc(100vw - 24px);
   }
 
+  .company-portal .section-hero.inner-page {
+    padding-top: 3rem !important;
+    padding-bottom: 2.5rem !important;
+    min-height: 180px;
+  }
+
+  .site-footer {
+    padding: 3.5rem 0 2rem;
+  }
 }
 
-/* Small Mobile Devices */
+/* Small Mobile Devices (<= 575.98px) */
+@media (max-width: 575.98px) {
+  .company-topbar .container-fluid {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
 
+  .company-brand-title {
+    font-size: 13.5px;
+  }
+
+  .company-brand-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .admin-page-title {
+    font-size: 20px;
+  }
+
+  .admin-topbar-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}
+
+/* Extra Small Mobile Devices (<= 480px) */
 @media (max-width: 480px) {
-
   .section-hero h1 {
     font-size: 24px;
   }
@@ -99,4 +265,8 @@ textarea {
     height: 100px !important;
   }
 
+  .team-image {
+    width: 135px;
+    height: 135px;
+  }
 }

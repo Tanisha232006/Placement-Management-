@@ -62,7 +62,7 @@ function MyApplications() {
       </section>
 
       <div className="container my-5">
-        <div className="d-flex justify-content-between align-items-center mb-4">
+        <div className="d-flex flex-wrap justify-content-between align-items-center mb-4" style={{ gap: "10px" }}>
           <h2 className="mb-0">My Applications ({myApplications.length})</h2>
           <Link to="/view-jobs" className="btn btn-primary btn-sm">
             Browse More Jobs

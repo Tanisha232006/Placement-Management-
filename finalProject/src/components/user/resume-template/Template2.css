@@ -171,16 +171,16 @@ table td{
 }
 
 
-@media(max-width:768px){
+@media (max-width: 850px){
 
     body{
-        padding:10px;
+        padding:0;
     }
 
     .template2{
         width:100%;
         min-height:auto;
-        padding:20px;
+        padding:18px;
     }
 
     .t2-row{
@@ -193,7 +193,7 @@ table td{
     }
 
     .t2-header h1{
-        font-size:26px;
+        font-size:24px;
     }
 
     .t2-header h4{

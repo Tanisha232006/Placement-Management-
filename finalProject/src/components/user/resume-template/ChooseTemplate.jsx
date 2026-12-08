@@ -36,7 +36,7 @@ function ChooseTemplate() {
 
   return (
     <div className="container py-5">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4" style={{ gap: "10px" }}>
         <h2 className="mb-0">Choose Your Resume Template</h2>
         <Link to="/my-resumes" className="btn btn-outline-secondary btn-sm">
           Back to My Resumes
@@ -61,14 +61,14 @@ function ChooseTemplate() {
                 </h5>
 
                 <button
-                  className="btn btn-outline-primary mr-2"
+                  className="btn btn-outline-primary mr-2 mb-2"
                   onClick={() => previewTemplate(e.id)}
                 >
                   Preview
                 </button>
 
                 <button
-                  className="btn btn-success"
+                  className="btn btn-success mb-2"
                   onClick={() => {
                     if (e.price === 0) {
                       selectTemplate(e.id);

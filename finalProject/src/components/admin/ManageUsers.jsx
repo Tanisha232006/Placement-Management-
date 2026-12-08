@@ -72,8 +72,8 @@ function ManageUsers() {
       <div className="card">
         <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
           <h5 className="mb-0 fw-bold">Registered Accounts</h5>
-          <div className="d-flex flex-wrap gap-2">
-            <div className="input-group" style={{ width: 260 }}>
+          <div className="d-flex flex-wrap gap-2" style={{ maxWidth: "100%" }}>
+            <div className="input-group" style={{ width: "260px", maxWidth: "100%", flex: "1 1 200px" }}>
               <div className="input-group-prepend">
                 <span className="input-group-text bg-white">
                   <FaSearch className="text-muted" />
@@ -89,7 +89,7 @@ function ManageUsers() {
             </div>
             <select
               className="form-control"
-              style={{ width: 160 }}
+              style={{ width: "160px", maxWidth: "100%", flex: "0 1 160px" }}
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
             >

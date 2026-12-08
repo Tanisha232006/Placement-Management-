@@ -207,10 +207,12 @@
         RESPONSIVE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 850px){
 
 .template3{
     width:100%;
+    min-height:auto;
+    margin:0 auto;
     flex-direction:column;
 }
 
@@ -220,6 +222,7 @@
 
 .right-panel{
     width:100%;
+    padding:20px;
 }
 
 .two-column{
@@ -227,7 +230,7 @@
 }
 
 .header h1{
-    font-size:32px;
+    font-size:28px;
 }
 
 }

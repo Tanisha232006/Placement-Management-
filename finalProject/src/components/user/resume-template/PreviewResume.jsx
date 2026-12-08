@@ -37,9 +37,9 @@ function PreviewResume() {
 
   return (
     <>
-      <div className="bg-dark text-white py-2 px-4 d-flex justify-content-between align-items-center">
-        <div>
-          <Link to={`/choosetemplate/${id}`} className="btn btn-outline-light btn-sm mr-2">
+      <div className="bg-dark text-white py-2 px-3 px-md-4 d-flex flex-wrap justify-content-between align-items-center" style={{ gap: "8px" }}>
+        <div className="d-flex flex-wrap align-items-center" style={{ gap: "8px" }}>
+          <Link to={`/choosetemplate/${id}`} className="btn btn-outline-light btn-sm">
             ← Change Template
           </Link>
           <Link to="/my-resumes" className="btn btn-outline-info btn-sm">
@@ -53,10 +53,12 @@ function PreviewResume() {
         )}
       </div>
 
-      <div id="resume">
-        {template === "1" && <Template1 resume={resume} preview={preview} />}
-        {template === "2" && <Template2 resume={resume} preview={preview} />}
-        {template === "3" && <Template3 resume={resume} preview={preview} />}
+      <div className="p-2 p-md-4" style={{ overflowX: "auto" }}>
+        <div id="resume">
+          {template === "1" && <Template1 resume={resume} preview={preview} />}
+          {template === "2" && <Template2 resume={resume} preview={preview} />}
+          {template === "3" && <Template3 resume={resume} preview={preview} />}
+        </div>
       </div>
 
       {preview === "false" && (

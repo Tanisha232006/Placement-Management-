@@ -207,18 +207,20 @@ function ViewApplication() {
       <div className="container my-5">
         <ApplicationStatCard applications={applications} />
 
-        <div className="d-flex justify-content-between align-items-center flex-wrap mb-3">
-          <h3 className="mb-2">Candidate Applications ({filtered.length})</h3>
-          <div className="d-flex gap-2">
+        <div className="d-flex justify-content-between align-items-center flex-wrap mb-3" style={{ gap: "10px" }}>
+          <h3 className="mb-2 mb-md-0">Candidate Applications ({filtered.length})</h3>
+          <div className="d-flex flex-wrap" style={{ gap: "8px", flex: "1 1 280px", justifyContent: "flex-end" }}>
             <input
               type="text"
-              className="form-control mr-2"
+              className="form-control"
+              style={{ maxWidth: "260px", flex: "1 1 180px" }}
               placeholder="Search email or job title..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <select
               className="form-control"
+              style={{ maxWidth: "170px", flex: "0 1 150px" }}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >

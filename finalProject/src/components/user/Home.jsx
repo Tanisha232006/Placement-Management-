@@ -217,7 +217,7 @@ function Home() {
                   Create your academic profile, build or upload a resume, and apply in one click.
                 </p>
               </div>
-              <div className="col-md-3 ml-auto">
+              <div className="col-md-3 ml-auto mt-3 mt-md-0">
                 <Link to="/register" className="btn btn-warning btn-block btn-lg">
                   Sign Up Now
                 </Link>
